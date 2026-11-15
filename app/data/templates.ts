@@ -85,6 +85,45 @@ export const templates: CatalogTemplate[] = [
       previewImage: '/images/templates/amalia.webp',
     },
   ),
+  // entry(
+  //   'tpl-khitanan',
+  //   'amalia',
+  //   'Khitanan',
+  //   'Traditional',
+  //   0,
+  //   'Undangan khitanan bernuansa islami dengan sentuhan ornamen tradisional yang hangat untuk merayakan hari istimewa keluarga.',
+  //   {
+  //     portfolioOnly: true,
+  //     externalUrl: 'https://tirta-fatih.vercel.app/',
+  //     previewImage: 'https://tirta-fatih.vercel.app/images/tirta1.png',
+  //   },
+  // ),
+  entry(
+    'tpl-harum-ganny',
+    'amalia',
+    'Harum & Ganny',
+    'Floral',
+    0,
+    'Undangan pernikahan Harum & Ganny dengan suasana romantis, foto pasangan yang manis, dan detail acara yang tertata apik.',
+    {
+      portfolioOnly: true,
+      externalUrl: 'https://harum-ganny.katha.web.id/',
+      previewImage: 'https://harum-ganny.katha.web.id/images/foto1.png',
+    },
+  ),
+  entry(
+    'tpl-rio-lukma',
+    'amalia',
+    'Rio & Lukma',
+    'Elegant',
+    0,
+    'Undangan pernikahan Rio & Lukma dengan tampilan elegan dan nuansa hangat untuk membagikan momen bahagia bersama keluarga dan sahabat.',
+    {
+      portfolioOnly: true,
+      externalUrl: 'https://rio-lukma.vercel.app/',
+      previewImage: 'https://riyo-lukma.vercel.app/images/berdua.jpeg',
+    },
+  ),
 ]
 
 export function getTemplateBySlug(slug: string): CatalogTemplate | undefined {

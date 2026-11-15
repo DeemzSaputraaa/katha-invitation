@@ -16,21 +16,12 @@
       >
         {{ template.category }}
       </span>
-      <span
-        v-if="template.portfolioOnly"
-        class="absolute right-4 top-4 rounded-full bg-stone-900/85 px-3 py-1 text-xs font-bold text-white"
-      >
-        Portofolio
-      </span>
     </div>
     <div class="flex flex-1 flex-col p-5 sm:p-6">
       <div class="flex items-start justify-between gap-3">
         <h3 class="font-serif text-2xl font-semibold text-stone-950">
           {{ template.name }}
         </h3>
-        <p v-if="template.portfolioOnly" class="whitespace-nowrap pt-1 text-[13px] font-bold text-stone-500">
-          Katalog saja
-        </p>
       </div>
       <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-stone-600">
         {{ template.description }}
