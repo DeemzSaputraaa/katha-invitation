@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import { getInvitation } from '~/data/invitations'
-import { templates, getTemplateBySlug, formatPrice } from '~/data/templates'
+import { templates, getTemplateBySlug } from '~/data/templates'
 import { resolveTemplateComponent } from '~/components/invitation/templates/registry'
 import { siteConfig } from '~/data/site'
 
@@ -33,7 +33,7 @@ const templateName = templates.find((t) => t.component === invitation.template)?
 const coupleTitle = `${invitation.data.couple.person1.name} & ${invitation.data.couple.person2.name}`
 const title = tpl ? `Demo ${tpl.name}` : `Undangan ${coupleTitle}`
 const description = tpl
-  ? `${tpl.description} Lihat demo undangan digital ${tpl.name} — ${formatPrice(tpl.price)}, sekali bayar.`
+  ? `${tpl.description} Lihat demo undangan digital ${tpl.name}.`
   : `Undangan digital ${coupleTitle} — ${invitation.data.dateLabel}.`
 
 // Undangan memakai native scroll — Lenis sudah dimatikan otomatis

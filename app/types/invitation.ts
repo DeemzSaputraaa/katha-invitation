@@ -110,7 +110,7 @@ export interface InvitationSectionProps {
 }
 
 /** Nama komponen template — key registry. Tambah slug baru saat template baru dibuat. */
-export type TemplateComponentName = 'aurelia' | 'florena' | 'amalia'
+export type TemplateComponentName = 'aurelia' | 'florena' | 'amalia' | 'rosalia'
 
 /**
  * Satu undangan customer = TEMPLATE (desain) + DATA (konten).

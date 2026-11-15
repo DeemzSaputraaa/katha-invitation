@@ -28,10 +28,7 @@
         <h3 class="font-serif text-2xl font-semibold text-stone-950">
           {{ template.name }}
         </h3>
-        <p v-if="!template.portfolioOnly" class="whitespace-nowrap pt-1 text-[15px] font-bold text-brand-deep">
-          {{ formatPrice(template.price) }}
-        </p>
-        <p v-else class="whitespace-nowrap pt-1 text-[13px] font-bold text-stone-500">
+        <p v-if="template.portfolioOnly" class="whitespace-nowrap pt-1 text-[13px] font-bold text-stone-500">
           Katalog saja
         </p>
       </div>
@@ -75,7 +72,7 @@
 </template>
 
 <script setup lang="ts">
-import { formatPrice, type CatalogTemplate } from '~/data/templates'
+import type { CatalogTemplate } from '~/data/templates'
 import { useWhatsApp } from '~/composables/useWhatsApp'
 
 const props = defineProps<{

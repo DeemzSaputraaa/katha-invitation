@@ -65,6 +65,14 @@ export const templates: CatalogTemplate[] = [
     'Romantis dan hangat dengan dedaunan botanical, hijau sage, krem, serta aksen terracotta. Untuk perayaan bernuansa taman.',
   ),
   entry(
+    'tpl-rosalia',
+    'rosalia',
+    'Rosalia',
+    'Elegant',
+    99000,
+    'Blush pink romantis dengan panel wine rose dan segel monogram, kartu tanggal menumpuk di bawah foto, dan galeri berbingkai kartu putih. Untuk pernikahan yang hangat dan personal.',
+  ),
+  entry(
     'tpl-amalia',
     'amalia',
     'Amalia',

@@ -200,6 +200,97 @@ export const invitations: Record<string, CustomerInvitation> = {
     },
   },
 
+  // ── DEMO Rosalia (template pink blush). URL: /rosalia.
+  // Demo katalog dengan pasangan contoh Budi & Andin — jangan diedit per customer.
+  rosalia: {
+    template: 'rosalia',
+    data: {
+      greeting: 'Assalamu’alaikum warahmatullahi wabarakatuh',
+      invitationLabel: 'The Wedding Of',
+      couple: {
+        person1: {
+          name: 'Budi',
+          parents: 'Putra pertama dari Bpk. Slamet & Ibu Darmi',
+          photo: '/images/gallery/mempelaipria.jpg',
+        },
+        person2: {
+          name: 'Andin',
+          parents: 'Putri kedua dari Bpk. Harto & Ibu Lestari',
+          photo: '/images/gallery/mempelaiwanita.jpg',
+        },
+      },
+      dateLabel: 'Sabtu, 14 Februari 2027',
+      shortDateLabel: '14 . 02 . 2027',
+      countdownTo: '2027-02-14T08:00:00+07:00',
+      coverImage: '/images/gallery/berdua2.jpg',
+      heroSlides: [
+        { src: '/images/gallery/berdua2.jpg', alt: 'Foto bersama Budi & Andin 1' },
+        { src: '/images/gallery/berdua4.jpg', alt: 'Foto bersama Budi & Andin 2' },
+        { src: '/images/gallery/berdua5.jpg', alt: 'Foto bersama Budi & Andin 3' },
+      ],
+      closingImage: '/images/gallery/berdua6.jpg',
+      musicUrl: '/audio/romantic-pieces-1.mp3',
+      venue: {
+        name: 'Gedung Sasana Budaya',
+        address: 'Jl. Cihampelas No. 68, Bandung',
+        mapsUrl: venueMaps('Gedung Sasana Budaya Bandung'),
+      },
+      verse: {
+        source: 'Q.S. Ar-Rum : 21',
+        text: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
+      },
+      events: [
+        {
+          title: 'Akad Nikah',
+          date: 'Sabtu, 14 Februari 2027',
+          time: '08.00 – 10.00 WIB',
+          venue: 'Gedung Sasana Budaya',
+          address: 'Bandung',
+        },
+        {
+          title: 'Resepsi',
+          date: 'Sabtu, 14 Februari 2027',
+          time: '11.00 – 13.00 WIB',
+          venue: 'Gedung Sasana Budaya',
+          address: 'Bandung',
+        },
+      ],
+      story: [
+        { year: '2020', title: 'First Meet', text: 'Berawal dari satu meja di acara teman — obrolan ringan yang tak pernah benar-benar selesai.' },
+        { year: '2022', title: 'A New Chapter', text: 'Dari saling menceritakan hari ke saling menemani hari, dengan restu kedua keluarga.' },
+        { year: '2026', title: 'The Proposal', text: 'Budi melamar Andin di tempat pertama kali mereka bertemu.' },
+        { year: '2027', title: 'The Wedding', text: 'Kini kami mengundang Anda menjadi saksi babak terindah dari perjalanan kami.' },
+      ],
+      gallery: [
+        { src: '/images/gallery/berdua1.jpg', alt: 'Momen Budi & Andin 1' },
+        { src: '/images/gallery/berdua2.jpg', alt: 'Momen Budi & Andin 2' },
+        { src: '/images/gallery/berdua3.jpg', alt: 'Momen Budi & Andin 3' },
+        { src: '/images/gallery/berdua4.jpg', alt: 'Momen Budi & Andin 4' },
+        { src: '/images/gallery/berdua5.jpg', alt: 'Momen Budi & Andin 5' },
+      ],
+      gifts: [
+        { bank: 'Bank BCA', number: '111 222 3333', name: 'Budi' },
+        { bank: 'Bank Mandiri', number: '444 555 6666', name: 'Andin' },
+      ],
+      giftAddress: {
+        name: 'Budi',
+        phone: '0812-0000-2222',
+        address: 'Jl. Cihampelas No. 68, Bandung',
+      },
+      wishes: [
+        { name: 'Keluarga Slamet', message: 'Selamat menempuh hidup baru. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' },
+        { name: 'Teman-teman Budi & Andin', message: 'Bahagia selalu untuk kalian berdua! Sampai jumpa di hari bahagia.' },
+      ],
+      opening: [
+        'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyempurnakan separuh agama kami dalam ikatan suci pernikahan.',
+      ],
+      closing: [
+        'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir untuk memberikan doa restu.',
+        'Kami yang berbahagia,',
+      ],
+    },
+  },
+
   // ── PORTOFOLIO Amalia (KATALOG SAJA, JANGAN dipakai ulang).
   // Data asli Amalia & Fajar. Customer baru WAJIB pakai aurelia/florena,
   // jangan copy entry ini. Flag portfolioOnly ada di data/templates.ts.

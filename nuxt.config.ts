@@ -71,7 +71,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       // Daftarkan tiap slug undangan customer di sini agar ikut pre-render.
-      routes: ['/', '/katalog', '/aurelia', '/florena', '/amalia', '/budi-sinta', '/templates', '/templates/aurelia', '/templates/florena', '/templates/amalia'],
+      routes: ['/', '/katalog', '/aurelia', '/florena', '/amalia', '/rosalia', '/budi-sinta', '/templates', '/templates/aurelia', '/templates/florena', '/templates/amalia', '/templates/rosalia'],
     },
   },
 })
