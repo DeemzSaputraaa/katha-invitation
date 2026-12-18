@@ -6,6 +6,7 @@
   >
     <div class="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
       <UiSectionHeading
+        id="faq-heading"
         eyebrow="FAQ"
         title="Pertanyaan yang Sering Ditanyakan"
         subtitle="Masih ragu? Hubungi kami via WhatsApp — fast respons."

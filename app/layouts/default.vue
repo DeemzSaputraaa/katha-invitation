@@ -17,13 +17,13 @@
 <script setup lang="ts">
 import { getInvitation } from '~/data/invitations'
 
-// Halaman undangan fullscreen (demo /templates/* maupun customer /<slug>)
+// Halaman undangan fullscreen (demo /templates/* maupun undangan statis /<slug>)
 // tanpa navbar & footer landing — undangan punya footer brand sendiri.
 const route = useRoute()
 const isTemplateRoute = computed(() => route.path.startsWith('/templates/'))
-const isCustomerRoute = computed(() => {
+const isStaticInvitationRoute = computed(() => {
   const seg = route.path.slice(1).split('/')[0] ?? ''
   return seg !== '' && getInvitation(seg) !== undefined
 })
-const isInvitationRoute = computed(() => isTemplateRoute.value || isCustomerRoute.value)
+const isInvitationRoute = computed(() => isTemplateRoute.value || isStaticInvitationRoute.value)
 </script>

@@ -90,12 +90,13 @@
           </div>
         </section>
 
-        <!-- Optional customer content: the original demo has no story, gallery or gift accounts. -->
+        <!-- Konten opsional: demo asli tidak memiliki cerita, galeri, atau rekening hadiah. -->
         <div v-if="data.story.length" class="optional-section"><AmaliaFrame><InvitationStory :data="data" variant="timeline" title="Cerita Kami" title-class="amalia-script section-title" accent="#476C7C" /></AmaliaFrame></div>
         <div v-if="data.gallery.length" class="optional-section"><AmaliaFrame><InvitationGallery :data="data" variant="grid" title-class="amalia-script section-title" accent="#476C7C" /></AmaliaFrame></div>
+        <div v-if="data.videos?.length" class="optional-section"><AmaliaFrame><InvitationVideo :data="data" title-class="amalia-script section-title" accent="#476C7C" /></AmaliaFrame></div>
         <div v-if="data.gifts.length || data.giftAddress" class="optional-section"><AmaliaFrame><InvitationGift :data="data" title-class="amalia-script section-title" accent="#476C7C" /></AmaliaFrame></div>
 
-        <AmaliaResponses :wishes="data.wishes" />
+        <AmaliaResponses :wishes="data.wishes" :slug="rsvpSlug" />
 
         <section class="amalia-closing" aria-labelledby="amalia-closing-title">
           <img v-if="data.closingImage" :src="data.closingImage" :alt="`Ilustrasi ${firstName} dan ${secondName}`" class="closing-illustration" width="1080" height="720" loading="lazy">
@@ -122,6 +123,7 @@ import AmaliaMusic from './amalia/AmaliaMusic.vue'
 import AmaliaResponses from './amalia/AmaliaResponses.vue'
 import InvitationStory from '../sections/InvitationStory.vue'
 import InvitationGallery from '../sections/InvitationGallery.vue'
+import InvitationVideo from '../sections/InvitationVideo.vue'
 import InvitationGift from '../sections/InvitationGift.vue'
 import InvitationFooter from '../sections/InvitationFooter.vue'
 
@@ -131,6 +133,11 @@ const secondName = computed(() => props.data.couple.person2.shortName || props.d
 const firstInitial = computed(() => firstName.value.trim().charAt(0).toLowerCase())
 const secondInitial = computed(() => secondName.value.trim().charAt(0).toLowerCase())
 const route = useRoute()
+/**
+ * Slug untuk endpoint RSVP. Preview admin tidak punya slug di URL sehingga
+ * nilainya kosong dan komponen jatuh ke mode demo lokal.
+ */
+const rsvpSlug = computed(() => String(route.params.slug ?? ''))
 const guestName = ref('')
 // Query strings are personalized after hydration because the route is prerendered.
 onMounted(() => {

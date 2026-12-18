@@ -1,4 +1,4 @@
-import type { CustomerInvitation } from '~/types/invitation'
+import type { StaticInvitation } from '~/types/invitation'
 
 /**
  * Dummy data undangan per template — netral, realistis.
@@ -12,18 +12,18 @@ function venueMaps(query: string): string {
 }
 
 /**
- * SEMUA undangan customer — SATU-SATUNYA tempat data customer ditulis.
- * Bentuk tiap entry: { template, data } (lihat tipe CustomerInvitation).
+ * Semua undangan statis/demonstrasi — satu-satunya tempat data statis ditulis.
+ * Bentuk tiap entry: { template, data } (lihat tipe StaticInvitation).
  *
  * ATURAN:
- * - Jangan pernah mengedit file TemplateXX.vue per customer.
- * - Entry "aurelia" adalah DEMO katalog — jangan diedit per customer.
- * - Customer baru = copy block contoh di bawah, ganti key (= slug URL)
+ * - Jangan pernah mengedit file TemplateXX.vue per undangan.
+ * - Entry "aurelia" adalah DEMO katalog — jangan diedit per undangan.
+ * - Undangan statis baru = copy block contoh di bawah, ganti key (= slug URL)
  *   dan isi data. Foto asli taruh di public/invitations/<slug>/.
  */
 
-export const invitations: Record<string, CustomerInvitation> = {
-  // ── DEMO katalog (URL demo: /aurelia). Jangan diedit per customer.
+export const invitations: Record<string, StaticInvitation> = {
+  // ── DEMO katalog (URL demo: /aurelia). Jangan diedit per undangan.
   aurelia: {
     template: 'aurelia',
     data: {
@@ -201,7 +201,7 @@ export const invitations: Record<string, CustomerInvitation> = {
   },
 
   // ── DEMO Rosalia (template pink blush). URL: /rosalia.
-  // Demo katalog dengan pasangan contoh Budi & Andin — jangan diedit per customer.
+  // Demo katalog dengan pasangan contoh Budi & Andin — jangan diedit per undangan.
   rosalia: {
     template: 'rosalia',
     data: {
@@ -292,7 +292,7 @@ export const invitations: Record<string, CustomerInvitation> = {
   },
 
   // ── PORTOFOLIO Amalia (KATALOG SAJA, JANGAN dipakai ulang).
-  // Data asli Amalia & Fajar. Customer baru WAJIB pakai aurelia/florena,
+  // Data asli Amalia & Fajar. Undangan baru wajib memakai aurelia/florena,
   // jangan copy entry ini. Flag portfolioOnly ada di data/templates.ts.
   amalia: {
     template: 'amalia',
@@ -330,7 +330,7 @@ export const invitations: Record<string, CustomerInvitation> = {
         { title: 'Akad Nikah', date: 'Sabtu, 4 Juli 2026', time: '08.00 – 09.00 WIB', venue: 'Rumah Makan Padang Saiyo Sapta Pesona', address: 'Wates, Kulon Progo' },
         { title: 'Walimatul Ursy', date: 'Sabtu, 4 Juli 2026', time: '10.00 – 11.00 WIB', venue: 'Rumah Makan Padang Saiyo Sapta Pesona', address: 'Wates, Kulon Progo' },
       ],
-      // Isi array ini jika customer memerlukan bagian tambahan.
+      // Isi array ini jika undangan memerlukan bagian tambahan.
       story: [],
       gallery: [],
       gifts: [],
@@ -340,9 +340,9 @@ export const invitations: Record<string, CustomerInvitation> = {
     },
   },
 
-  // ── CONTOH customer "budi-sinta" (URL: /budi-sinta).
-  // Cara tambah customer: copy block ini → ganti key + isi data.
-  // Foto di bawah masih placeholder; ganti dengan foto asli customer di
+  // ── CONTOH undangan statis "budi-sinta" (URL: /budi-sinta).
+  // Cara tambah undangan statis: copy block ini → ganti key + isi data.
+  // Foto di bawah masih placeholder; ganti dengan foto asli pasangan di
   // public/invitations/budi-sinta/ (mis. cover.jpg, 1.jpg, 2.jpg, ...).
   'budi-sinta': {
     template: 'aurelia',
@@ -432,6 +432,6 @@ export const invitations: Record<string, CustomerInvitation> = {
   },
 }
 
-export function getInvitation(slug: string): CustomerInvitation | undefined {
+export function getInvitation(slug: string): StaticInvitation | undefined {
   return invitations[slug]
 }

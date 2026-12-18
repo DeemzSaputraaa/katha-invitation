@@ -2,6 +2,7 @@
   <section id="fitur" aria-labelledby="fitur-heading" class="scroll-mt-20 border-t border-stone-100 bg-white">
     <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       <UiSectionHeading
+        id="fitur-heading"
         eyebrow="Fitur"
         title="Apa saja yang ada di dalamnya?"
         subtitle="Setiap undangan dilengkapi fitur interaktif yang membuat momenmu makin berkesan."

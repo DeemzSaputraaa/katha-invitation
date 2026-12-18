@@ -2,34 +2,41 @@
   <section class="responses" aria-labelledby="amalia-responses-title">
     <h2 id="amalia-responses-title" class="amalia-script">Ucapan &amp; Doa</h2>
     <p class="intro">Berikan ucapan harapan dan doa kepada kedua mempelai.</p>
-    <p class="demo-note">Formulir demo: ucapan dan konfirmasi hanya tampil di perangkat ini, tidak dikirim ke pemilik acara, dan hilang saat halaman dimuat ulang.</p>
+    <p v-if="isLocalOnly" class="demo-note">Formulir demo: ucapan dan konfirmasi hanya tampil di perangkat ini, tidak dikirim ke pemilik acara, dan hilang saat halaman dimuat ulang.</p>
     <div class="response-grid">
-      <form class="response-card" @submit.prevent="submit">
+      <form class="response-card" @submit.prevent="handleSubmit">
         <h3>Kirim Ucapan</h3>
         <label :for="`${uid}-name`">Nama</label>
-        <input :id="`${uid}-name`" v-model="draft.name" autocomplete="name" maxlength="100" required placeholder="Nama Anda">
+        <input :id="`${uid}-name`" v-model="draft.name" autocomplete="name" maxlength="120" required placeholder="Nama Anda">
         <label :for="`${uid}-message`">Ucapan dan doa</label>
-        <textarea :id="`${uid}-message`" v-model="draft.message" maxlength="600" rows="4" required placeholder="Tuliskan doa dan harapan terbaik Anda…" />
+        <textarea :id="`${uid}-message`" v-model="draft.message" maxlength="1000" rows="4" required placeholder="Tuliskan doa dan harapan terbaik Anda…" />
         <fieldset>
           <legend>Konfirmasi kehadiran</legend>
           <div class="attendance-options">
-            <label><input v-model="draft.attending" type="radio" :name="`${uid}-attendance`" value="yes" required> Hadir</label>
-            <label><input v-model="draft.attending" type="radio" :name="`${uid}-attendance`" value="no" required> Tidak hadir</label>
+            <label><input v-model="draft.attendance" type="radio" :name="`${uid}-attendance`" value="hadir" required> Hadir</label>
+            <label><input v-model="draft.attendance" type="radio" :name="`${uid}-attendance`" value="tidak_hadir" required> Tidak hadir</label>
+            <label><input v-model="draft.attendance" type="radio" :name="`${uid}-attendance`" value="ragu" required> Masih ragu</label>
           </div>
         </fieldset>
         <p v-if="error" role="alert" class="error">{{ error }}</p>
-        <button type="submit">Kirim Ucapan</button>
-        <p v-if="sent" role="status" class="success">Ucapan ditambahkan ke demo ini. Terima kasih!</p>
+        <button type="submit" :disabled="submitting">{{ submitting ? 'Mengirim…' : 'Kirim Ucapan' }}</button>
+        <p v-if="sent" role="status" class="success">
+          {{ isLocalOnly
+            ? 'Ucapan ditambahkan ke demo ini. Terima kasih!'
+            : 'Ucapan Anda sudah tersimpan. Terima kasih!' }}
+        </p>
       </form>
       <div class="response-card">
-        <h3>Ucapan &amp; Doa <span class="count">{{ responses.length }}</span></h3>
-        <div class="attendance-counts" aria-label="Jumlah konfirmasi demo">
-          <span><strong>{{ attendingCount }}</strong> Hadir</span>
-          <span><strong>{{ absentCount }}</strong> Tidak hadir</span>
+        <h3>Ucapan &amp; Doa <span class="count">{{ wishItems.length }}</span></h3>
+        <div class="attendance-counts" aria-label="Jumlah konfirmasi kehadiran">
+          <span><strong>{{ summary.hadir }}</strong> Hadir</span>
+          <span><strong>{{ summary.tidakHadir }}</strong> Tidak hadir</span>
+          <span><strong>{{ summary.ragu }}</strong> Masih ragu</span>
         </div>
-        <ul v-if="responses.length" class="wish-list" aria-live="polite">
-          <li v-for="wish in responses" :key="wish.id">
-            <div class="wish-heading"><strong>{{ wish.name }}</strong><span v-if="wish.attending">{{ wish.attending === 'yes' ? 'Hadir' : 'Tidak hadir' }}</span></div>
+        <p v-if="loading" class="empty">Memuat ucapan…</p>
+        <ul v-else-if="wishItems.length" class="wish-list" aria-live="polite">
+          <li v-for="wish in wishItems" :key="wish.id">
+            <div class="wish-heading"><strong>{{ wish.name }}</strong><span>{{ RSVP_ATTENDANCE_LABEL[wish.attendance] }}</span></div>
             <p>{{ wish.message }}</p>
           </li>
         </ul>
@@ -41,29 +48,72 @@
 
 <script setup lang="ts">
 import type { WishItem } from '~/types/invitation'
+import type { RsvpAttendance } from '~/types/rsvp'
+import { RSVP_ATTENDANCE_LABEL } from '~/types/rsvp'
 
-const props = defineProps<{ wishes: WishItem[] }>()
+const props = withDefaults(defineProps<{ wishes: WishItem[]; slug?: string }>(), {
+  slug: '',
+})
+
 const uid = useId()
-type Response = WishItem & { id: number; attending?: 'yes' | 'no' }
-const responses = ref<Response[]>(props.wishes.map((wish, id) => ({ ...wish, id })))
-let nextId = responses.value.length
-const draft = reactive({ name: '', message: '', attending: '' })
+const draft = reactive<{ name: string; message: string; attendance: RsvpAttendance | '' }>({
+  name: '',
+  message: '',
+  attendance: '',
+})
 const error = ref('')
 const sent = ref(false)
-const attendingCount = computed(() => responses.value.filter(wish => wish.attending === 'yes').length)
-const absentCount = computed(() => responses.value.filter(wish => wish.attending === 'no').length)
 
-function submit() {
+const rsvp = useInvitationRsvp({
+  slug: () => props.slug,
+  fallback: () => props.wishes,
+})
+
+const { items, summary, loading, submitting, submitError, isLocalOnly, submit } = rsvp
+
+const wishItems = computed(() =>
+  items.value
+    .filter(item => item.message.trim() !== '')
+    .map(item => ({
+      id: item.id,
+      name: item.guestName,
+      message: item.message,
+      attendance: item.attendance,
+    })),
+)
+
+onMounted(() => {
+  void rsvp.load()
+})
+
+async function handleSubmit(): Promise<void> {
   error.value = ''
   sent.value = false
-  if (!draft.name.trim() || !draft.message.trim() || !['yes', 'no'].includes(draft.attending)) {
+
+  const guestName = draft.name.trim()
+  const message = draft.message.trim()
+
+  if (!guestName || !message || !draft.attendance) {
     error.value = 'Lengkapi nama, ucapan, dan konfirmasi kehadiran terlebih dahulu.'
     return
   }
-  responses.value.unshift({ id: nextId++, name: draft.name.trim(), message: draft.message.trim(), attending: draft.attending as 'yes' | 'no' })
+
+  const ok = await submit({
+    guestName,
+    message,
+    attendance: draft.attendance,
+    // Amalia belum punya input jumlah tamu; tamu yang hadir dihitung 1 orang.
+    guestCount: draft.attendance === 'hadir' ? 1 : 0,
+  })
+
+  if (!ok) {
+    error.value = submitError.value || 'Ucapan gagal dikirim. Coba lagi.'
+    return
+  }
+
   draft.name = ''
   draft.message = ''
-  draft.attending = ''
+  draft.attendance = ''
   sent.value = true
 }
 </script>
@@ -84,9 +134,10 @@ textarea { resize: vertical; min-height: 120px; }
 input[type='radio'] { accent-color: #476c7c; }
 button { width: 100%; margin-top: 22px; padding: 13px; border-radius: 999px; color: #fff; background: #476c7c; font-size: 13px; font-weight: 600; }
 button:hover { background: #385866; }
+button:disabled { cursor: not-allowed; opacity: .6; }
 :is(input, textarea, button):focus-visible { outline: 2px solid #a45178; outline-offset: 3px; }
 .count { display: inline-grid; place-items: center; min-width: 28px; height: 28px; margin-left: 6px; border-radius: 50%; background: #e6edf0; font-size: 16px; }
-.attendance-counts { display: flex; gap: 22px; padding-bottom: 18px; border-bottom: 1px solid #476c7c20; font-size: 12px; }
+.attendance-counts { display: flex; flex-wrap: wrap; gap: 22px; padding-bottom: 18px; border-bottom: 1px solid #476c7c20; font-size: 12px; }
 .attendance-counts strong { font-size: 20px; margin-right: 4px; }
 .wish-list { max-height: 480px; overflow-y: auto; padding-right: 4px; }
 .wish-list li { padding: 20px 0; border-bottom: 1px solid #476c7c20; overflow-wrap: anywhere; }

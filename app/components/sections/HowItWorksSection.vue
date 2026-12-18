@@ -6,6 +6,7 @@
   >
     <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       <UiSectionHeading
+        id="cara-pesan-heading"
         eyebrow="Cara Pesan"
         title="Dari Pilih Template hingga Siap Dibagikan"
         subtitle="Tiga langkah sederhana — tanpa ribet, tanpa aplikasi tambahan."

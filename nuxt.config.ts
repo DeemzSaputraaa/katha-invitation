@@ -1,5 +1,13 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+
+// Nitro membuat virtual import dari string path; gunakan forward slash agar aman di Windows.
+const apiErrorHandler = fileURLToPath(new URL('./server/error.ts', import.meta.url)).replace(/\\/g, '/')
+
+// Domain publik untuk canonical & Open Graph. Samakan dengan `url` di
+// app/data/site.ts saat pindah domain.
+const publicSiteUrl = 'https://katha.web.id'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -30,7 +38,7 @@ export default defineNuxtConfig({
           content:
             'Rayakan momen spesial dengan undangan digital yang elegan, personal, dan mudah dibagikan.',
         },
-        { property: 'og:image', content: '/og-cover.png' },
+        { property: 'og:image', content: `${publicSiteUrl}/og-cover.png` },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: 'Katha — Undangan Digital Elegan' },
         {
@@ -38,20 +46,23 @@ export default defineNuxtConfig({
           content:
             'Rayakan momen spesial dengan undangan digital yang elegan, personal, dan mudah dibagikan.',
         },
+        { name: 'twitter:image', content: `${publicSiteUrl}/og-cover.png` },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'canonical', href: 'https://katha-undangan.vercel.app/' },
+        // Canonical sengaja TIDAK dipasang global: tiap halaman mengaturnya
+        // sendiri (beranda, katalog, `/<slug>`). Bila dipasang di sini, Unhead
+        // akan menambahkannya kembali saat hidrasi di halaman pratinjau draft
+        // dan 404 yang seharusnya tanpa canonical.
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         {
           rel: 'preconnect',
           href: 'https://fonts.gstatic.com',
           crossorigin: '',
         },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap',
-        },
+        // Stylesheet Google Fonts TIDAK dipasang global: tiap halaman memuat
+        // hanya pasangan font yang benar-benar dipakai (lihat
+        // `app/utils/invitation-fonts.ts`).
       ],
     },
   },
@@ -68,10 +79,92 @@ export default defineNuxtConfig({
     strict: true,
   },
 
+  runtimeConfig: {
+    public: {},
+    // Server-only configuration (tidak pernah terekspos ke client bundle).
+    // Nilai default kosong/aman agar kredensial build-time tidak ikut ter-bake ke
+    // .output/server; runtime membaca NUXT_DATABASE_URL atau fallback
+    // process.env.DATABASE_URL di server/utils/db.ts.
+    databaseUrl: '',
+    databaseSsl: 'auto',
+    auth: {
+      // Session opaque berbasis database.
+      sessionAbsoluteTtlDays: 30,
+      sessionIdleTtlDays: 7,
+      // Origin tambahan (dipisah koma) untuk deployment yang berada di belakang
+      // reverse proxy/domain terpisah. Origin request sendiri selalu diterima.
+      trustedOrigins: '',
+      // Hanya aktifkan jika server memang berada di belakang reverse proxy tepercaya.
+      trustProxy: false,
+      // Selalu true di production. Nilai ini hanya dapat memaksa secure cookie di non-production.
+      cookieSecure: false,
+    },
+    // Penyimpanan file media.
+    // `driver: 'auto'` memakai R2 bila binding MEDIA_BUCKET + kredensial S3
+    // tersedia, dan filesystem (`.data/uploads`) untuk development lokal.
+    media: {
+      driver: 'auto',
+      uploadDir: '',
+      r2: {
+        accountId: '',
+        bucketName: '',
+        accessKeyId: '',
+        secretAccessKey: '',
+        publicBaseUrl: '',
+        presignExpiresSeconds: 300,
+        uploadTtlSeconds: 1800,
+      },
+    },
+    // Email transaksional (Resend).
+    // Tanpa `apiKey`, provider otomatis `disabled`: email dilewati (bukan
+    // error) sehingga development lokal tetap berjalan tanpa kredensial.
+    email: {
+      provider: '',
+      apiKey: '',
+      fromEmail: '',
+      fromName: 'Katha',
+      replyTo: '',
+      // Base URL untuk membangun tautan verifikasi/reset di dalam email.
+      appBaseUrl: '',
+      // Tujuan notifikasi admin. Kosong = notifikasi admin dilewati.
+      adminNotifyEmail: '',
+      timeoutMs: 10000,
+    },
+  },
+
+  routeRules: {
+    // Dashboard admin adalah aplikasi terautentikasi; render di client agar
+    // guard session/role tidak membocorkan shell admin pada SSR.
+    '/admin/**': { ssr: false },
+  },
+
   nitro: {
+    // Preset Cloudflare Pages: hasil build ada di `.output/public` (aset) dan
+    // `.output/server` (worker). Lihat `wrangler.jsonc` untuk binding R2.
+    preset: 'cloudflare-pages',
+    // Diperlukan agar `useEvent()` (dan memoasi client database per request)
+    // tersedia di Cloudflare Workers, bukan hanya Node.
+    experimental: {
+      asyncContext: true,
+    },
+    errorHandler: [apiErrorHandler],
     prerender: {
-      // Daftarkan tiap slug undangan customer di sini agar ikut pre-render.
-      routes: ['/', '/katalog', '/aurelia', '/florena', '/amalia', '/rosalia', '/budi-sinta', '/templates', '/templates/aurelia', '/templates/florena', '/templates/amalia', '/templates/rosalia'],
+      // Halaman undangan statis + katalog. Undangan yang dikelola admin
+      // dirender dinamis lewat API publik.
+      routes: [
+        '/',
+        '/katalog',
+        '/aurelia',
+        '/florena',
+        '/amalia',
+        '/rosalia',
+        '/budi-sinta',
+        '/templates',
+        '/templates/aurelia',
+        '/templates/florena',
+        '/templates/amalia',
+        '/templates/rosalia',
+      ],
     },
   },
 })

@@ -1,5 +1,5 @@
 /**
- * Tipe data undangan — KONTEN customer, terpisah dari DESIGN template.
+ * Tipe data undangan — KONTEN undangan, terpisah dari DESIGN template.
  *
  * Prinsip: satu komponen TemplateXX.vue dapat dipakai berkali-kali
  * dengan data berbeda (nanti: /budi-aisyah, /andi-rani, dst.).
@@ -11,6 +11,10 @@ export interface CouplePerson {
   /** Nama panggilan untuk cover atau monogram; default memakai nama lengkap. */
   shortName?: string
   parents: string
+  fatherName?: string
+  motherName?: string
+  /** Handle atau URL Instagram (opsional). */
+  instagram?: string
   /** Foto portrait mempelai (opsional). */
   photo?: string
 }
@@ -19,14 +23,18 @@ export interface InvitationEventItem {
   title: string
   date: string
   time: string
+  startTime?: string
+  endTime?: string
   venue: string
   address: string
+  mapsUrl?: string
 }
 
 export interface StoryItem {
   year: string
   title: string
   text: string
+  photo?: string
 }
 
 export interface GalleryItem {
@@ -38,6 +46,15 @@ export interface GiftAccount {
   bank: string
   number: string
   name: string
+}
+
+export interface InvitationVideo {
+  /** URL file video internal atau tautan http(s). */
+  src: string
+  title?: string
+  poster?: string
+  /** `upload` = file di storage, `link` = tautan eksternal (YouTube/Vimeo/dll). */
+  type?: 'upload' | 'link'
 }
 
 export interface WishItem {
@@ -79,6 +96,10 @@ export interface InvitationData {
   events: InvitationEventItem[]
   story: StoryItem[]
   gallery: GalleryItem[]
+  /** Opsi video (upload/link). Satu video aktif ditampilkan pada section video. */
+  videos?: InvitationVideo[]
+  /** Indeks video yang ditampilkan (default 0). */
+  activeVideoIndex?: number
   gifts: GiftAccount[]
   wishes: WishItem[]
   /** Ayat/kutipan inspiratif (opsional). */
@@ -113,23 +134,22 @@ export interface InvitationSectionProps {
 export type TemplateComponentName = 'aurelia' | 'florena' | 'amalia' | 'rosalia'
 
 /**
- * Satu undangan customer = TEMPLATE (desain) + DATA (konten).
- * Template tidak pernah diedit per customer — customer baru cukup tambah
- * satu entry di `data/invitations.ts` dengan key = slug URL (mis. "budi-sinta").
+ * Satu undangan = TEMPLATE (desain) + DATA (konten).
+ * Template tidak pernah diedit per undangan — data baru cukup ditambahkan
+ * sebagai entry di `data/invitations.ts` dengan key = slug URL (mis. "budi-sinta").
  * Contoh: { template: 'aurelia', data: { couple: { person1: 'Budi', ... } } }
  * dirender di URL `/budi-sinta` dengan desain Aurelia.
  */
-export interface CustomerInvitation {
+export interface StaticInvitation {
   /** Template desain yang dipakai (key registry, bukan data). */
   template: TemplateComponentName
-  /** Data/konten milik customer. */
+  /** Data/konten undangan. */
   data: InvitationData
 }
 
 /**
  * Katalog template — SATU-SATUNYA source of truth.
  * Dipakai landing catalog DAN template route.
- * (Nanti: diganti respons Laravel API dengan bentuk yang sama.)
  */
 export interface CatalogTemplate {
   id: string

@@ -117,14 +117,23 @@
             title-class="text-center font-serif text-4xl font-medium italic sm:text-5xl"
             accent="#A2D2FF"
           />
+          <InvitationVideo
+            v-if="data.videos?.length"
+            :data="data"
+            accent="#A2D2FF"
+            title="Video"
+            title-class="font-serif text-4xl font-medium italic sm:text-5xl"
+          />
           <InvitationGift :data="data" title-class="font-serif text-4xl font-medium italic sm:text-5xl" />
           <InvitationRSVP
             :data="data"
+            :slug="rsvpSlug"
             accent="#1A4F7A"
             title-class="text-center font-serif text-4xl font-medium italic sm:text-5xl"
           />
           <InvitationWishes
             :data="data"
+            :slug="rsvpSlug"
             accent="#1A4F7A"
             name-color="#8FC9FF"
             title-class="text-center font-serif text-4xl font-medium italic sm:text-5xl"
@@ -140,6 +149,7 @@
           <!-- Footer brand — di dalam split kanan saja -->
           <InvitationFooter
             bg-color="#1A4F7A"
+            bg-color-deep="#123A5C"
             text-color="#E5F0FA"
             accent-color="#8FC9FF"
             label-color="rgba(162,210,255,0.85)"
@@ -174,6 +184,7 @@ import InvitationLocation from '../sections/InvitationLocation.vue'
 import InvitationVerse from '../sections/InvitationVerse.vue'
 import InvitationStory from '../sections/InvitationStory.vue'
 import InvitationGallery from '../sections/InvitationGallery.vue'
+import InvitationVideo from '../sections/InvitationVideo.vue'
 import InvitationGift from '../sections/InvitationGift.vue'
 import InvitationRSVP from '../sections/InvitationRSVP.vue'
 import InvitationWishes from '../sections/InvitationWishes.vue'
@@ -184,6 +195,13 @@ import InvitationMusic from '../sections/InvitationMusic.vue'
 withDefaults(defineProps<{ data: InvitationData; templateName?: string }>(), {
   templateName: 'Aurelia',
 })
+
+const route = useRoute()
+/**
+ * Slug untuk endpoint RSVP. Preview admin tidak punya slug di URL sehingga
+ * nilainya kosong dan komponen jatuh ke mode demo lokal.
+ */
+const rsvpSlug = computed(() => String(route.params.slug ?? ''))
 
 const opened = ref(false)
 const closing = ref(false)

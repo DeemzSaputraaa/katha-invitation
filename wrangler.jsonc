@@ -1,0 +1,29 @@
+{
+  // Konfigurasi deployment Cloudflare Pages.
+  //
+  // Build: `npm run build` (Nuxt preset `cloudflare-pages`) menghasilkan
+  // aset statis DAN worker Pages (`_worker.js`) di `dist`.
+  // Di dashboard Pages, set:
+  //   Build command   : npm run build
+  //   Build output    : dist
+  // lalu tambahkan binding R2 di bawah (atau biarkan wrangler membacanya dari
+  // file ini saat deploy lewat CLI `wrangler pages deploy`).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "katha-undangan",
+  "compatibility_date": "2025-11-01",
+  // `nodejs_compat` dibutuhkan `node:crypto` (token & hash media) dan Buffer.
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "dist",
+  "observability": {
+    "enabled": true
+  },
+  // Binding R2 untuk membaca/menulis/menghapus objek media.
+  // `bucket_name` harus sama dengan nilai MEDIA_R2_BUCKET.
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      // PLACEHOLDER — wajib diganti dengan nama bucket R2 asli sebelum deploy.
+      "bucket_name": "katha-undangan-media"
+    }
+  ]
+}

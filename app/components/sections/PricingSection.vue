@@ -2,6 +2,7 @@
   <section id="harga" aria-labelledby="harga-heading" class="scroll-mt-20 bg-white">
     <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       <UiSectionHeading
+        id="harga-heading"
         eyebrow="Harga"
         title="Harga Jujur, Sekali Bayar"
         subtitle="Tanpa biaya tersembunyi. Semua paket sudah termasuk RSVP, peta lokasi, dan musik."

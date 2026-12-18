@@ -7,6 +7,10 @@ dist/
 .DS_Store
 Thumbs.db
 .vercel/
+.wrangler/
+.dev.vars
+.dev.vars.*
 .env
 .env.*
 !.env.example
+!.env.test.example

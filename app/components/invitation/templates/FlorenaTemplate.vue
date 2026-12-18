@@ -1,6 +1,6 @@
 <template>
   <!-- Florena: botanical stationery, sage, warm paper, and terracotta.
-       Customer content stays in InvitationData; reuse this design per customer. -->
+        Konten undangan tetap berada di InvitationData; desain dapat dipakai ulang. -->
   <div class="florena bg-[#F7F3EA] text-[#304B3E]">
     <InvitationOpening
       v-if="!opened"
@@ -69,6 +69,13 @@
             <InvitationVerse :data="data" accent="#9A563D" />
           </div>
           <InvitationGallery class="florena-gallery" :data="data" variant="masonry" title="Mekarnya Kenangan" :title-class="heading" accent="#9A563D" />
+          <InvitationVideo
+            v-if="data.videos?.length"
+            :data="data"
+            title="Video"
+            :title-class="heading"
+            accent="#9A563D"
+          />
           <div class="bg-[#EEE2D5]">
             <InvitationGift :data="data" :title-class="heading" accent="#9A563D" />
           </div>
@@ -76,8 +83,8 @@
             <p v-if="isDemo" class="mx-6 mt-10 rounded-xl border border-[#718065]/30 bg-[#E7EBDD] px-4 py-3 text-center text-xs leading-relaxed text-[#304B3E]">
               Anda sedang melihat demo. RSVP dan ucapan di bawah hanya simulasi dan akan hilang saat halaman dimuat ulang.
             </p>
-            <InvitationRSVP :data="data" :title-class="heading" accent="#304B3E" />
-            <InvitationWishes :data="data" :title-class="heading" accent="#304B3E" name-color="#9A563D" />
+            <InvitationRSVP :data="data" :slug="rsvpSlug" :title-class="heading" accent="#304B3E" />
+            <InvitationWishes :data="data" :slug="rsvpSlug" :title-class="heading" accent="#304B3E" name-color="#9A563D" />
           </div>
           <InvitationClosing :data="data" :closing-image="data.closingImage ?? data.coverImage" accent="#DEB99E" name-color="#FFF9EF" fade-color="#304B3E" />
           <InvitationFooter bg-color="#304B3E" bg-color-deep="#233B30" text-color="#F7F3EA" accent-color="#DEB99E" label-color="#D4DCCD" wa-icon-color="#F7F3EA" :template-name="templateName" />
@@ -93,7 +100,7 @@
 
 <script setup lang="ts">
 import type { InvitationData } from '~/types/invitation'
-import { getTemplateBySlug } from '~/data/templates'
+import { isDemoInvitationSlug } from '~/data/demo'
 import FlorenaPanel from './florena/FlorenaPanel.vue'
 import InvitationOpening from '../sections/InvitationOpening.vue'
 import InvitationHero from '../sections/InvitationHero.vue'
@@ -105,6 +112,7 @@ import InvitationLocation from '../sections/InvitationLocation.vue'
 import InvitationVerse from '../sections/InvitationVerse.vue'
 import InvitationStory from '../sections/InvitationStory.vue'
 import InvitationGallery from '../sections/InvitationGallery.vue'
+import InvitationVideo from '../sections/InvitationVideo.vue'
 import InvitationGift from '../sections/InvitationGift.vue'
 import InvitationRSVP from '../sections/InvitationRSVP.vue'
 import InvitationWishes from '../sections/InvitationWishes.vue'
@@ -116,7 +124,12 @@ withDefaults(defineProps<{ data: InvitationData; templateName?: string }>(), { t
 
 const heading = 'font-serif text-4xl font-normal leading-tight'
 const route = useRoute()
-const isDemo = computed(() => getTemplateBySlug(String(route.params.slug ?? '')) !== undefined)
+/**
+ * Slug untuk endpoint RSVP. Preview admin tidak punya slug di URL sehingga
+ * nilainya kosong dan komponen jatuh ke mode demo lokal.
+ */
+const rsvpSlug = computed(() => String(route.params.slug ?? ''))
+const isDemo = computed(() => isDemoInvitationSlug(rsvpSlug.value))
 const opened = ref(false)
 const leaving = ref(false)
 const reduceMotion = ref(false)

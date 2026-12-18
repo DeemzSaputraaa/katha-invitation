@@ -1,0 +1,169 @@
+/**
+ * Seed idempotent:
+ * - template katalog Katha (aurelia, florena, rosalia, amalia)
+ * - akun staff pertama (super_admin) dari ADMIN_EMAIL / ADMIN_PASSWORD
+ *
+ * Memakai driver HTTP Neon (`@neondatabase/serverless`) — sama dengan runtime
+ * aplikasi, jadi tidak ada koneksi TCP yang perlu ditutup.
+ *
+ * Jalankan setelah migrasi:
+ *   npm run db:migrate
+ *   npm run db:seed
+ */
+import { existsSync, readFileSync } from 'node:fs'
+import { neon } from '@neondatabase/serverless'
+import { argon2idAsync } from '@noble/hashes/argon2.js'
+
+function loadEnvFile(file) {
+  if (!existsSync(file)) {
+    return
+  }
+
+  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const trimmed = line.trim()
+
+    if (!trimmed || trimmed.startsWith('#') || !trimmed.includes('=')) {
+      continue
+    }
+
+    const index = trimmed.indexOf('=')
+    const key = trimmed.slice(0, index).trim()
+    let value = trimmed.slice(index + 1).trim()
+
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith('\'') && value.endsWith('\''))) {
+      value = value.slice(1, -1)
+    }
+
+    if (process.env[key] === undefined) {
+      process.env[key] = value
+    }
+  }
+}
+
+loadEnvFile('.env')
+
+const databaseUrl = (process.env.DATABASE_URL || process.env.NUXT_DATABASE_URL || '').trim()
+
+if (!databaseUrl) {
+  console.error('DATABASE_URL belum diatur. Seed dibatalkan.')
+  process.exit(1)
+}
+
+const sql = neon(databaseUrl, { arrayMode: false, fullResults: false })
+
+const templateSeeds = [
+  {
+    slug: 'aurelia',
+    component: 'aurelia',
+    name: 'Aurelia',
+    category: 'Elegant',
+    price: 99000,
+    description: 'Editorial mewah dengan serif italic anggun di atas soft blue. Untuk pernikahan gedung yang sophisticated.',
+    previewImage: '/images/templates/aurelia.svg',
+    sortOrder: 10,
+  },
+  {
+    slug: 'florena',
+    component: 'florena',
+    name: 'Florena',
+    category: 'Floral',
+    price: 99000,
+    description: 'Romantis dan hangat dengan dedaunan botanical, hijau sage, krem, serta aksen terracotta. Untuk perayaan bernuansa taman.',
+    previewImage: '/images/templates/florena.svg',
+    sortOrder: 20,
+  },
+  {
+    slug: 'rosalia',
+    component: 'rosalia',
+    name: 'Rosalia',
+    category: 'Elegant',
+    price: 99000,
+    description: 'Blush pink romantis dengan panel wine rose dan segel monogram, kartu tanggal menumpuk di bawah foto, dan galeri berbingkai kartu putih.',
+    previewImage: '/images/templates/rosalia.svg',
+    sortOrder: 30,
+  },
+  {
+    slug: 'amalia',
+    component: 'amalia',
+    name: 'Amalia',
+    category: 'Floral',
+    price: 99000,
+    description: 'Kaligrafi romantis, pink lembut, dan bingkai floral klasik. Portofolio katalog Katha.',
+    previewImage: '/images/templates/amalia.webp',
+    sortOrder: 40,
+  },
+]
+
+async function main() {
+  for (const template of templateSeeds) {
+    await sql`
+      insert into templates (
+        slug, component, name, category, description, price, preview_image, sort_order
+      ) values (
+        ${template.slug}, ${template.component}, ${template.name}, ${template.category},
+        ${template.description}, ${template.price}, ${template.previewImage}, ${template.sortOrder}
+      )
+      on conflict (slug) do nothing
+    `
+  }
+
+  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase()
+  const adminPassword = process.env.ADMIN_PASSWORD || ''
+  const adminName = (process.env.ADMIN_NAME || 'Admin Katha').trim()
+
+  if (!adminEmail || !adminPassword) {
+    console.log('Template awal siap. ADMIN_EMAIL/ADMIN_PASSWORD belum diatur; akun staff dilewati.')
+  }
+  else if (adminPassword.length < 8) {
+    throw new Error('ADMIN_PASSWORD minimal 8 karakter.')
+  }
+  else {
+    const existing = await sql`
+      select id from users
+      where lower(email) = ${adminEmail} and deleted_at is null
+      limit 1
+    `
+
+    if (existing.length > 0) {
+      await sql`
+        update users
+        set role = 'super_admin', is_active = true,
+            email_verified_at = coalesce(email_verified_at, now()),
+            updated_at = now()
+        where id = ${existing[0].id}
+      `
+      console.log(`Akun ${adminEmail} sudah ada; role super_admin & verifikasi dipastikan aktif (password tidak diubah).`)
+    }
+    else {
+      // Argon2id murni JS: hash yang sama persis dengan runtime server
+      // (tanpa modul native maupun Wasm, sehingga aman di Cloudflare Workers).
+      // Format PHC-nya identik dengan hash-wasm/@node-rs/argon2.
+      const salt = globalThis.crypto.getRandomValues(new Uint8Array(16))
+      const digest = await argon2idAsync(adminPassword, salt, {
+        t: 2,
+        m: 19456,
+        p: 1,
+        version: 19,
+        dkLen: 32,
+      })
+      const b64 = bytes => Buffer.from(bytes).toString('base64').replace(/=+$/, '')
+      const passwordHash = `$argon2id$v=19$m=19456,t=2,p=1$${b64(salt)}$${b64(digest)}`
+
+      await sql`
+        insert into users (name, email, password_hash, role, is_active, email_verified_at)
+        values (${adminName}, ${adminEmail}, ${passwordHash}, 'super_admin', true, now())
+      `
+      console.log(`Akun super_admin ${adminEmail} berhasil dibuat.`)
+    }
+  }
+
+  console.log('Seed selesai.')
+}
+
+try {
+  await main()
+}
+catch (error) {
+  console.error('Seed gagal:', error instanceof Error ? error.message : error)
+  process.exitCode = 1
+}

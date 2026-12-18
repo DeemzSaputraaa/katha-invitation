@@ -124,13 +124,22 @@
             accent="#F096BE"
           />
 
+          <InvitationVideo
+            v-if="data.videos?.length"
+            :data="data"
+            title="Video"
+            :title-class="heading"
+            accent="#F096BE"
+          />
+
           <div class="rosalia-blush">
             <InvitationGift :data="data" :title-class="heading" accent="#F096BE" />
           </div>
 
-          <InvitationRSVP :data="data" accent="#8E2A55" :title-class="heading" />
+          <InvitationRSVP :data="data" :slug="rsvpSlug" accent="#8E2A55" :title-class="heading" />
           <InvitationWishes
             :data="data"
+            :slug="rsvpSlug"
             accent="#8E2A55"
             name-color="#D4538B"
             :title-class="heading"
@@ -182,6 +191,7 @@ import InvitationLocation from '../sections/InvitationLocation.vue'
 import InvitationVerse from '../sections/InvitationVerse.vue'
 import InvitationStory from '../sections/InvitationStory.vue'
 import InvitationGallery from '../sections/InvitationGallery.vue'
+import InvitationVideo from '../sections/InvitationVideo.vue'
 import InvitationGift from '../sections/InvitationGift.vue'
 import InvitationRSVP from '../sections/InvitationRSVP.vue'
 import InvitationWishes from '../sections/InvitationWishes.vue'
@@ -195,6 +205,13 @@ withDefaults(defineProps<{ data: InvitationData; templateName?: string }>(), {
 
 /** Heading khas Rosalia: serif tegak, huruf besar, ber-tracking. */
 const heading = 'font-serif text-3xl font-semibold uppercase tracking-[0.1em] sm:text-4xl'
+
+const route = useRoute()
+/**
+ * Slug untuk endpoint RSVP. Preview admin tidak punya slug di URL sehingga
+ * nilainya kosong dan komponen jatuh ke mode demo lokal.
+ */
+const rsvpSlug = computed(() => String(route.params.slug ?? ''))
 
 const opened = ref(false)
 const closing = ref(false)
