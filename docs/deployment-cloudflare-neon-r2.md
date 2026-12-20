@@ -36,9 +36,23 @@ Arsitektur produksi memakai:
    npm run db:seed
    ```
 
-`db:seed` idempoten: template Katha (`aurelia`, `florena`, `rosalia`,
-`amalia`) dibuat bila belum ada dan akun yang sudah ada tidak akan diganti
-password-nya.
+`db:seed` idempoten: 8 template Katha (`aurelia`, `florena`, `rosalia`,
+`amalia`, `azure-garden`, `azure-garden-aria`, `noir-gold`, `ciela`) dibuat
+bila belum ada dan akun `super_admin` dari `ADMIN_EMAIL`/`ADMIN_PASSWORD`
+dibuat bila belum ada (password akun yang sudah ada tidak diganti).
+
+Untuk menambah akun `admin` biasa (atau akun staff lain), jalankan
+`npm run staff:create`:
+
+```bash
+npm run staff:create -- --role admin \
+  --email staff@katha.web.id \
+  --password "ganti-dengan-password-kuat" \
+  --name "Admin Katha"
+```
+
+Role yang tersedia hanya `admin` dan `super_admin`. Gunakan
+`--update-password` bila ingin mengganti password akun yang sudah ada.
 
 > Integration test hanya menerima nama database yang diakhiri `_test`. Salin
 > `.env.test.example` menjadi `.env.test`, isi URL database test, lalu jalankan
@@ -72,7 +86,7 @@ tetap berjalan, tetapi verifikasi email dan reset password tidak mengirim email.
 ## 5. Buat Cloudflare Pages project
 
 1. Buat project Pages dari repository GitHub.
-2. Pilih branch production (`master`).
+2. Pilih branch production (`main`).
 3. Atur build configuration:
 
    | Pengaturan | Nilai |
