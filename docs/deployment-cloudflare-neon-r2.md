@@ -9,7 +9,7 @@ Arsitektur produksi memakai:
 - **Resend** untuk verifikasi email dan reset password.
 
 > Jangan isi kredensial di repository. Salin `.env.example` untuk lokal dan
-> masukkan nilai sensitif melalui **Cloudflare Pages → Settings → Environment
+> masukkan nilai sensitif melalui **Cloudflare Pages â†’ Settings â†’ Environment
 > variables** di production/staging.
 
 ## 1. Prasyarat
@@ -30,7 +30,7 @@ Arsitektur produksi memakai:
    mesin tepercaya:
 
    ```bash
-   DATABASE_URL="postgresql://…/katha?sslmode=require" npm run db:migrate
+   DATABASE_URL="postgresql://â€¦/katha?sslmode=require" npm run db:migrate
    ADMIN_EMAIL="admin@katha.web.id" \
    ADMIN_PASSWORD="ganti-dengan-password-kuat" \
    npm run db:seed
@@ -60,7 +60,7 @@ Role yang tersedia hanya `admin` dan `super_admin`. Gunakan
 
 ## 3. Siapkan bucket R2
 
-1. Di **Cloudflare Dashboard → R2**, buat bucket `katha-undangan-media`.
+1. Di **Cloudflare Dashboard â†’ R2**, buat bucket `katha-invitations-media`.
    Nama ini harus sama dengan `bucket_name` pada `wrangler.jsonc`.
 2. Buat API token R2 dengan izin **Object Read & Write** terbatas ke bucket
    tersebut.
@@ -104,7 +104,7 @@ tetap berjalan, tetapi verifikasi email dan reset password tidak mengirim email.
    | `NUXT_DATABASE_SSL` | `auto` |
    | `NUXT_MEDIA_DRIVER` | `r2` |
    | `NUXT_MEDIA_R2_ACCOUNT_ID` | Cloudflare account ID |
-   | `NUXT_MEDIA_R2_BUCKET_NAME` | `katha-undangan-media` |
+   | `NUXT_MEDIA_R2_BUCKET_NAME` | `katha-invitations-media` |
    | `NUXT_MEDIA_R2_ACCESS_KEY_ID` | R2 access key ID |
    | `NUXT_MEDIA_R2_SECRET_ACCESS_KEY` | R2 secret access key |
    | `NUXT_MEDIA_R2_PUBLIC_BASE_URL` | opsional, URL domain media |
@@ -121,7 +121,7 @@ tetap berjalan, tetapi verifikasi email dan reset password tidak mengirim email.
 
 ## 6. Hubungkan domain
 
-1. Tambahkan `katha.web.id` di **Pages → Custom domains**.
+1. Tambahkan `katha.web.id` di **Pages â†’ Custom domains**.
 2. Ikuti instruksi DNS Cloudflare hingga status domain aktif.
 3. Pastikan `NUXT_EMAIL_APP_BASE_URL=https://katha.web.id`.
 4. Setelah domain aktif, uji canonical URL, Open Graph, login, upload media,

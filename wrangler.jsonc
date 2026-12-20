@@ -18,12 +18,11 @@
     "enabled": true
   },
   // Binding R2 untuk membaca/menulis/menghapus objek media.
-  // `bucket_name` harus sama dengan nilai MEDIA_R2_BUCKET.
+  // `bucket_name` harus sama dengan nilai NUXT_MEDIA_R2_BUCKET_NAME.
   "r2_buckets": [
     {
       "binding": "MEDIA_BUCKET",
-      // PLACEHOLDER — wajib diganti dengan nama bucket R2 asli sebelum deploy.
-      "bucket_name": "katha-undangan-media"
+      "bucket_name": "katha-invitations-media"
     }
   ]
 }
