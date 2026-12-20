@@ -11,6 +11,7 @@ import type { CreatedSession, SessionRequestMeta } from './session-service'
 import { createSession } from './session-service'
 import { consumeRateLimit, type RateLimitPolicy } from './rate-limit-service'
 import { recordAuditLog, writeAuditLog } from '../admin/audit-service'
+import { logSafeServerError } from '../../utils/server-error-log'
 
 export const LOGIN_EMAIL_RATE_LIMIT: RateLimitPolicy = {
   limit: 5,
@@ -40,6 +41,32 @@ function throwRateLimited(retryAfterSeconds: number): never {
     'Terlalu banyak percobaan. Silakan coba lagi nanti.',
     { retryAfterSeconds },
   )
+}
+
+function isClientApiError(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null) {
+    return false
+  }
+
+  const statusCode = (error as { statusCode?: unknown }).statusCode
+  return typeof statusCode === 'number' && statusCode >= 400 && statusCode < 500
+}
+
+/**
+ * Menjalankan satu tahap login dan mencatat tahap mana yang gagal bila terjadi
+ * error server (>= 500 / non-HTTP). Tidak pernah mencatat input pengguna.
+ */
+async function runLoginStep<T>(stage: string, operation: () => Promise<T>): Promise<T> {
+  try {
+    return await operation()
+  }
+  catch (error) {
+    if (!isClientApiError(error)) {
+      logSafeServerError('[auth-login]', error, { stage })
+    }
+
+    throw error
+  }
 }
 
 async function enforceRateLimit(key: string, policy: RateLimitPolicy): Promise<void> {
@@ -118,17 +145,27 @@ export async function loginUser(
 ): Promise<LoginResult> {
   const email = normalizeEmail(input.email)
 
-  await enforceRateLimit(loginIpKey(meta.ipAddress), LOGIN_IP_RATE_LIMIT)
-  await enforceRateLimit(loginEmailKey(email), LOGIN_EMAIL_RATE_LIMIT)
+  await runLoginStep(
+    'rate_limit_ip',
+    () => enforceRateLimit(loginIpKey(meta.ipAddress), LOGIN_IP_RATE_LIMIT),
+  )
+  await runLoginStep(
+    'rate_limit_email',
+    () => enforceRateLimit(loginEmailKey(email), LOGIN_EMAIL_RATE_LIMIT),
+  )
 
-  const user = await findUserByEmail(email)
+  const user = await runLoginStep('find_user', () => findUserByEmail(email))
   let passwordValid = false
 
   if (user?.passwordHash) {
-    passwordValid = await verifyPassword(user.passwordHash, input.password)
+    const passwordHash = user.passwordHash
+    passwordValid = await runLoginStep(
+      'verify_password',
+      () => verifyPassword(passwordHash, input.password),
+    )
   }
   else {
-    await verifyDummyPassword(input.password)
+    await runLoginStep('verify_password_dummy', () => verifyDummyPassword(input.password))
   }
 
   if (!user || !passwordValid) {
@@ -161,7 +198,7 @@ export async function loginUser(
   // kegagalan di tengah tidak menghasilkan login tanpa jejak audit: audit
   // ditulis lebih dulu, baru session dibuat.
   if (isStaffRole(user.role)) {
-    await writeAuditLog(db, {
+    await runLoginStep('audit_login_success', () => writeAuditLog(db, {
       actorUserId: user.id,
       actorRole: user.role,
       action: 'auth.login_success',
@@ -170,21 +207,21 @@ export async function loginUser(
       metadata: { method: 'password' },
       ipAddress: meta.ipAddress,
       userAgent: meta.userAgent,
-    })
+    }))
   }
 
-  const session = await createSession(
+  const session = await runLoginStep('create_session', () => createSession(
     user.id,
     { ipAddress: meta.ipAddress, userAgent: meta.userAgent },
     {},
     db,
-  )
+  ))
 
-  const [updatedUser] = await db
+  const [updatedUser] = await runLoginStep('update_last_login', () => db
     .update(users)
     .set({ lastLoginAt: now })
     .where(and(eq(users.id, user.id), isNull(users.deletedAt)))
-    .returning()
+    .returning())
 
   return {
     user: updatedUser ?? { ...user, lastLoginAt: now },

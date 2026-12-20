@@ -1,6 +1,7 @@
-import { send, setResponseHeaders, setResponseStatus } from 'h3'
+import { getRequestHeader, send, setResponseHeaders, setResponseStatus } from 'h3'
 import { defineNitroErrorHandler } from 'nitropack/runtime/error'
 import type { ApiErrorResponse } from './utils/api-response'
+import { logSafeServerError } from './utils/server-error-log'
 
 function isApiPath(path: string): boolean {
   return path === '/api' || path.startsWith('/api/')
@@ -26,8 +27,15 @@ export default defineNitroErrorHandler((error, event, { defaultHandler }) => {
     : (existing?.error?.message ?? error.message ?? 'Permintaan gagal.')
 
   if (isSensitive) {
-    // Hanya pesan generik yang dicatat; nilai body/token/password tidak pernah masuk log.
-    console.error(`[api-error] ${event.method} ${statusCode} ${code}`)
+    // Hanya metadata error yang sudah diredaksi yang dicatat; nilai body/token/
+    // password/connection string/parameter query tidak pernah masuk log.
+    logSafeServerError('[api-error]', error, {
+      method: event.method,
+      path: event.path,
+      status: statusCode,
+      code,
+      ray: getRequestHeader(event, 'cf-ray'),
+    })
   }
 
   const payload: ApiErrorResponse = {

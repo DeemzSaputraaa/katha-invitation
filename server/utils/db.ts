@@ -2,6 +2,7 @@ import { neon } from '@neondatabase/serverless'
 import { sql } from 'drizzle-orm'
 import { drizzle, type NeonHttpDatabase } from 'drizzle-orm/neon-http'
 import * as schema from '../database/schema'
+import { logSafeServerError } from './server-error-log'
 
 /**
  * Tipe database aplikasi. Memakai driver HTTP Neon (`drizzle-orm/neon-http`)
@@ -60,6 +61,13 @@ export function getDb(): AppDatabase {
   const databaseUrl = getDatabaseUrl()
 
   if (!databaseUrl) {
+    const config = readDatabaseRuntimeConfig()
+    // Hanya mencatat keberadaan variabel (bukan nilainya) untuk diagnosis konfigurasi.
+    console.error('[db] Konfigurasi koneksi database tidak tersedia.', JSON.stringify({
+      runtimeConfigDatabaseUrl: Boolean(config.databaseUrl),
+      nuxtDatabaseUrl: Boolean(process.env.NUXT_DATABASE_URL),
+      databaseUrl: Boolean(process.env.DATABASE_URL),
+    }))
     throw createError({
       statusCode: 500,
       statusMessage: 'Database unavailable',
@@ -123,7 +131,11 @@ export async function checkDatabaseHealth(): Promise<DatabaseHealthStatus> {
       latencyMs: Date.now() - startedAt,
     }
   }
-  catch {
+  catch (error) {
+    logSafeServerError('[db] Pemeriksaan kesehatan database gagal', error, {
+      stage: 'health_check',
+    })
+
     return {
       configured: true,
       status: 'unreachable',
