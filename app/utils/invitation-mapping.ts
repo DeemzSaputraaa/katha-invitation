@@ -15,6 +15,9 @@ export function contentToInvitationData(content: AdminInvitationContent): Invita
       person1: {
         name: content.couple.person1.name,
         shortName: content.couple.person1.shortName,
+        gender: content.couple.person1.gender === 'pria' || content.couple.person1.gender === 'wanita'
+          ? content.couple.person1.gender
+          : undefined,
         parents: content.couple.person1.parents,
         fatherName: content.couple.person1.fatherName,
         motherName: content.couple.person1.motherName,
@@ -24,6 +27,9 @@ export function contentToInvitationData(content: AdminInvitationContent): Invita
       person2: {
         name: content.couple.person2.name,
         shortName: content.couple.person2.shortName,
+        gender: content.couple.person2.gender === 'pria' || content.couple.person2.gender === 'wanita'
+          ? content.couple.person2.gender
+          : undefined,
         parents: content.couple.person2.parents,
         fatherName: content.couple.person2.fatherName,
         motherName: content.couple.person2.motherName,
@@ -60,7 +66,11 @@ export function contentToInvitationData(content: AdminInvitationContent): Invita
       text: story.text,
       photo: story.photo,
     })),
-    gallery: (content.gallery ?? []).map(item => ({ src: item.src, alt: item.alt })),
+    gallery: (content.gallery ?? []).map(item => ({
+      src: item.src,
+      alt: item.alt,
+      srcset: item.srcset,
+    })),
     videos: (content.videos ?? []).map(video => ({
       src: video.src,
       title: video.title,

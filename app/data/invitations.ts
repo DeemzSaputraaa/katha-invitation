@@ -430,6 +430,246 @@ export const invitations: Record<string, StaticInvitation> = {
       ],
     },
   },
+
+  // ── DEMO Azure Garden (template premium botanical biru). URL: /azure-garden.
+  // Demo katalog dengan pasangan contoh Aurora & Rendra — jangan diedit per undangan.
+  'azure-garden': {
+    template: 'azure-garden',
+    data: {
+      greeting: 'Assalamu’alaikum warahmatullahi wabarakatuh',
+      invitationLabel: 'The Wedding Of',
+      couple: {
+        person1: {
+          name: 'Rendra Adhitama',
+          shortName: 'Rendra',
+          parents: '',
+          fatherName: 'Bambang Adhitama',
+          motherName: 'Sekar Ayu',
+          instagram: '@rendraadhitama',
+          photo: '/images/gallery/mempelaipria.jpg',
+        },
+        person2: {
+          name: 'Aurora Kirana',
+          shortName: 'Aurora',
+          parents: '',
+          fatherName: 'Wisnu Pradana',
+          motherName: 'Ratna Kusuma',
+          instagram: '@aurorakirana',
+          photo: '/images/gallery/mempelaiwanita.jpg',
+        },
+      },
+      dateLabel: 'Sabtu, 12 Juni 2027',
+      shortDateLabel: '12 . 06 . 2027',
+      countdownTo: '2027-06-12T08:00:00+07:00',
+      coverImage: '/images/gallery/berdua1.jpg',
+      heroSlides: [
+        { src: '/images/gallery/berdua1.jpg', alt: 'Aurora & Rendra di taman' },
+        { src: '/images/gallery/berdua3.jpg', alt: 'Potret kebersamaan Aurora & Rendra' },
+      ],
+      closingImage: '/images/gallery/berdua6.jpg',
+      musicUrl: '/audio/romantic-pieces-1.mp3',
+      venue: {
+        name: 'The Azure Garden Estate',
+        address: 'Jl. Raya Ciawi No. 18, Bogor, Jawa Barat',
+        mapsUrl: venueMaps('The Azure Garden Estate Bogor'),
+      },
+      verse: {
+        source: 'Q.S. Ar-Rum : 21',
+        text: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
+      },
+      events: [
+        {
+          title: 'Akad Nikah',
+          date: '2027-06-12',
+          time: '',
+          startTime: '08:00',
+          endTime: '10:00',
+          venue: 'The Azure Garden Estate',
+          address: 'Jl. Raya Ciawi No. 18, Bogor',
+          mapsUrl: venueMaps('The Azure Garden Estate Bogor'),
+        },
+        {
+          title: 'Resepsi',
+          date: '2027-06-12',
+          time: '',
+          startTime: '11:00',
+          endTime: '14:00',
+          venue: 'The Azure Garden Estate',
+          address: 'Jl. Raya Ciawi No. 18, Bogor',
+          mapsUrl: venueMaps('The Azure Garden Estate Bogor'),
+        },
+      ],
+      story: [
+        { year: '2018', title: 'Kursi paling belakang', text: 'Sebuah kelas fotografi mempertemukan kami di kursi paling belakang — satu kamera, dua sudut pandang.', photo: '/images/gallery/berdua2.jpg' },
+        { year: '2021', title: 'Musim hujan pertama', text: 'Perjalanan ke kebun raya saat hujan menjadi kebiasaan kecil yang selalu kami tunggu.', photo: '' },
+        { year: '2025', title: 'Sebuah janji', text: 'Di antara bunga dan doa kedua keluarga, kami memilih berjalan ke arah yang sama.', photo: '/images/gallery/berdua4.jpg' },
+      ],
+      gallery: [
+        { src: '/images/gallery/berdua1.jpg', alt: 'Aurora & Rendra di taman' },
+        { src: '/images/gallery/berdua2.jpg', alt: 'Momen hangat Aurora & Rendra' },
+        { src: '/images/gallery/berdua3.jpg', alt: 'Potret Aurora & Rendra' },
+        { src: '/images/gallery/berdua4.jpg', alt: 'Kebersamaan Aurora & Rendra' },
+        { src: '/images/gallery/berdua5.jpg', alt: 'Senyum Aurora & Rendra' },
+        { src: '/images/gallery/berdua6.jpg', alt: 'Kenangan Aurora & Rendra' },
+      ],
+      videos: [],
+      activeVideoIndex: 0,
+      gifts: [
+        { bank: 'Bank BCA', number: '321 654 9870', name: 'Aurora Kirana' },
+        { bank: 'Bank Mandiri', number: '789 012 3456', name: 'Rendra Adhitama' },
+      ],
+      giftAddress: {
+        name: 'Aurora & Rendra',
+        phone: '0813-0000-1111',
+        address: 'Jl. Raya Ciawi No. 18, Bogor, Jawa Barat',
+      },
+      wishes: [
+        { name: 'Keluarga Pradana', message: 'Semoga rumah tangga kalian tumbuh seperti taman yang selalu dirawat — rindang, teduh, dan penuh syukur.' },
+        { name: 'Sasha & Dimas', message: 'Selamat menempuh hidup baru, Aurora dan Rendra. Sampai jumpa di hari bahagia!' },
+      ],
+      opening: [
+        'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyempurnakan separuh agama kami dalam ikatan suci pernikahan.',
+      ],
+      closing: [
+        'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir untuk memberikan doa restu.',
+        'Kami yang berbahagia,',
+      ],
+    },
+  },
+}
+
+// Varian Aria memakai konten demo Azure Garden yang sama — yang berbeda hanya
+// layout komponennya. Dengan begitu data demo tidak perlu diduplikasi.
+const azureGardenDemo = invitations['azure-garden']
+
+if (azureGardenDemo) {
+  invitations['azure-garden-aria'] = {
+    template: 'azure-garden-aria',
+    data: azureGardenDemo.data,
+  }
+
+  // Ciela: palet pink–biru, layout kanan-kiri, tanpa bunga. Data demo sama
+  // dengan Azure Garden agar konten tidak diduplikasi.
+  invitations['ciela'] = {
+    template: 'ciela',
+    data: azureGardenDemo.data,
+  }
+}
+
+// ── DEMO katalog Noir Gold (URL demo: /noir-gold).
+// Data fiktif bernuansa walimatul ursy (akad + resepsi di kediaman mempelai
+// wanita) agar demo punya karakter sendiri, bukan meminjam data Azure Garden.
+// Semua foto memakai aset dummy /images/gallery.
+invitations['noir-gold'] = {
+  template: 'noir-gold',
+  data: {
+    greeting: 'Assalamu’alaikum Warahmatullahi Wabarakatuh',
+    invitationLabel: 'Walimatul Ursy',
+    couple: {
+      person1: {
+        name: 'Bima Arya Saputra',
+        shortName: 'Bima',
+        parents: 'Putra kedua dari Bpk. Hendra Saputra & Ibu Ratna Wulandari — Jl. Melati No. 12, Desa Sukamaju, Kec. Ciawi, Kab. Bogor',
+        photo: '/images/gallery/mempelaipria.jpg',
+      },
+      person2: {
+        name: 'Nadia Ayu Lestari',
+        shortName: 'Nadia',
+        parents: 'Putri pertama dari Bpk. Agus Setiawan & Ibu Siti Rahayu — Jl. Kenanga No. 8, Desa Sukamaju, Kec. Ciawi, Kab. Bogor',
+        photo: '/images/gallery/mempelaiwanita.jpg',
+      },
+    },
+    coverImage: '/images/gallery/berdua1.jpg',
+    heroSlides: [
+      { src: '/images/gallery/berdua1.jpg', alt: 'Foto bersama Bima & Nadia 1' },
+      { src: '/images/gallery/berdua3.jpg', alt: 'Foto bersama Bima & Nadia 2' },
+      { src: '/images/gallery/berdua4.jpg', alt: 'Foto bersama Bima & Nadia 3' },
+      { src: '/images/gallery/berdua5.jpg', alt: 'Foto bersama Bima & Nadia 4' },
+    ],
+    closingImage: '/images/gallery/berdua6.jpg',
+    musicUrl: '/audio/romantic-pieces-1.mp3',
+    dateLabel: 'Sabtu, 19 Juni 2027',
+    shortDateLabel: '19 . 06 . 2027',
+    countdownTo: '2027-06-19T08:00:00+07:00',
+    venue: {
+      name: 'Kediaman Mempelai Wanita',
+      address: 'Jl. Kenanga No. 8, Desa Sukamaju, Kec. Ciawi, Kab. Bogor, Jawa Barat',
+      mapsUrl: venueMaps('Desa Sukamaju Ciawi Bogor'),
+    },
+    verse: {
+      source: 'Q.S. Ar-Rum : 21',
+      text: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.',
+    },
+    events: [
+      {
+        title: 'Akad Nikah',
+        date: 'Sabtu, 19 Juni 2027',
+        time: '08.00 WIB – Selesai',
+        venue: 'Kediaman Mempelai Wanita',
+        address: 'Jl. Kenanga No. 8, Desa Sukamaju, Kec. Ciawi, Kab. Bogor, Jawa Barat',
+      },
+      {
+        title: 'Resepsi',
+        date: 'Sabtu, 19 Juni 2027',
+        time: '11.00 WIB – Selesai',
+        venue: 'Kediaman Mempelai Wanita',
+        address: 'Jl. Kenanga No. 8, Desa Sukamaju, Kec. Ciawi, Kab. Bogor, Jawa Barat',
+      },
+    ],
+    story: [
+      {
+        year: '2019',
+        title: 'Pertemuan pertama',
+        text: 'Sebuah acara keluarga mempertemukan kami di meja paling ujung — dua orang yang awalnya hanya bertukar sapaan singkat.',
+        photo: '/images/gallery/berdua2.jpg',
+      },
+      {
+        year: '2022',
+        title: 'Mulai berjalan bersama',
+        text: 'Dari obrolan panjang selepas maghrib hingga perjalanan kecil di akhir pekan, kami belajar saling menemani.',
+        photo: '',
+      },
+      {
+        year: '2026',
+        title: 'Sebuah janji',
+        text: 'Di hadapan kedua keluarga, kami memilih melangkah bersama dan menyempurnakan niat dalam ikatan yang halal.',
+        photo: '/images/gallery/berdua4.jpg',
+      },
+    ],
+    gallery: [
+      { src: '/images/gallery/berdua1.jpg', alt: 'Momen Bima & Nadia 1' },
+      { src: '/images/gallery/berdua2.jpg', alt: 'Momen Bima & Nadia 2' },
+      { src: '/images/gallery/berdua3.jpg', alt: 'Momen Bima & Nadia 3' },
+      { src: '/images/gallery/berdua4.jpg', alt: 'Momen Bima & Nadia 4' },
+      { src: '/images/gallery/berdua5.jpg', alt: 'Momen Bima & Nadia 5' },
+      { src: '/images/gallery/berdua6.jpg', alt: 'Momen Bima & Nadia 6' },
+    ],
+    // Nomor rekening fiktif — hanya untuk demo katalog.
+    gifts: [
+      { bank: 'Bank BCA', number: '123 456 7890', name: 'Nadia Ayu Lestari' },
+      { bank: 'Bank Mandiri', number: '098 765 4321', name: 'Bima Arya Saputra' },
+    ],
+    wishes: [
+      { name: 'Keluarga Pratama', message: 'Barakallahu lakuma wa baraka alaikuma wa jama’a bainakuma fii khair. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' },
+      { name: 'Dinda & Fajar', message: 'Selamat menempuh hidup baru, Bima dan Nadia. Sampai jumpa di hari bahagia!' },
+    ],
+    giftAddress: {
+      name: 'Bima & Nadia',
+      phone: '0812-0000-0000',
+      address: 'Jl. Melati No. 12, Desa Sukamaju, Kec. Ciawi, Kab. Bogor, Jawa Barat',
+    },
+    opening: [
+      'Dengan penuh rasa syukur kehadirat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara walimatul ursy putra-putri kami.',
+    ],
+    closing: [
+      'Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih.',
+      'Wassalamu’alaikum Wr. Wb.',
+      'Hormat kami yang berbahagia,',
+      'Keluarga Besar Bpk. Agus Setiawan & Ibu Siti Rahayu',
+      'Keluarga Besar Bpk. Hendra Saputra & Ibu Ratna Wulandari',
+      'Turut mengundang: Segenap keluarga besar.',
+    ],
+  },
 }
 
 export function getInvitation(slug: string): StaticInvitation | undefined {

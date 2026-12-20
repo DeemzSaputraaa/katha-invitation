@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="azAriaTitle azAriaDesc">
+  <title id="azAriaTitle">Azure Garden Aria</title>
+  <desc id="azAriaDesc">Pratinjau template Azure Garden Aria: panel nama navy di kiri dan kolom undangan botanical biru di kanan.</desc>
+  <defs>
+    <linearGradient id="azAriaBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B4772"/>
+      <stop offset="46%" stop-color="#243E65"/>
+      <stop offset="100%" stop-color="#1B3050"/>
+    </linearGradient>
+    <linearGradient id="azAriaPhoto" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCE7F1"/>
+      <stop offset="55%" stop-color="#B9CCDF"/>
+      <stop offset="100%" stop-color="#7896B7"/>
+    </linearGradient>
+    <radialGradient id="azAriaGlow" cx="0.15" cy="0.08" r="0.9">
+      <stop offset="0%" stop-color="#7896B7" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#243E65" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="#FAF9F6"/>
+
+  <!-- LEFT PANEL -->
+  <rect width="300" height="800" fill="url(#azAriaBg)"/>
+  <rect width="300" height="800" fill="url(#azAriaGlow)"/>
+
+  <g stroke="#DCE7F1" stroke-opacity="0.65" fill="none" stroke-linecap="round">
+    <path d="M14 10c44 8 82 31 111 67 24 30 38 64 43 104" stroke-width="1.4"/>
+    <path d="M44 21c-5 25 2 44 16 58 9-20 7-40-16-58Z" fill="#657C69" fill-opacity="0.5" stroke="none"/>
+    <path d="M74 34c24-5 42 2 55 18-19 8-38 4-55-18Z" fill="#657C69" fill-opacity="0.42" stroke="none"/>
+    <path d="M101 58c-2 24 5 42 21 56 8-20 4-39-21-56Z" fill="#657C69" fill-opacity="0.55" stroke="none"/>
+  </g>
+  <g transform="translate(64 62)">
+    <ellipse rx="15" ry="26" fill="#DCE7F1" fill-opacity="0.45"/>
+    <ellipse rx="15" ry="26" transform="rotate(60)" fill="#DCE7F1" fill-opacity="0.38"/>
+    <ellipse rx="15" ry="26" transform="rotate(120)" fill="#DCE7F1" fill-opacity="0.5"/>
+    <ellipse rx="15" ry="26" transform="rotate(180)" fill="#DCE7F1" fill-opacity="0.34"/>
+    <ellipse rx="15" ry="26" transform="rotate(240)" fill="#DCE7F1" fill-opacity="0.44"/>
+    <ellipse rx="15" ry="26" transform="rotate(300)" fill="#DCE7F1" fill-opacity="0.4"/>
+    <circle r="7" fill="#B9A477"/>
+  </g>
+
+  <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#F4F7FB">
+    <text x="150" y="236" font-size="9" letter-spacing="5" fill="#DCE7F1" fill-opacity="0.8" font-family="Verdana, sans-serif">THE WEDDING OF</text>
+    <circle cx="150" cy="290" r="25" fill="none" stroke="#B9A477" stroke-opacity="0.7"/>
+    <text x="150" y="298" font-size="17" letter-spacing="2" fill="#EFE4C8">AR</text>
+    <text x="150" y="376" font-size="42" letter-spacing="0.5">Aurora</text>
+    <text x="150" y="410" font-size="18" fill="#D8C8A4" font-style="italic">&amp;</text>
+    <text x="150" y="456" font-size="42" letter-spacing="0.5">Rendra</text>
+    <path d="M62 490h56" stroke="#B9A477" stroke-opacity="0.8"/>
+    <path d="M182 490h56" stroke="#B9A477" stroke-opacity="0.8"/>
+    <text x="150" y="495" font-size="11" fill="#D8C8A4">✦</text>
+    <text x="150" y="530" font-size="16" fill="#E8F0F8" font-style="italic">Sabtu, 12 Juni 2027</text>
+    <text x="150" y="556" font-size="8" letter-spacing="3" fill="#DCE7F1" fill-opacity="0.62" font-family="Verdana, sans-serif">THE AZURE GARDEN</text>
+  </g>
+
+  <g stroke="#DCE7F1" stroke-opacity="0.4" fill="none" stroke-linecap="round">
+    <path d="M58 800c5-58 12-106 26-148" stroke-width="1.2"/>
+    <path d="M63 750c-19-14-28-32-29-51 18 5 32 21 35 42" fill="#8AA08C" fill-opacity="0.38" stroke="none"/>
+    <path d="M67 712c18-12 28-27 32-45-17 4-30 17-35 36" fill="#8AA08C" fill-opacity="0.46" stroke="none"/>
+    <path d="M242 800c-5-58-12-106-26-148" stroke-width="1.2"/>
+    <path d="M237 750c19-14 28-32 29-51-18 5-32 21-35 42" fill="#8AA08C" fill-opacity="0.38" stroke="none"/>
+  </g>
+
+  <!-- RIGHT PANEL -->
+  <rect x="300" y="0" width="300" height="800" fill="#FAF9F6"/>
+
+  <g stroke="#243E65" stroke-opacity="0.18" fill="none" stroke-linecap="round">
+    <path d="M300 800c20-70 52-126 96-168" stroke-width="1.2"/>
+    <path d="M344 690c-16-14-22-31-20-49 16 8 26 23 26 43" fill="#657C69" fill-opacity="0.22" stroke="none"/>
+    <path d="M368 650c17-8 29-21 35-38-17 1-31 12-39 30" fill="#657C69" fill-opacity="0.2" stroke="none"/>
+  </g>
+
+  <rect x="340" y="96" width="220" height="368" fill="url(#azAriaPhoto)" stroke="#B9A477" stroke-opacity="0.5"/>
+  <rect x="350" y="106" width="200" height="348" fill="none" stroke="#FAF9F6" stroke-opacity="0.55"/>
+  <path d="M340 110h20M340 110v20" stroke="#B9A477" stroke-opacity="0.85" stroke-width="1.3" fill="none"/>
+  <path d="M560 450h-20M560 450v-20" stroke="#B9A477" stroke-opacity="0.85" stroke-width="1.3" fill="none"/>
+
+  <g transform="translate(450 280)" fill="#FAF9F6" fill-opacity="0.5">
+    <ellipse rx="18" ry="30"/>
+    <ellipse rx="18" ry="30" transform="rotate(60)"/>
+    <ellipse rx="18" ry="30" transform="rotate(120)"/>
+    <ellipse rx="18" ry="30" transform="rotate(180)"/>
+    <ellipse rx="18" ry="30" transform="rotate(240)"/>
+    <ellipse rx="18" ry="30" transform="rotate(300)"/>
+    <circle r="8" fill="#B9A477" fill-opacity="0.9"/>
+  </g>
+
+  <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#243E65">
+    <text x="450" y="518" font-size="9" letter-spacing="4" fill="#7896B7" font-family="Verdana, sans-serif">AZURE GARDEN ARIA</text>
+    <text x="450" y="556" font-size="23" font-style="italic">Aurora &amp; Rendra</text>
+    <path d="M392 582h42" stroke="#B9A477" stroke-opacity="0.8"/>
+    <path d="M466 582h42" stroke="#B9A477" stroke-opacity="0.8"/>
+    <text x="450" y="587" font-size="10" fill="#B9A477">✦</text>
+    <text x="450" y="616" font-size="11" letter-spacing="2" fill="#5C6779" font-family="Verdana, sans-serif">12 . 06 . 2027</text>
+  </g>
+
+  <rect x="372" y="662" width="156" height="40" rx="20" fill="none" stroke="#B9A477" stroke-opacity="0.8"/>
+  <text x="450" y="687" text-anchor="middle" font-size="9" letter-spacing="3" fill="#243E65" font-family="Verdana, sans-serif">BUKA UNDANGAN</text>
+
+  <g stroke="#B9A477" stroke-opacity="0.35" fill="none">
+    <path d="M340 760h220"/>
+  </g>
+  <text x="450" y="782" text-anchor="middle" font-size="7" letter-spacing="3" fill="#7896B7" font-family="Verdana, sans-serif">SPLIT LAYOUT</text>
+</svg>

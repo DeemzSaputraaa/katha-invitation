@@ -139,9 +139,17 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    // Preset Cloudflare Pages: hasil build ada di `.output/public` (aset) dan
-    // `.output/server` (worker). Lihat `wrangler.jsonc` untuk binding R2.
-    preset: 'cloudflare-pages',
+    // Preset Cloudflare Pages: hasil build ada di `dist` (aset + `_worker.js`).
+    // Lihat `wrangler.jsonc` untuk binding R2.
+    //
+    // Preset ini SENGAJA hanya dipakai saat build produksi. Di `nuxt dev` Nitro
+    // memakai runtime Node biasa karena emulasi `cloudflare-dev` menjalankan
+    // aplikasi di dalam `workerd`: startup bertambah ~10 detik dan di Windows
+    // proses `workerd` kerap mati di tengah jalan. Bila itu terjadi, proxy dev
+    // Nitro tidak punya tujuan dan mengembalikan 503 "Dev server is
+    // unavailable". Di lokal media memakai driver filesystem, jadi binding R2
+    // memang tidak dibutuhkan saat development.
+    preset: process.env.NODE_ENV === 'development' ? undefined : 'cloudflare-pages',
     // Diperlukan agar `useEvent()` (dan memoasi client database per request)
     // tersedia di Cloudflare Workers, bukan hanya Node.
     experimental: {
@@ -158,12 +166,20 @@ export default defineNuxtConfig({
         '/florena',
         '/amalia',
         '/rosalia',
+        '/azure-garden',
+        '/azure-garden-aria',
+        '/noir-gold',
+        '/ciela',
         '/budi-sinta',
         '/templates',
         '/templates/aurelia',
         '/templates/florena',
         '/templates/amalia',
         '/templates/rosalia',
+        '/templates/azure-garden',
+        '/templates/azure-garden-aria',
+        '/templates/noir-gold',
+        '/templates/ciela',
       ],
     },
   },

@@ -7,10 +7,14 @@
  *
  *   landing, /katalog, halaman auth/admin -> Fraunces + Plus Jakarta Sans
  *   aurelia, florena, rosalia, budi-sinta -> Fraunces + Plus Jakarta Sans
+ *   azure-garden, azure-garden-aria       -> Cormorant Garamond + Manrope
+ *   noir-gold                             -> Cinzel + Jost
+ *   ciela                                 -> Prata + Outfit
  *   amalia                                -> tanpa Google Fonts (woff2 lokal)
  *
- * Brand Katha memakai dua keluarga font saja: Fraunces (serif display) dan
- * Plus Jakarta Sans (sans). Pemetaan ini dijaga sinkron oleh
+ * Brand platform Katha memakai dua keluarga font saja: Fraunces (serif
+ * display) dan Plus Jakarta Sans (sans). Font tambahan hanya untuk template
+ * undangan yang memang memilikinya. Pemetaan ini dijaga sinkron oleh
  * `tests/unit/invitation-fonts.test.ts`.
  */
 
@@ -20,6 +24,12 @@ export const fontLinks = {
     'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap',
   editorial:
     'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap',
+  azure:
+    'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap',
+  noir:
+    'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap',
+  ciela:
+    'https://fonts.googleapis.com/css2?family=Prata&family=Outfit:wght@300;400;500;600&display=swap',
 } as const
 
 export type FontKey = keyof typeof fontLinks
@@ -29,6 +39,10 @@ export const templateFontKeys: Record<string, FontKey | null> = {
   aurelia: 'editorial',
   florena: 'editorial',
   rosalia: 'editorial',
+  'azure-garden': 'azure',
+  'azure-garden-aria': 'azure',
+  'noir-gold': 'noir',
+  ciela: 'ciela',
   amalia: null,
 }
 

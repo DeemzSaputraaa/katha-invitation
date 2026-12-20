@@ -62,21 +62,6 @@
               <option value="Berhalangan">Berhalangan</option>
             </select>
           </div>
-          <div>
-            <label :for="`${uid}-jumlah`" class="mb-1.5 block text-sm font-semibold" :class="dark ? 'text-stone-100' : 'text-stone-800'">
-              Jumlah tamu
-            </label>
-            <input
-              :id="`${uid}-jumlah`"
-              v-model.number="form.jumlah"
-              type="number"
-              min="1"
-              :max="RSVP_GUEST_COUNT_MAX"
-              :required="form.kehadiran === 'Hadir'"
-              class="w-full rounded-lg border bg-white px-4 py-3 text-[15px] text-stone-900"
-              :class="dark ? 'border-white/20' : 'border-stone-300'"
-            >
-          </div>
           <button
             type="submit"
             class="w-full rounded-full py-3.5 text-[15px] font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
@@ -109,7 +94,7 @@
 
 <script setup lang="ts">
 import type { InvitationSectionProps } from '~/types/invitation'
-import { attendanceFromLegacyLabel, RSVP_GUEST_COUNT_MAX, validateRsvpForm } from '~/utils/rsvp-form'
+import { attendanceFromLegacyLabel, validateRsvpForm } from '~/utils/rsvp-form'
 
 const props = withDefaults(defineProps<InvitationSectionProps & { title?: string; slug?: string }>(), {
   accent: '#1C1917',
@@ -120,10 +105,9 @@ const props = withDefaults(defineProps<InvitationSectionProps & { title?: string
 
 // ID unik agar label tetap valid walau section dipakai ulang.
 const uid = useId()
-const form = reactive<{ nama: string; kehadiran: '' | 'Hadir' | 'Ragu' | 'Berhalangan'; jumlah: number }>({
+const form = reactive<{ nama: string; kehadiran: '' | 'Hadir' | 'Ragu' | 'Berhalangan' }>({
   nama: '',
   kehadiran: '',
-  jumlah: 1,
 })
 const sent = ref(false)
 const sentName = ref('')
@@ -151,13 +135,11 @@ async function handleSubmit(): Promise<void> {
     guestName: form.nama,
     message: '',
     attendance: attendance.value,
-    guestCount: Number(form.jumlah),
   })
 
   if (!result.valid || !result.payload) {
     formError.value = result.formError
       || result.fieldErrors.guestName
-      || result.fieldErrors.guestCount
       || 'Lengkapi data konfirmasi terlebih dahulu.'
     return
   }
@@ -173,6 +155,5 @@ async function handleSubmit(): Promise<void> {
   sent.value = true
   form.nama = ''
   form.kehadiran = ''
-  form.jumlah = 1
 }
 </script>

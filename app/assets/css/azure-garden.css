@@ -1,0 +1,2649 @@
+/* ==========================================================================
+   AZURE GARDEN — premium botanical wedding folio.
+   Scoped by the `.azure-garden` root class; the lightbox lives on <body>
+   because it is teleported, so its tokens are declared separately.
+   ========================================================================== */
+
+.azure-garden {
+  --az-deep: #243e65;
+  --az-deep-ink: #1a2f4d;
+  --az-dusty: #7896b7;
+  --az-pale: #dce7f1;
+  --az-ivory: #faf9f6;
+  --az-green: #657c69;
+  --az-gold: #b9a477;
+  --az-ink: #2a3446;
+  --az-ink-soft: #5c6779;
+  --az-font-display: 'Cormorant Garamond', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --az-font-body: 'Manrope', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  position: relative;
+  overflow-x: clip;
+  background: var(--az-ivory);
+  color: var(--az-ink);
+  font-family: var(--az-font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.azure-garden.is-locked {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   FLORAL ORNAMENTS
+   Watercolor assets live in `public/images/templates/azure-garden/florals/`
+   and are addressed through the `azureFlorals` manifest. Each section owns a
+   `.az-floral-layer` that clips its own ornaments, so the page never gets a
+   horizontal scrollbar and sticky rails keep working (the layer never wraps
+   content, unlike `overflow: hidden` on the section itself).
+   -------------------------------------------------------------------------- */
+
+.az-floral-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Konten selalu di atas ornamen, di dalam stacking context section. */
+.az-section > .az-container,
+.az-opening > .az-container,
+.az-closing > .az-container {
+  position: relative;
+  z-index: 1;
+}
+
+.az-floral {
+  position: absolute;
+  display: block;
+  width: var(--az-floral-w, 160px);
+  max-width: none;
+  opacity: var(--az-floral-alpha, 0.5);
+  transform: rotate(var(--az-floral-rotate, 0deg));
+  transform-origin: var(--az-floral-origin, center);
+  z-index: var(--az-floral-z, 0);
+  pointer-events: none;
+  user-select: none;
+}
+
+.az-floral img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Cermin horizontal: tetap memakai rotasi wrapper agar arah lengkung natural. */
+.az-floral--flip img {
+  transform: scaleX(-1);
+}
+
+/* Ornamen yang ikut alur dokumen (mis. garland di atas judul). */
+.az-floral--flow {
+  position: relative;
+  margin-inline: auto;
+}
+
+@media (min-width: 720px) {
+  .az-floral {
+    width: var(--az-floral-w-md, var(--az-floral-w, 160px));
+  }
+}
+
+@media (min-width: 900px) {
+  .az-floral {
+    width: var(--az-floral-w-lg, var(--az-floral-w-md, var(--az-floral-w, 160px)));
+  }
+}
+
+/* Ornamen di atas latar navy perlu diangkat sedikit agar tidak tenggelam. */
+.az-floral--on-dark img {
+  filter: brightness(1.16) saturate(0.92);
+}
+
+/* Visibilitas per breakpoint: ornamen sekunder disembunyikan di layar kecil
+   agar komposisi tidak padat dan tidak berisiko menabrak konten. */
+@media (max-width: 719px) {
+  .az-floral--hide-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .az-floral--hide-tablet {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COVER
+   -------------------------------------------------------------------------- */
+
+.az-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 12% 8%, rgba(120, 150, 183, 0.55) 0%, rgba(36, 62, 101, 0) 58%),
+    radial-gradient(100% 80% at 88% 92%, rgba(101, 124, 105, 0.42) 0%, rgba(36, 62, 101, 0) 62%),
+    linear-gradient(168deg, #2b4772 0%, #243e65 46%, #1b3050 100%);
+  color: #f7fafc;
+  transition:
+    transform 1150ms cubic-bezier(0.7, 0, 0.24, 1),
+    opacity 900ms ease;
+  will-change: transform;
+}
+
+.az-cover.is-leaving {
+  transform: translate3d(0, -101%, 0);
+}
+
+.az-cover__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  opacity: 0.42;
+  filter: saturate(0.82) contrast(1.02);
+}
+
+.az-cover__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(24, 42, 70, 0.82) 0%, rgba(24, 42, 70, 0.52) 38%, rgba(24, 42, 70, 0.86) 100%),
+    radial-gradient(80% 60% at 50% 48%, rgba(36, 62, 101, 0.18) 0%, rgba(20, 36, 60, 0.62) 100%);
+}
+
+.az-cover__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.az-cover__florals {
+  z-index: 1;
+}
+
+/* Ornamen cover: dua sudut diagonal, sengaja dibuat tipis agar foto tetap
+   terbaca. Posisi negatif kecil + clip layer = tidak pernah memicu scroll. */
+.az-floral--cover-tl {
+  top: -10px;
+  left: -26px;
+}
+
+.az-floral--cover-br {
+  right: -8px;
+  bottom: -6px;
+}
+
+/* Di layar sempit hanya satu ornamen yang dipertahankan agar cover tidak
+   padat dan catatan penutup tetap punya ruang. */
+@media (max-width: 559px) {
+  .az-floral--cover-tl {
+    top: -16px;
+    left: -34px;
+    width: 112px;
+    opacity: 0.34;
+  }
+
+  .az-floral--cover-br {
+    display: none;
+  }
+
+  .az-cover__note {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 6px;
+  }
+}
+
+.az-cover__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 3vh, 30px);
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(28px, 6vh, 56px) 22px;
+  text-align: center;
+}
+
+.az-cover__guest {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.72);
+}
+
+.az-cover__guest strong {
+  font-family: var(--az-font-display);
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #fbfdfe;
+}
+
+.az-cover__frame {
+  position: relative;
+  width: 100%;
+  padding: clamp(26px, 5vw, 44px) clamp(18px, 5vw, 40px);
+  border: 1px solid rgba(220, 231, 241, 0.28);
+  border-radius: 2px;
+}
+
+.az-cover__frame::before,
+.az-cover__frame::after {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(185, 164, 119, 0.72);
+  pointer-events: none;
+}
+
+.az-cover__frame::before {
+  top: 8px;
+  left: 8px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.az-cover__frame::after {
+  right: 8px;
+  bottom: 8px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.az-cover__kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.82);
+}
+
+.az-cover__monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 16px auto 14px;
+  border: 1px solid rgba(185, 164, 119, 0.6);
+  border-radius: 50%;
+  font-family: var(--az-font-display);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  color: #e8dfc9;
+}
+
+.az-cover__names {
+  font-family: var(--az-font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  color: #fdfefe;
+}
+
+.az-cover__names span {
+  display: block;
+}
+
+.az-cover__names em {
+  display: block;
+  margin: 4px 0;
+  font-size: 0.42em;
+  font-style: italic;
+  letter-spacing: 0.2em;
+  color: #d8c8a4;
+}
+
+.az-cover__rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto 18px;
+  width: 100%;
+  max-width: 230px;
+  color: #d8c8a4;
+}
+
+.az-cover__rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 164, 119, 0.8));
+}
+
+.az-cover__rule span:last-child {
+  background: linear-gradient(90deg, rgba(185, 164, 119, 0.8), transparent);
+}
+
+.az-cover__rule i {
+  font-size: 10px;
+  font-style: normal;
+}
+
+.az-cover__date {
+  font-family: var(--az-font-display);
+  font-size: clamp(1rem, 3.4vw, 1.2rem);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: #f0f5f9;
+}
+
+.az-cover__venue {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.66);
+}
+
+.az-cover__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 14px 30px;
+  border: 1px solid rgba(185, 164, 119, 0.75);
+  border-radius: 999px;
+  background: rgba(250, 249, 246, 0.06);
+  font-family: var(--az-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fbfdfe;
+  cursor: pointer;
+  transition:
+    background-color 260ms ease,
+    color 260ms ease,
+    transform 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.az-cover__button svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 260ms ease;
+}
+
+.az-cover__button:hover,
+.az-cover__button:focus-visible {
+  background: #faf9f6;
+  color: var(--az-deep);
+  box-shadow: 0 14px 34px -18px rgba(10, 20, 36, 0.9);
+}
+
+.az-cover__button:hover svg {
+  transform: translateX(3px);
+}
+
+.az-cover__button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.az-cover__note {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.5);
+}
+
+/* Cover entrance ----------------------------------------------------------- */
+.az-cover__reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  animation: az-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--az-delay, 0ms);
+}
+
+.az-cover.has-photo .az-cover__photo {
+  animation: az-photo-in 1600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --------------------------------------------------------------------------
+   SHELL / LAYOUT
+   -------------------------------------------------------------------------- */
+
+.az-shell {
+  position: relative;
+  background: var(--az-ivory);
+}
+
+.az-shell[inert] {
+  pointer-events: none;
+}
+
+.az-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.az-section {
+  position: relative;
+  padding-block: clamp(64px, 10vw, 116px);
+}
+
+.az-section--pale {
+  background: linear-gradient(180deg, #f4f7fb 0%, var(--az-pale) 52%, #eef3f8 100%);
+}
+
+.az-section--deep {
+  background:
+    radial-gradient(90% 70% at 15% 0%, rgba(120, 150, 183, 0.4) 0%, rgba(36, 62, 101, 0) 60%),
+    linear-gradient(160deg, #294469 0%, #243e65 55%, #1d3355 100%);
+  color: #f3f7fb;
+}
+
+.az-section--ivory {
+  background: var(--az-ivory);
+}
+
+/* Posisi ornamen per section ------------------------------------------------ */
+
+/* Couple: sudut kanan atas. Aset dicerminkan agar beban bunga jatuh di sudut
+   kanan, lalu diputar tipis supaya tangkai mengarah ke dalam judul. Lebar
+   dibatasi 220px agar ujung kiri ornamen tetap di gutter kanan dan tidak
+   menyentuh ujung judul pada viewport 900–1023px. */
+.az-floral--couple-tr {
+  top: 4px;
+  right: -8px;
+}
+
+/* Countdown: navy section, arc eucalyptus tipis di kiri bawah, seluruhnya
+   di dalam section agar tidak terpotong separuh. */
+.az-floral--countdown-bl {
+  bottom: 14px;
+  left: 14px;
+}
+
+/* Events: spray periwinkle di kanan atas, menjauh dari kartu acara. */
+.az-floral--events-tr {
+  top: -8px;
+  right: -14px;
+}
+
+/* Gallery: satu tangkai kecil di kanan bawah, di area kosong di bawah rail.
+   Grid galeri memakai 3 kolom sehingga gutter kiri terlalu sempit — ornamen
+   kiri bawah akan menimpa kartu foto (terverifikasi lewat uji piksel tinta). */
+.az-floral--gallery-br {
+  right: 18px;
+  bottom: 22px;
+}
+
+/* Gift: spray di kanan atas, diputar menjauh dari kartu rekening. */
+.az-floral--gift-tr {
+  top: 2px;
+  right: -14px;
+}
+
+/* Opening: dua tangkai vertikal di sisi kiri/kanan area teks tengah.
+   Diletakkan penuh di dalam gutter supaya tidak terpotong tepi viewport. */
+.az-floral--opening-left {
+  top: clamp(120px, 20vw, 210px);
+  left: clamp(6px, 1vw, 16px);
+}
+
+.az-floral--opening-right {
+  top: clamp(150px, 26vw, 300px);
+  right: clamp(6px, 1vw, 16px);
+}
+
+/* Closing: dua kelompok di sudut bawah + garland di atas nama.
+   `bottom` diberi ruang lebih karena rotasi memperpanjang kotak visual. */
+.az-floral--closing-left {
+  bottom: 30px;
+  left: 30px;
+}
+
+.az-floral--closing-right {
+  right: 30px;
+  bottom: 34px;
+}
+
+/* Tablet (720–899px): rail section tampil horizontal di atas dan foto couple
+   memakai 2 kolom, sehingga tidak ada gutter kosong di kanan. Ornamen couple
+   disembunyikan (lihat `hide-below="tablet"`), sedangkan ornamen events/gift
+   dipindah turun agar tidak menabrak label rail. */
+@media (min-width: 720px) and (max-width: 899px) {
+  .az-floral--events-tr {
+    top: 104px;
+    right: -16px;
+  }
+
+  .az-floral--gift-tr {
+    top: 108px;
+    right: -18px;
+  }
+}
+
+/* Mobile: hanya ornamen identitas yang dipertahankan. */
+@media (max-width: 719px) {
+  .az-floral--couple-tr {
+    top: 0;
+    right: -8px;
+  }
+
+  .az-floral--countdown-bl {
+    bottom: 8px;
+    left: 8px;
+  }
+
+  .az-floral--gallery-br {
+    right: 12px;
+    bottom: 14px;
+  }
+
+  .az-floral--gift-tr {
+    top: 0;
+    right: -10px;
+  }
+}
+
+.az-layout {
+  display: grid;
+  gap: clamp(26px, 5vw, 48px);
+}
+
+@media (min-width: 900px) {
+  .az-layout {
+    grid-template-columns: 168px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .az-layout--reverse {
+    grid-template-columns: minmax(0, 1fr) 168px;
+  }
+
+  .az-layout--reverse .az-layout__rail {
+    order: 2;
+  }
+}
+
+.az-layout__rail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .az-layout__rail {
+    position: sticky;
+    top: 96px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+}
+
+.az-rail__index {
+  font-family: var(--az-font-display);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--az-gold);
+}
+
+.az-rail__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(185, 164, 119, 0.7), rgba(185, 164, 119, 0));
+}
+
+@media (min-width: 900px) {
+  .az-rail__line {
+    width: 1px;
+    height: 72px;
+    flex: none;
+    background: linear-gradient(180deg, rgba(185, 164, 119, 0.7), rgba(185, 164, 119, 0));
+  }
+}
+
+.az-rail__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--az-ink-soft);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .az-rail__label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    letter-spacing: 0.3em;
+  }
+}
+
+.az-section--deep .az-rail__label,
+.az-section--deep .az-rail__index {
+  color: rgba(220, 231, 241, 0.78);
+}
+
+.az-heading {
+  font-family: var(--az-font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: var(--az-deep);
+}
+
+.az-heading em {
+  font-style: italic;
+  color: var(--az-green);
+}
+
+.az-section--deep .az-heading {
+  color: #fbfdfe;
+}
+
+.az-section--deep .az-heading em {
+  color: #d8c8a4;
+}
+
+.az-lede {
+  max-width: 46ch;
+  margin-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--az-ink-soft);
+}
+
+.az-section--deep .az-lede {
+  color: rgba(232, 240, 248, 0.78);
+}
+
+.az-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  max-width: 220px;
+  color: var(--az-gold);
+}
+
+.az-rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(185, 164, 119, 0.85), rgba(185, 164, 119, 0.15));
+}
+
+.az-rule i {
+  font-style: normal;
+  font-size: 9px;
+}
+
+/* Scroll reveal ------------------------------------------------------------ */
+[data-az-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--az-i, 0) * 90ms);
+  will-change: opacity, transform;
+}
+
+[data-az-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+[data-az-reveal='scale'] {
+  transform: scale(0.97);
+}
+
+[data-az-reveal='scale'].is-revealed {
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   OPENING
+   -------------------------------------------------------------------------- */
+
+.az-opening {
+  position: relative;
+  padding-block: clamp(74px, 12vw, 132px) clamp(56px, 9vw, 96px);
+  text-align: center;
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgba(220, 231, 241, 0.75) 0%, rgba(250, 249, 246, 0) 68%),
+    var(--az-ivory);
+  overflow: hidden;
+}
+
+.az-opening__garland {
+  margin: 0 auto 26px;
+}
+
+.az-opening__monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  border: 1px solid rgba(185, 164, 119, 0.6);
+  border-radius: 50%;
+  font-family: var(--az-font-display);
+  font-size: 25px;
+  letter-spacing: 0.05em;
+  color: var(--az-deep);
+}
+
+.az-opening__label {
+  margin-top: 18px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--az-dusty);
+}
+
+.az-opening__greeting {
+  max-width: 30ch;
+  margin: 18px auto 0;
+  font-family: var(--az-font-display);
+  font-size: clamp(1.4rem, 4.4vw, 1.9rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--az-deep);
+}
+
+.az-opening__body {
+  max-width: 54ch;
+  margin: 22px auto 0;
+  display: grid;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--az-ink-soft);
+}
+
+.az-opening__verse {
+  position: relative;
+  max-width: 52ch;
+  margin: clamp(34px, 6vw, 52px) auto 0;
+  padding: clamp(24px, 4vw, 34px) clamp(20px, 4vw, 34px);
+  border-top: 1px solid rgba(185, 164, 119, 0.35);
+  border-bottom: 1px solid rgba(185, 164, 119, 0.35);
+}
+
+.az-opening__verse p {
+  font-family: var(--az-font-display);
+  font-size: clamp(1.05rem, 3.2vw, 1.24rem);
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--az-ink);
+}
+
+.az-opening__verse cite {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--az-font-body);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--az-gold);
+}
+
+/* --------------------------------------------------------------------------
+   COUPLE
+   -------------------------------------------------------------------------- */
+
+.az-couple {
+  display: grid;
+  gap: clamp(34px, 6vw, 54px);
+}
+
+/* Urutan visual: mempelai 1 — & — mempelai 2 (DOM: artikel, artikel, amp). */
+.az-person:first-of-type {
+  order: 1;
+}
+
+.az-couple__amp {
+  order: 2;
+}
+
+.az-person:last-of-type {
+  order: 3;
+}
+
+@media (min-width: 760px) {
+  .az-couple {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: clamp(20px, 4vw, 40px);
+  }
+}
+
+.az-person {
+  text-align: center;
+}
+
+.az-person__portrait {
+  position: relative;
+  width: clamp(180px, 42vw, 248px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  padding: 9px;
+  border: 1px solid rgba(185, 164, 119, 0.45);
+  border-radius: 999px 999px 8px 8px;
+  background: linear-gradient(180deg, rgba(220, 231, 241, 0.55), rgba(250, 249, 246, 0.9));
+}
+
+.az-person__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 999px 999px 4px 4px;
+}
+
+.az-person__initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px 999px 4px 4px;
+  background:
+    radial-gradient(60% 50% at 50% 18%, rgba(220, 231, 241, 0.95) 0%, rgba(220, 231, 241, 0) 70%),
+    linear-gradient(160deg, #eef3f8 0%, #dce7f1 100%);
+  font-family: var(--az-font-display);
+  font-size: clamp(2.6rem, 8vw, 3.4rem);
+  font-style: italic;
+  color: var(--az-deep);
+}
+
+.az-person__name {
+  margin-top: 20px;
+  font-family: var(--az-font-display);
+  font-size: clamp(1.55rem, 4.6vw, 2.05rem);
+  line-height: 1.2;
+  color: var(--az-deep);
+}
+
+.az-person__nickname {
+  margin-top: 2px;
+  font-family: var(--az-font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--az-green);
+}
+
+.az-person__parents {
+  max-width: 30ch;
+  margin: 12px auto 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--az-ink-soft);
+}
+
+.az-person__ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 12px;
+  border: 1px solid rgba(120, 150, 183, 0.4);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--az-dusty);
+  text-decoration: none;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.az-person__ig:hover,
+.az-person__ig:focus-visible {
+  background: var(--az-deep);
+  border-color: var(--az-deep);
+  color: #fbfdfe;
+}
+
+.az-person__ig svg {
+  width: 12px;
+  height: 12px;
+}
+
+.az-couple__amp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 26px;
+  color: var(--az-gold);
+}
+
+@media (min-width: 760px) {
+  .az-couple__amp {
+    /* Sejajarkan ampersand dengan tengah portrait, bukan puncaknya. */
+    padding-top: clamp(96px, 13vw, 132px);
+  }
+}
+
+.az-couple__amp span {
+  font-family: var(--az-font-display);
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
+  font-style: italic;
+  line-height: 1;
+}
+
+.az-couple__amp i {
+  width: 1px;
+  height: 54px;
+  background: linear-gradient(180deg, rgba(185, 164, 119, 0.7), rgba(185, 164, 119, 0));
+}
+
+@media (max-width: 759px) {
+  .az-couple__amp i {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COUNTDOWN
+   -------------------------------------------------------------------------- */
+
+.az-countdown {
+  text-align: center;
+}
+
+.az-countdown__date {
+  margin-top: 10px;
+  font-family: var(--az-font-display);
+  font-size: clamp(1.1rem, 3.4vw, 1.35rem);
+  font-style: italic;
+  color: rgba(232, 240, 248, 0.86);
+}
+
+.az-countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1.6vw, 16px);
+  max-width: 560px;
+  margin: clamp(26px, 4vw, 38px) auto 0;
+}
+
+.az-countdown__cell {
+  padding: clamp(12px, 2.6vw, 20px) 4px;
+  border: 1px solid rgba(220, 231, 241, 0.22);
+  border-radius: 3px;
+  background: rgba(250, 249, 246, 0.05);
+  backdrop-filter: blur(2px);
+}
+
+.az-countdown__value {
+  font-family: var(--az-font-display);
+  font-size: clamp(1.9rem, 7vw, 2.9rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #fbfdfe;
+}
+
+.az-countdown__unit {
+  margin-top: 8px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.62);
+}
+
+.az-countdown__passed {
+  margin-top: 22px;
+  font-family: var(--az-font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: #e6dcc4;
+}
+
+/* --------------------------------------------------------------------------
+   EVENTS
+   -------------------------------------------------------------------------- */
+
+.az-events {
+  display: grid;
+  gap: clamp(16px, 3vw, 24px);
+  margin-top: clamp(28px, 4vw, 38px);
+}
+
+@media (min-width: 720px) {
+  .az-events {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+.az-event {
+  position: relative;
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid rgba(120, 150, 183, 0.28);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 40px -34px rgba(36, 62, 101, 0.55);
+}
+
+.az-event::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 1px;
+  background: var(--az-gold);
+}
+
+.az-event__title {
+  font-family: var(--az-font-display);
+  font-size: clamp(1.35rem, 4vw, 1.6rem);
+  color: var(--az-deep);
+}
+
+.az-event__date {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--az-dusty);
+}
+
+.az-event__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--az-green);
+}
+
+.az-event__time svg {
+  width: 15px;
+  height: 15px;
+}
+
+.az-event__venue {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--az-ink);
+}
+
+.az-event__address {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--az-ink-soft);
+}
+
+.az-event__maps {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(185, 164, 119, 0.6);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--az-deep);
+  text-decoration: none;
+  transition: color 220ms ease, border-color 220ms ease;
+}
+
+.az-event__maps:hover,
+.az-event__maps:focus-visible {
+  color: var(--az-green);
+  border-color: var(--az-green);
+}
+
+.az-event__maps svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   STORY
+   -------------------------------------------------------------------------- */
+
+.az-story {
+  position: relative;
+  margin-top: clamp(28px, 4vw, 40px);
+  padding-left: 30px;
+}
+
+.az-story::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(185, 164, 119, 0.7), rgba(185, 164, 119, 0.08));
+}
+
+.az-story__item {
+  position: relative;
+  padding-bottom: clamp(28px, 5vw, 42px);
+}
+
+.az-story__item:last-child {
+  padding-bottom: 0;
+}
+
+.az-story__dot {
+  position: absolute;
+  top: 8px;
+  left: -30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--az-gold);
+  border-radius: 50%;
+  background: var(--az-ivory);
+}
+
+.az-story__dot::after {
+  content: '';
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--az-gold);
+}
+
+.az-story__year {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--az-gold);
+}
+
+.az-story__title {
+  margin-top: 6px;
+  font-family: var(--az-font-display);
+  font-size: clamp(1.35rem, 4vw, 1.6rem);
+  color: var(--az-deep);
+}
+
+.az-story__text {
+  max-width: 56ch;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--az-ink-soft);
+}
+
+.az-story__photo {
+  width: min(100%, 460px);
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(185, 164, 119, 0.32);
+  border-radius: 3px;
+  box-shadow: 0 26px 50px -42px rgba(36, 62, 101, 0.85);
+}
+
+.az-story__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   GALLERY
+   -------------------------------------------------------------------------- */
+
+.az-gallery {
+  margin-top: clamp(26px, 4vw, 38px);
+}
+
+.az-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 14px);
+}
+
+@media (min-width: 720px) {
+  .az-gallery__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.az-gallery__figure {
+  overflow: hidden;
+  border-radius: 3px;
+  background: #eef3f8;
+}
+
+.az-gallery__button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.az-gallery__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.az-gallery__button:hover .az-gallery__image,
+.az-gallery__button:focus-visible .az-gallery__image {
+  transform: scale(1.04);
+}
+
+.az-gallery__zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(250, 249, 246, 0.88);
+  color: var(--az-deep);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.az-gallery__zoom svg {
+  width: 15px;
+  height: 15px;
+}
+
+.az-gallery__button:hover .az-gallery__zoom,
+.az-gallery__button:focus-visible .az-gallery__zoom {
+  opacity: 1;
+  transform: none;
+}
+
+/* Lightbox (teleported to body) -------------------------------------------- */
+
+.az-lightbox {
+  --az-deep: #243e65;
+  --az-ink: #2a3446;
+  --az-ink-soft: #5c6779;
+  --az-gold: #b9a477;
+  --az-font-display: 'Cormorant Garamond', 'Fraunces', ui-serif, Georgia, serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 3vw, 26px);
+  background: rgba(18, 31, 52, 0.94);
+  backdrop-filter: blur(6px);
+  color: #f3f7fb;
+}
+
+.az-lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.az-lightbox__counter {
+  font-family: var(--az-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: #f3f7fb;
+}
+
+.az-lightbox__counter span {
+  color: rgba(220, 231, 241, 0.5);
+}
+
+.az-lightbox__close,
+.az-lightbox__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(220, 231, 241, 0.28);
+  border-radius: 50%;
+  background: rgba(250, 249, 246, 0.06);
+  color: #f3f7fb;
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.az-lightbox__close {
+  width: 42px;
+  height: 42px;
+}
+
+.az-lightbox__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.az-lightbox__close:hover,
+.az-lightbox__nav:hover,
+.az-lightbox__close:focus-visible,
+.az-lightbox__nav:focus-visible {
+  background: #faf9f6;
+  border-color: #faf9f6;
+  color: var(--az-deep, #243e65);
+}
+
+.azure-garden :focus-visible,
+.az-lightbox :focus-visible {
+  outline: 2px solid var(--az-gold, #b9a477);
+  outline-offset: 3px;
+}
+
+.az-lightbox :focus-visible {
+  outline-color: #d8c8a4;
+}
+
+.az-lightbox__stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 22px);
+  min-height: 0;
+  padding-block: clamp(10px, 2vw, 20px);
+}
+
+.az-lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.az-lightbox__image {
+  max-width: min(88vw, 980px);
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+}
+
+.az-lightbox__caption {
+  max-width: 60ch;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: rgba(232, 240, 248, 0.7);
+}
+
+.az-lightbox__nav {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+
+.az-lightbox__nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+.az-lightbox__hint {
+  padding-bottom: 4px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.45);
+}
+
+@media (max-width: 640px) {
+  .az-lightbox__hint {
+    display: none;
+  }
+
+  .az-lightbox__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(18, 31, 52, 0.7);
+  }
+
+  .az-lightbox__nav--prev {
+    left: 8px;
+  }
+
+  .az-lightbox__nav--next {
+    right: 8px;
+  }
+
+  .az-lightbox__image {
+    max-width: 92vw;
+    max-height: 72vh;
+  }
+}
+
+.az-fade-enter-active,
+.az-fade-leave-active {
+  transition: opacity 260ms ease;
+}
+
+.az-fade-enter-from,
+.az-fade-leave-to {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   BACK TO TOP
+   -------------------------------------------------------------------------- */
+
+.az-backtop {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(185, 164, 119, 0.5);
+  border-radius: 50%;
+  background: rgba(250, 249, 246, 0.92);
+  color: var(--az-deep);
+  box-shadow: 0 12px 28px -20px rgba(36, 62, 101, 0.9);
+  backdrop-filter: blur(6px);
+  transition: background-color 220ms ease, color 220ms ease, opacity 200ms ease;
+}
+
+.az-backtop svg {
+  width: 17px;
+  height: 17px;
+}
+
+/*
+ * Tombol menyingkir sementara saat menutupi kontrol penting (pilihan kehadiran
+ * / tombol Kirim RSVP). Pakai opacity + pointer-events, bukan `display` atau
+ * pergeseran posisi, supaya tidak ada lompatan tata letak saat menggulir.
+ */
+.az-backtop--yielding {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.az-backtop:hover,
+.az-backtop:focus-visible {
+  background: var(--az-deep);
+  color: #faf9f6;
+}
+
+@media (min-width: 768px) {
+  .az-backtop {
+    right: 28px;
+    bottom: 92px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   VIDEO
+   -------------------------------------------------------------------------- */
+
+.az-video {
+  margin-top: clamp(26px, 4vw, 38px);
+}
+
+.az-video__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(185, 164, 119, 0.32);
+  border-radius: 4px;
+  background: #16233a;
+  box-shadow: 0 30px 60px -42px rgba(36, 62, 101, 0.7);
+}
+
+.az-video__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #16233a;
+}
+
+.az-video__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #16233a;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.7);
+}
+
+.az-video__spinner {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(220, 231, 241, 0.25);
+  border-top-color: #d8c8a4;
+  border-radius: 50%;
+  animation: az-spin 900ms linear infinite;
+}
+
+.az-video__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  aspect-ratio: 16 / 9;
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(232, 240, 248, 0.82);
+}
+
+.az-video__error a {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d8c8a4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.az-video__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.az-video__title {
+  font-family: var(--az-font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--az-deep);
+}
+
+.az-video__link {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--az-dusty);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(120, 150, 183, 0.5);
+  padding-bottom: 2px;
+}
+
+.az-video__link:hover {
+  color: var(--az-deep);
+}
+
+/* --------------------------------------------------------------------------
+   GIFT
+   -------------------------------------------------------------------------- */
+
+.az-gift {
+  margin-top: clamp(26px, 4vw, 38px);
+  display: grid;
+  gap: clamp(14px, 2.6vw, 20px);
+}
+
+@media (min-width: 700px) {
+  .az-gift {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+.az-gift__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: clamp(20px, 3.4vw, 26px);
+  border: 1px solid rgba(120, 150, 183, 0.3);
+  border-radius: 4px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+}
+
+.az-gift__card:hover,
+.az-gift__card:focus-visible {
+  border-color: rgba(185, 164, 119, 0.75);
+  box-shadow: 0 22px 44px -34px rgba(36, 62, 101, 0.6);
+  transform: translateY(-2px);
+}
+
+.az-gift__bank {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--az-dusty);
+}
+
+.az-gift__number {
+  margin-top: 8px;
+  font-family: var(--az-font-display);
+  font-size: clamp(1.3rem, 4vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--az-deep);
+}
+
+.az-gift__owner {
+  font-size: 12.5px;
+  color: var(--az-ink-soft);
+}
+
+.az-gift__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--az-green);
+}
+
+.az-gift__copy svg {
+  width: 13px;
+  height: 13px;
+}
+
+.az-gift__copy.is-copied {
+  color: var(--az-gold);
+}
+
+.az-gift__address {
+  margin-top: clamp(18px, 3vw, 24px);
+  padding: clamp(20px, 3.4vw, 26px);
+  border: 1px dashed rgba(120, 150, 183, 0.45);
+  border-radius: 4px;
+  background: rgba(220, 231, 241, 0.28);
+}
+
+.az-gift__address-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--az-dusty);
+}
+
+.az-gift__address-name {
+  margin-top: 8px;
+  font-family: var(--az-font-display);
+  font-size: 1.25rem;
+  color: var(--az-deep);
+}
+
+.az-gift__address-body {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--az-ink-soft);
+}
+
+.az-gift__note {
+  margin-top: 18px;
+  max-width: 52ch;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--az-ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   RSVP — guest book spread
+   Dua halaman yang saling berhadapan: kiri untuk menulis, kanan untuk membaca.
+   Latar kertas berserat, garis lipatan di tengah, dan angka rekap yang
+   diperlakukan seperti tally buku tamu (satu garis dasar, bukan dua kartu).
+   -------------------------------------------------------------------------- */
+
+.az-rsvp__lede {
+  margin-top: 14px;
+  max-width: 46ch;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--az-ink-soft);
+}
+
+.az-rsvp {
+  position: relative;
+  margin-top: clamp(24px, 4vw, 38px);
+  display: grid;
+  gap: 0;
+  border: 1px solid rgba(36, 62, 101, 0.13);
+  border-radius: 3px;
+  background:
+    /* Serat kertas: dua lapis gradien halus, bukan tekstur gambar. */
+    repeating-linear-gradient(90deg, rgba(120, 150, 183, 0.045) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #fdfcf9 0%, #f7f5ef 100%);
+  box-shadow: 0 26px 50px -42px rgba(36, 62, 101, 0.85);
+}
+
+@media (min-width: 900px) {
+  .az-rsvp {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  }
+
+  /* Garis lipatan buku: satu garis tipis di antara dua halaman. */
+  .az-rsvp::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(47.9% - 0.5px);
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(36, 62, 101, 0) 0%,
+      rgba(36, 62, 101, 0.16) 12%,
+      rgba(36, 62, 101, 0.16) 88%,
+      rgba(36, 62, 101, 0) 100%
+    );
+    pointer-events: none;
+  }
+}
+
+.az-rsvp__page {
+  position: relative;
+  padding: clamp(20px, 4vw, 30px);
+  min-width: 0;
+}
+
+/* Halaman tulis bisa sempit di dua situasi: layar ponsel (satu kolom) dan
+   kolom kiri layout dua halaman di desktop. Container query membuat aturan
+   rapat di bawah hanya aktif saat kolomnya benar-benar sempit. */
+.az-rsvp__page--write {
+  border-bottom: 1px solid rgba(36, 62, 101, 0.12);
+  container-type: inline-size;
+}
+
+@media (min-width: 900px) {
+  .az-rsvp__page--write {
+    border-bottom: 0;
+  }
+}
+
+.az-rsvp__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(36, 62, 101, 0.12);
+}
+
+.az-rsvp__title {
+  font-family: var(--az-font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: var(--az-deep);
+}
+
+.az-rsvp__meta {
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--az-ink-soft);
+  white-space: nowrap;
+}
+
+.az-rsvp__meta span {
+  font-family: var(--az-font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--az-deep);
+}
+
+/* Rekap kehadiran ---------------------------------------------------------- */
+
+/* Satu garis tally, bukan dua kartu: angka besar berjajar dengan pemisah
+   rambut, seperti hitungan di halaman buku tamu. */
+.az-rsvp__tally {
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid rgba(36, 62, 101, 0.13);
+}
+
+.az-rsvp__count {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 0 12px;
+}
+
+.az-rsvp__count--no,
+.az-rsvp__count--maybe {
+  padding-left: 14px;
+  border-left: 1px solid rgba(36, 62, 101, 0.13);
+}
+
+.az-rsvp__count-value {
+  font-family: var(--az-font-display);
+  font-size: clamp(1.7rem, 4.6vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  /* Cormorant memakai angka oldstyle secara default; paksa lining + tabular
+     agar "0" tidak terbaca seperti huruf "o". */
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.az-rsvp__count--yes .az-rsvp__count-value {
+  color: #4a6350;
+}
+
+.az-rsvp__count--no .az-rsvp__count-value {
+  color: #9c4a4a;
+}
+
+.az-rsvp__count--maybe .az-rsvp__count-value {
+  color: #8a6f3f;
+}
+
+.az-rsvp__count-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(92, 103, 121, 0.9);
+}
+
+.az-rsvp__count-label i {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.az-rsvp__count--yes .az-rsvp__count-label i {
+  background: #657c69;
+}
+
+.az-rsvp__count--no .az-rsvp__count-label i {
+  background: #b45c5c;
+}
+
+.az-rsvp__count--maybe .az-rsvp__count-label i {
+  background: #b09a68;
+}
+
+/* Tiga kolom rekap di kolom sempit: label dirapatkan agar "Tidak hadir" dan
+   "Masih ragu" tetap satu baris tanpa memotong angka. */
+@container (max-width: 430px) {
+  .az-rsvp__count-label {
+    gap: 5px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .az-rsvp__count--no,
+  .az-rsvp__count--maybe {
+    padding-left: 10px;
+  }
+}
+
+/* Form -------------------------------------------------------------------- */
+
+.az-rsvp__form {
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.az-field {
+  display: block;
+  min-width: 0;
+}
+
+.az-field__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.az-field__label {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--az-ink-soft);
+}
+
+.az-field--choice .az-field__label {
+  margin-bottom: 8px;
+}
+
+.az-field__optional {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(92, 103, 121, 0.7);
+}
+
+.az-field__counter {
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(92, 103, 121, 0.62);
+}
+
+.az-field__input {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid rgba(36, 62, 101, 0.16);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.72);
+  font-family: var(--az-font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--az-ink);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.az-field__input::placeholder {
+  color: rgba(92, 103, 121, 0.6);
+}
+
+.az-field__input:hover {
+  border-color: rgba(36, 62, 101, 0.26);
+}
+
+.az-field__input:focus {
+  outline: none;
+  border-color: var(--az-dusty);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(120, 150, 183, 0.16);
+}
+
+.az-field__input[aria-invalid='true'] {
+  border-color: #b45c5c;
+  box-shadow: 0 0 0 3px rgba(180, 92, 92, 0.12);
+}
+
+.az-field__input--area {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.az-field__error {
+  margin-top: 6px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #9c4a4a;
+}
+
+/* Pilihan kehadiran: tombol bersebelahan, bukan dropdown, agar ketiga
+   kemungkinan (hadir / tidak hadir / masih ragu) terbaca sekaligus. */
+.az-field--choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.az-choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.az-choice__option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 10px;
+  border: 1px solid rgba(36, 62, 101, 0.16);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--az-ink-soft);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.az-choice__option:hover {
+  border-color: rgba(36, 62, 101, 0.3);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.az-choice__option.is-checked {
+  color: #fff;
+}
+
+.az-choice__option--yes.is-checked {
+  border-color: #657c69;
+  background: #657c69;
+}
+
+.az-choice__option--no.is-checked {
+  border-color: #9c4a4a;
+  background: #9c4a4a;
+}
+
+.az-choice__option--maybe.is-checked {
+  border-color: #a98c50;
+  background: #a98c50;
+}
+
+/* Tiga pilihan dalam satu baris. Di kolom yang sempit (ponsel, atau kolom kiri
+   layout dua halaman) label perlu lebih rapat agar "Tidak hadir" tidak
+   terpotong atau terlipat. Ukuran font/spacing asli tetap dipakai di kolom
+   lebar. */
+@container (max-width: 430px) {
+  .az-choice {
+    gap: 5px;
+  }
+
+  .az-choice__option {
+    gap: 5px;
+    padding: 10px 6px;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .az-choice__mark {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* Radio asli tetap ada untuk keyboard & pembaca layar, hanya tidak terlihat. */
+.az-choice__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.az-choice__option:focus-within {
+  outline: 2px solid var(--az-gold);
+  outline-offset: 2px;
+}
+
+.az-choice__mark {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* Tombol kirim: satu-satunya elemen gelap penuh di halaman ini. */
+.az-rsvp__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--az-deep);
+  font-family: var(--az-font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f6fafd;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.az-rsvp__submit svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 200ms ease;
+}
+
+.az-rsvp__submit:hover:not(:disabled) {
+  background: #1b2f4e;
+}
+
+.az-rsvp__submit:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.az-rsvp__submit:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.az-rsvp__alert,
+.az-rsvp__success,
+.az-rsvp__hint {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.az-rsvp__alert {
+  color: #9c4a4a;
+}
+
+.az-rsvp__success {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 10px;
+  color: #4a6350;
+  font-weight: 600;
+}
+
+.az-rsvp__success svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  margin-top: 2.5px;
+}
+
+.az-rsvp__hint {
+  color: rgba(92, 103, 121, 0.75);
+  font-style: italic;
+}
+
+/* Feed ucapan ------------------------------------------------------------- */
+
+.az-rsvp__feed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.az-wish {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(36, 62, 101, 0.09);
+}
+
+.az-wish:last-child {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+/* Ucapan yang baru dikirim tamu ini ditandai sekali, lalu memudar. */
+.az-wish.is-fresh {
+  animation: az-wish-arrive 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes az-wish-arrive {
+  0% {
+    background: rgba(120, 150, 183, 0.14);
+  }
+
+  100% {
+    background: transparent;
+  }
+}
+
+.az-wish__avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--az-deep);
+  font-family: var(--az-font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: #f0f5fa;
+  text-transform: uppercase;
+}
+
+.az-wish__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.az-wish__line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.az-wish__name {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--az-deep);
+}
+
+.az-wish__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.az-wish__badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.az-wish__badge--yes {
+  color: #4a8a5c;
+}
+
+.az-wish__badge--no {
+  color: #c0392b;
+}
+
+.az-wish__badge--maybe {
+  color: #a98c50;
+}
+
+.az-wish__message {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--az-ink);
+  overflow-wrap: anywhere;
+}
+
+.az-wish__time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: rgba(92, 103, 121, 0.72);
+}
+
+.az-wish__time svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+
+.az-rsvp__empty {
+  margin-top: 22px;
+  font-family: var(--az-font-display);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--az-ink-soft);
+}
+
+.az-rsvp__more {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(36, 62, 101, 0.16);
+  border-radius: 4px;
+  background: transparent;
+  font-family: var(--az-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--az-ink-soft);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.az-rsvp__more:hover:not(:disabled) {
+  background: rgba(36, 62, 101, 0.05);
+  color: var(--az-deep);
+}
+
+.az-rsvp__more:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* Skeleton saat feed dimuat. */
+.az-rsvp__skeleton {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.az-rsvp__skeleton-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.az-rsvp__skeleton-avatar {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(36, 62, 101, 0.09);
+}
+
+.az-rsvp__skeleton-lines {
+  display: grid;
+  gap: 7px;
+  flex: 1;
+  padding-top: 3px;
+}
+
+.az-rsvp__skeleton-lines span {
+  display: block;
+  height: 9px;
+  border-radius: 2px;
+  background: rgba(36, 62, 101, 0.09);
+}
+
+.az-rsvp__skeleton-lines span:first-child {
+  width: 38%;
+}
+
+.az-rsvp__skeleton-lines span:last-child {
+  width: 88%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-wish.is-fresh {
+    animation: none;
+    background: rgba(120, 150, 183, 0.12);
+  }
+
+  .az-rsvp__submit svg {
+    transition: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   CLOSING
+   -------------------------------------------------------------------------- */
+
+.az-closing {
+  position: relative;
+  padding-block: clamp(80px, 13vw, 140px) clamp(64px, 10vw, 104px);
+  overflow: hidden;
+  text-align: center;
+  color: #f6fafd;
+  background:
+    radial-gradient(70% 60% at 50% 100%, rgba(120, 150, 183, 0.4) 0%, rgba(36, 62, 101, 0) 65%),
+    linear-gradient(170deg, #2a4568 0%, #243e65 50%, #1b2f4e 100%);
+}
+
+.az-closing__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: saturate(0.75);
+}
+
+/*
+ * Fade panjang foto closing → navy footer.
+ * Overlay ini menutupi foto + glow di bagian bawah section dan berakhir
+ * persis di warna navy `#1b2f4e` (warna awal footer), sehingga gambar
+ * melebur perlahan tanpa garis batas. Tinggi overlay dibuat besar
+ * (clamp 220px–380px) supaya transisi terasa natural, bukan potongan.
+ * z-index 1: di atas foto/ornamen (0) tapi di bawah teks `.az-closing__inner`.
+ */
+.az-closing::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: clamp(220px, 32vw, 380px);
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(27, 47, 78, 0) 0%,
+    rgba(27, 47, 78, 0.16) 20%,
+    rgba(27, 47, 78, 0.4) 42%,
+    rgba(27, 47, 78, 0.66) 62%,
+    rgba(27, 47, 78, 0.86) 80%,
+    rgba(27, 47, 78, 0.96) 92%,
+    #1b2f4e 100%
+  );
+}
+
+.az-closing > .az-closing__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.az-closing__garland {
+  margin: 0 auto 22px;
+}
+
+.az-closing__lines {
+  display: grid;
+  gap: 12px;
+  max-width: 46ch;
+  margin: 0 auto;
+}
+
+.az-closing__lines p {
+  font-family: var(--az-font-display);
+  font-size: clamp(1.1rem, 3.4vw, 1.32rem);
+  font-style: italic;
+  line-height: 1.75;
+  color: rgba(246, 250, 253, 0.9);
+}
+
+.az-closing__names {
+  margin-top: clamp(28px, 5vw, 40px);
+  font-family: var(--az-font-display);
+  font-size: clamp(2.1rem, 8vw, 3.2rem);
+  line-height: 1.1;
+  color: #fdfefe;
+}
+
+.az-closing__names em {
+  display: block;
+  margin: 6px 0;
+  font-size: 0.42em;
+  font-style: italic;
+  color: #d8c8a4;
+}
+
+.az-closing__date {
+  margin-top: 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.62);
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   Gradasi navy → deep blue → teal-blue. Bagian atas mulai persis dari navy
+   `#1b2f4e` — warna yang sama dengan akhir fade `.az-closing::after` di atas —
+   sehingga sambungan closing → footer mulus tanpa garis batas. Hanya template
+   Azure Garden (kelas `.az-footer`); template lain & footer global tak berubah.
+   -------------------------------------------------------------------------- */
+
+.az-footer {
+  --az-footer-deep: #17324f;
+  --az-footer-teal: #0e3f50;
+
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    #1b2f4e 0%,
+    #1b2f4e 16%,
+    var(--az-footer-deep) 64%,
+    var(--az-footer-teal) 100%
+  );
+}
+
+/* Mobile: teal sedikit lebih lembut. */
+@media (max-width: 639px) {
+  .az-footer {
+    --az-footer-teal: #0f4050;
+  }
+}
+
+/* Desktop: deep blue & teal lebih dalam tapi tetap tenang. */
+@media (min-width: 1024px) {
+  .az-footer {
+    --az-footer-deep: #16314d;
+    --az-footer-teal: #0c3b4c;
+  }
+}
+
+/* Kontras tombol musik saat melayang di atas footer gelap. */
+.azure-garden:not(.azure-garden--aria) .invitation-music-fab button {
+  box-shadow:
+    0 10px 30px -14px rgba(8, 24, 40, 0.75),
+    0 0 0 1px rgba(220, 231, 241, 0.28);
+}
+
+/* Hormati preferensi gerakan minimal. */
+@media (prefers-reduced-motion: reduce) {
+  .az-footer a,
+  .az-footer button,
+  .azure-garden:not(.azure-garden--aria) .az-backtop,
+  .azure-garden:not(.azure-garden--aria) .invitation-music-fab button {
+    transition: none;
+  }
+
+  .az-footer a:hover,
+  .az-footer button:hover,
+  .azure-garden:not(.azure-garden--aria) .invitation-music-fab button:hover {
+    transform: none;
+    scale: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MOTION
+   -------------------------------------------------------------------------- */
+
+@keyframes az-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes az-photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+}
+
+@keyframes az-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azure-garden *,
+  .azure-garden *::before,
+  .azure-garden *::after,
+  .az-lightbox *,
+  .az-lightbox *::before,
+  .az-lightbox *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-az-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .az-cover {
+    transition: opacity 120ms linear;
+  }
+
+  .az-cover.is-leaving {
+    transform: none;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,517 @@
+/* ==========================================================================
+   AZURE GARDEN ARIA
+   Azure Garden visual language (navy, watercolor florals, gold, Cormorant)
+   arranged in Aurelia's split layout: a calm name panel on the left and a
+   430px invitation column on the right.
+   ========================================================================== */
+
+.azure-garden--aria {
+  /* Section Aurelia memakai utility `font-serif`; arahkan ke display font
+     Azure Garden agar tipografinya tetap satu keluarga. */
+  --font-serif: 'Cormorant Garamond', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+}
+
+/* --------------------------------------------------------------------------
+   LEFT PANEL
+   Dipakai dua kali: di balik opening gate dan sebagai aside yang diam.
+   -------------------------------------------------------------------------- */
+
+.az-aria-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 100%;
+  padding: clamp(28px, 5vw, 64px);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 12% 8%, rgba(120, 150, 183, 0.46) 0%, rgba(36, 62, 101, 0) 58%),
+    radial-gradient(100% 80% at 88% 92%, rgba(101, 124, 105, 0.34) 0%, rgba(36, 62, 101, 0) 62%),
+    linear-gradient(168deg, #2b4772 0%, #243e65 46%, #1b3050 100%);
+  color: #f4f7fb;
+}
+
+.az-aria-panel__florals {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.az-aria-panel__floral--tl {
+  top: -12px;
+  left: -26px;
+}
+
+.az-aria-panel__floral--br {
+  right: -8px;
+  bottom: -10px;
+}
+
+.az-aria-panel__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.az-aria-panel__label {
+  font-family: var(--az-font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.66);
+}
+
+.az-aria-panel__monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-top: 26px;
+  border: 1px solid rgba(185, 164, 119, 0.65);
+  border-radius: 50%;
+  font-family: var(--az-font-display);
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  color: #efe4c8;
+}
+
+.az-aria-panel__names {
+  margin-top: 22px;
+  font-family: var(--az-font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 1.05;
+  color: #fdfefe;
+}
+
+.az-aria-panel__names span {
+  display: block;
+}
+
+.az-aria-panel__names em {
+  display: block;
+  margin: 6px 0;
+  font-size: 0.4em;
+  font-style: italic;
+  letter-spacing: 0.18em;
+  color: #d8c8a4;
+}
+
+.az-aria-panel__rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 230px;
+  margin-top: 24px;
+  color: #d8c8a4;
+}
+
+.az-aria-panel__rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 164, 119, 0.8));
+}
+
+.az-aria-panel__rule span:last-child {
+  background: linear-gradient(90deg, rgba(185, 164, 119, 0.8), transparent);
+}
+
+.az-aria-panel__rule i {
+  font-size: 10px;
+  font-style: normal;
+}
+
+.az-aria-panel__date {
+  margin-top: 18px;
+  font-family: var(--az-font-display);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: #f0f5f9;
+}
+
+.az-aria-panel__venue {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.58);
+}
+
+/* --------------------------------------------------------------------------
+   SPLIT SHELL
+   Portrait: satu kolom penuh. Landscape: panel kiri + kolom 430px.
+   -------------------------------------------------------------------------- */
+
+.az-aria-layout {
+  display: block;
+}
+
+.az-aria-aside {
+  display: none;
+}
+
+.az-aria-col {
+  width: 100%;
+  min-width: 0;
+}
+
+.az-aria-main {
+  background: var(--az-ivory);
+}
+
+@media (orientation: landscape) {
+  .az-aria-layout {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .az-aria-aside {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex: 1 1 0%;
+    align-self: flex-start;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .az-aria-col {
+    width: 430px;
+    flex: 0 0 430px;
+    box-shadow: 0 25px 50px -12px rgba(15, 30, 52, 0.42);
+  }
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+  .az-aria-panel {
+    padding: 24px;
+  }
+
+  .az-aria-panel__monogram {
+    width: 48px;
+    height: 48px;
+    margin-top: 18px;
+    font-size: 18px;
+  }
+
+  .az-aria-panel__names {
+    margin-top: 16px;
+    font-size: 1.9rem;
+  }
+
+  .az-aria-panel__rule {
+    margin-top: 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   OPENING COVER
+   Panel kanan memakai bahasa visual cover Azure Garden: foto gelap, wash
+   navy, florals di sudut, nama Cormorant, dan tombol outline emas.
+   -------------------------------------------------------------------------- */
+
+.az-aria-opening-panel {
+  padding: 0 !important;
+  background: #1b3050;
+}
+
+.az-aria-cover-overlay {
+  background:
+    linear-gradient(180deg, rgba(24, 42, 70, 0.8) 0%, rgba(24, 42, 70, 0.46) 38%, rgba(24, 42, 70, 0.9) 100%),
+    radial-gradient(80% 60% at 50% 48%, rgba(36, 62, 101, 0.16) 0%, rgba(20, 36, 60, 0.64) 100%);
+}
+
+.az-aria-cover-content {
+  align-items: center;
+  text-align: center;
+  color: #f7fafc;
+}
+
+/* Teks tetap di atas ornamen floral. */
+.az-aria-cover-content > p,
+.az-aria-cover-content > h1,
+.az-aria-cover-content > div,
+.az-aria-cover-content > button {
+  position: relative;
+  z-index: 2;
+}
+
+.az-aria-cover-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.78);
+}
+
+.az-aria-cover-names {
+  font-family: var(--az-font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 9vw, 3.8rem);
+  line-height: 1.06;
+  color: #fdfefe;
+}
+
+.az-aria-cover-names em {
+  font-style: italic;
+  color: #d8c8a4;
+}
+
+.az-aria-cover-date {
+  font-family: var(--az-font-display);
+  font-size: clamp(1rem, 3.4vw, 1.2rem);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: #f0f5f9;
+}
+
+.az-aria-cover-floral {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.az-aria-cover-floral--tl {
+  top: -10px;
+  left: -26px;
+}
+
+.az-aria-cover-floral--br {
+  right: -8px;
+  bottom: -6px;
+}
+
+.az-aria-cover-guest,
+.az-aria-cover-note {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(220, 231, 241, 0.62);
+}
+
+.az-aria-cover-guest strong {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--az-font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: #efe4c8;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT COLUMN — compact Azure Garden
+   Semua aturan viewport Azure (720/760/900px) perlu dijinakkan karena kolom
+   kanan hanya 430px meskipun viewport-nya lebar.
+   -------------------------------------------------------------------------- */
+
+@media (orientation: landscape) {
+  .azure-garden--aria .az-aria-col .az-container {
+    max-width: none;
+    padding-inline: clamp(20px, 3vw, 30px);
+  }
+
+  .azure-garden--aria .az-aria-col .az-section {
+    padding-block: clamp(52px, 6vw, 68px);
+  }
+
+  .azure-garden--aria .az-aria-col .az-layout {
+    display: block;
+  }
+
+  .azure-garden--aria .az-aria-col .az-layout__rail {
+    display: none;
+  }
+
+  .azure-garden--aria .az-aria-col .az-heading {
+    font-size: clamp(1.85rem, 3.4vw, 2.3rem);
+  }
+
+  .azure-garden--aria .az-aria-col .az-opening {
+    padding-block: clamp(64px, 8vw, 92px) 48px;
+  }
+
+  .azure-garden--aria .az-aria-col .az-opening__garland,
+  .azure-garden--aria .az-aria-col .az-closing__garland {
+    width: min(100%, 300px);
+  }
+
+  .azure-garden--aria .az-aria-col .az-couple {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .azure-garden--aria .az-aria-col .az-couple__amp {
+    padding-top: 0;
+  }
+
+  .azure-garden--aria .az-aria-col .az-couple__amp i {
+    display: none;
+  }
+
+  .azure-garden--aria .az-aria-col .az-person__portrait {
+    width: clamp(170px, 42vw, 230px);
+  }
+
+  .azure-garden--aria .az-aria-col .az-events,
+  .azure-garden--aria .az-aria-col .az-gift {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .azure-garden--aria .az-aria-col .az-gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .azure-garden--aria .az-aria-col .az-rsvp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .azure-garden--aria .az-aria-col .az-rsvp::before {
+    display: none;
+  }
+
+  .azure-garden--aria .az-aria-col .az-rsvp__page--write {
+    border-bottom: 1px solid rgba(36, 62, 101, 0.12);
+  }
+
+  /* Tiga pilihan kehadiran dan tiga angka rekap dirapatkan otomatis oleh
+     container query di azure-garden.css saat kolomnya sempit. */
+
+  .azure-garden--aria .az-aria-col .az-countdown__grid {
+    max-width: none;
+  }
+
+  .azure-garden--aria .az-aria-col .az-countdown__value {
+    font-size: clamp(1.55rem, 4vw, 2.05rem);
+  }
+
+  .azure-garden--aria .az-aria-col .az-countdown__cell {
+    padding: 13px 4px;
+  }
+
+  .azure-garden--aria .az-aria-col .az-closing {
+    padding-block: clamp(64px, 9vw, 96px) 56px;
+  }
+
+  /*
+   * Fade closing → footer untuk kolom kanan (hanya 430px). Aturan dasar
+   * memakai 32vw yang di viewport lebar bisa ~380px dan menelan hampir
+   * seluruh foto closing; di sini diskalakan ke lebar kolom.
+   */
+  .azure-garden--aria .az-aria-col .az-closing::after {
+    height: clamp(180px, 24vw, 240px);
+  }
+
+  .azure-garden--aria .az-aria-col .az-closing__names {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+  }
+
+  /* Ornamen tidak boleh memenuhi kolom sempit. */
+  .azure-garden--aria .az-aria-col .az-floral--opening-left,
+  .azure-garden--aria .az-aria-col .az-floral--opening-right {
+    display: none;
+  }
+
+  .azure-garden--aria .az-aria-col .az-floral--couple-tr {
+    width: 116px;
+    opacity: 0.28;
+  }
+
+  .azure-garden--aria .az-aria-col .az-floral--events-tr,
+  .azure-garden--aria .az-aria-col .az-floral--gift-tr {
+    width: 96px;
+    opacity: 0.24;
+  }
+
+  .azure-garden--aria .az-aria-col .az-floral--gallery-br {
+    width: 82px;
+    opacity: 0.24;
+  }
+
+  .azure-garden--aria .az-aria-col .az-floral--countdown-bl {
+    width: 110px;
+    opacity: 0.2;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SHORT LANDSCAPE (mis. ponsel ditidurkan)
+   Ditaruh paling akhir agar menang cascade atas aturan base cover di atas.
+   Rapatkan panel dan cover supaya nama, tanggal, dan tombol tetap terlihat
+   tanpa scroll.
+   -------------------------------------------------------------------------- */
+@media (orientation: landscape) and (max-height: 620px) {
+  .az-aria-panel {
+    padding: 20px 26px;
+  }
+
+  .az-aria-panel__monogram {
+    width: 40px;
+    height: 40px;
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  .az-aria-panel__names {
+    margin-top: 12px;
+    font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  }
+
+  .az-aria-panel__rule {
+    margin-top: 12px;
+  }
+
+  .az-aria-panel__date {
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .az-aria-panel__venue {
+    display: none;
+  }
+
+  .az-aria-cover-label {
+    font-size: 9px;
+  }
+
+  .az-aria-cover-names {
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+  }
+
+  .az-aria-cover-date {
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+
+  .az-aria-cover-content {
+    padding-block: 24px;
+  }
+
+  .az-aria-cover-content > h1 {
+    margin-top: 10px;
+  }
+
+  .az-aria-cover-content > div {
+    margin-top: 10px;
+  }
+
+  .az-aria-cover-content > div:has(button) {
+    margin-top: 12px;
+  }
+
+  .az-aria-cover-guest,
+  .az-aria-cover-note {
+    margin-top: 8px;
+  }
+}

@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   attendanceFromLegacyLabel,
-  normalizeGuestCount,
-  RSVP_GUEST_COUNT_MAX,
   validateRsvpForm,
 } from '../../app/utils/rsvp-form'
 
@@ -10,17 +8,16 @@ import {
  * Regression test form RSVP Azure Garden (Hadir / Tidak hadir / Masih ragu).
  *
  * Aturan yang dijaga:
- * - hadir wajib jumlah tamu >= 1 (maks 20);
- * - tidak hadir dan ragu selalu mengirim guestCount 0;
- * - nama wajib, status wajib dipilih.
+ * - nama wajib, status wajib dipilih;
+ * - form tamu hanya mengirim status kehadiran (tanpa jumlah tamu);
+ * - payload tidak membawa `guestCount` (server memakai default 1 untuk hadir).
  */
 describe('validasi form RSVP Azure', () => {
-  it('menerima hadir dengan jumlah tamu valid', () => {
+  it('menerima hadir tanpa jumlah tamu', () => {
     const result = validateRsvpForm({
       guestName: '  Rina  ',
       message: '  Selamat ya!  ',
       attendance: 'hadir',
-      guestCount: 3,
     })
 
     expect(result.valid).toBe(true)
@@ -29,69 +26,24 @@ describe('validasi form RSVP Azure', () => {
       guestName: 'Rina',
       message: 'Selamat ya!',
       attendance: 'hadir',
-      guestCount: 3,
     })
   })
 
-  it('menolak hadir dengan jumlah tamu 0 atau negatif', () => {
-    for (const guestCount of [0, -1]) {
+  it('menerima tidak hadir dan masih ragu dengan payload yang sama', () => {
+    for (const attendance of ['tidak_hadir', 'ragu'] as const) {
       const result = validateRsvpForm({
-        guestName: 'Rina',
+        guestName: 'Sari',
         message: '',
-        attendance: 'hadir',
-        guestCount,
+        attendance,
       })
 
-      expect(result.valid).toBe(false)
-      expect(result.payload).toBeNull()
-      expect(result.fieldErrors.guestCount).toBe('Jumlah tamu minimal 1 orang.')
+      expect(result.valid).toBe(true)
+      expect(result.payload).toEqual({
+        guestName: 'Sari',
+        message: '',
+        attendance,
+      })
     }
-  })
-
-  it('menolak hadir dengan jumlah tamu melebihi batas', () => {
-    const result = validateRsvpForm({
-      guestName: 'Rina',
-      message: '',
-      attendance: 'hadir',
-      guestCount: RSVP_GUEST_COUNT_MAX + 1,
-    })
-
-    expect(result.valid).toBe(false)
-    expect(result.fieldErrors.guestCount).toContain(String(RSVP_GUEST_COUNT_MAX))
-  })
-
-  it('tidak hadir selalu mengirim jumlah tamu 0', () => {
-    const result = validateRsvpForm({
-      guestName: 'Sari',
-      message: '',
-      attendance: 'tidak_hadir',
-      guestCount: 4,
-    })
-
-    expect(result.valid).toBe(true)
-    expect(result.payload).toEqual({
-      guestName: 'Sari',
-      message: '',
-      attendance: 'tidak_hadir',
-      guestCount: 0,
-    })
-  })
-
-  it('masih ragu selalu mengirim jumlah tamu 0', () => {
-    const result = validateRsvpForm({
-      guestName: 'Dimas',
-      message: 'Semoga bisa datang.',
-      attendance: 'ragu',
-      guestCount: 2,
-    })
-
-    expect(result.valid).toBe(true)
-    expect(result.payload).toEqual({
-      guestName: 'Dimas',
-      message: 'Semoga bisa datang.',
-      attendance: 'ragu',
-      guestCount: 0,
-    })
   })
 
   it('mewajibkan nama untuk ketiga status', () => {
@@ -100,7 +52,6 @@ describe('validasi form RSVP Azure', () => {
         guestName: '   ',
         message: '',
         attendance,
-        guestCount: 1,
       })
 
       expect(result.valid).toBe(false)
@@ -113,22 +64,11 @@ describe('validasi form RSVP Azure', () => {
       guestName: 'Rina',
       message: '',
       attendance: '',
-      guestCount: 1,
     })
 
     expect(result.valid).toBe(false)
     expect(result.formError).toBe('Pilih dulu apakah Anda bisa hadir.')
     expect(result.payload).toBeNull()
-  })
-
-  it('menormalkan jumlah tamu ke rentang 1–20 hanya untuk hadir', () => {
-    expect(normalizeGuestCount('hadir', 0)).toBe(1)
-    expect(normalizeGuestCount('hadir', 2.9)).toBe(2)
-    expect(normalizeGuestCount('hadir', 99)).toBe(RSVP_GUEST_COUNT_MAX)
-    expect(normalizeGuestCount('hadir', Number.NaN)).toBe(1)
-    expect(normalizeGuestCount('tidak_hadir', 5)).toBe(0)
-    expect(normalizeGuestCount('ragu', 5)).toBe(0)
-    expect(normalizeGuestCount('', 5)).toBe(0)
   })
 })
 

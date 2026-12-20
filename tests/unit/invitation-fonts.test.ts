@@ -25,6 +25,20 @@ describe('peta font per template', () => {
     }
   })
 
+  it('azure-garden dan azure-garden-aria memakai Cormorant Garamond + Manrope', () => {
+    for (const slug of ['azure-garden', 'azure-garden-aria']) {
+      expect(templateFontUrls(slug)).toEqual([fontLinks.azure])
+    }
+  })
+
+  it('noir-gold memakai Cinzel + Jost', () => {
+    expect(templateFontUrls('noir-gold')).toEqual([fontLinks.noir])
+  })
+
+  it('ciela memakai Prata + Outfit', () => {
+    expect(templateFontUrls('ciela')).toEqual([fontLinks.ciela])
+  })
+
   it('slug tak dikenal jatuh ke font landing (bukan font sistem)', () => {
     expect(templateFontUrls('template-baru')).toEqual([fontLinks.landing])
   })
@@ -35,17 +49,14 @@ describe('peta font per template', () => {
     }
   })
 
-  it('tiap stylesheet hanya memuat keluarga font yang dipakai', () => {
-    expect(fontLinks.landing).toContain('Fraunces')
-    expect(fontLinks.landing).toContain('Plus+Jakarta+Sans')
-    expect(fontLinks.editorial).toContain('Fraunces')
-    expect(fontLinks.editorial).toContain('Plus+Jakarta+Sans')
-    // Brand Katha hanya memakai dua keluarga font; jangan tambah yang lain.
-    for (const url of Object.values(fontLinks)) {
-      expect(url).not.toContain('Cinzel')
-      expect(url).not.toContain('Cormorant')
-      expect(url).not.toContain('Prata')
-      expect(url).not.toContain('Manrope')
+  it('brand platform Katha hanya memakai Fraunces + Plus Jakarta Sans', () => {
+    for (const key of ['landing', 'editorial'] as const) {
+      expect(fontLinks[key]).toContain('Fraunces')
+      expect(fontLinks[key]).toContain('Plus+Jakarta+Sans')
+      expect(fontLinks[key]).not.toContain('Cinzel')
+      expect(fontLinks[key]).not.toContain('Cormorant')
+      expect(fontLinks[key]).not.toContain('Prata')
+      expect(fontLinks[key]).not.toContain('Manrope')
     }
   })
 })

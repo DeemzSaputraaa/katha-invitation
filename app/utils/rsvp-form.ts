@@ -1,18 +1,13 @@
 import type { RsvpAttendance, RsvpSubmitPayload } from '~/types/rsvp'
 
-/** Batas jumlah tamu yang sama dengan kontrak validasi server. */
-export const RSVP_GUEST_COUNT_MAX = 20
-
 export interface RsvpFormValues {
   guestName: string
   message: string
   attendance: RsvpAttendance | ''
-  guestCount: number
 }
 
 export interface RsvpFormFieldErrors {
   guestName?: string
-  guestCount?: string
 }
 
 export interface RsvpFormValidationResult {
@@ -20,24 +15,6 @@ export interface RsvpFormValidationResult {
   fieldErrors: RsvpFormFieldErrors
   formError: string
   payload: RsvpSubmitPayload | null
-}
-
-/**
- * Status selain hadir tidak pernah membawa jumlah tamu. Nilai hadir selalu
- * dibulatkan ke 1–20 agar payload tetap sah walaupun input HTML dimanipulasi.
- */
-export function normalizeGuestCount(attendance: RsvpAttendance | '', guestCount: number): number {
-  if (attendance !== 'hadir') {
-    return 0
-  }
-
-  const count = Math.trunc(Number(guestCount))
-
-  if (!Number.isFinite(count)) {
-    return 1
-  }
-
-  return Math.min(RSVP_GUEST_COUNT_MAX, Math.max(1, count))
 }
 
 /**
@@ -54,6 +31,10 @@ export function attendanceFromLegacyLabel(label: string): RsvpAttendance | '' {
 /**
  * Validasi form RSVP Azure Garden. Fungsi murni ini dipakai bersama oleh
  * template dan regression test sehingga aturan tiga status tidak tersebar.
+ *
+ * Konfirmasi kehadiran hanya berisi status (hadir / tidak hadir / masih ragu).
+ * Jumlah tamu tidak lagi ditanyakan ke tamu — kolom `guestCount` di API tetap
+ * ada (default 1 untuk hadir) agar data & integrasi lama tidak rusak.
  */
 export function validateRsvpForm(values: RsvpFormValues): RsvpFormValidationResult {
   const fieldErrors: RsvpFormFieldErrors = {}
@@ -72,16 +53,7 @@ export function validateRsvpForm(values: RsvpFormValues): RsvpFormValidationResu
     }
   }
 
-  if (values.attendance === 'hadir') {
-    if (!Number.isInteger(values.guestCount) || values.guestCount < 1) {
-      fieldErrors.guestCount = 'Jumlah tamu minimal 1 orang.'
-    }
-    else if (values.guestCount > RSVP_GUEST_COUNT_MAX) {
-      fieldErrors.guestCount = `Jumlah tamu maksimal ${RSVP_GUEST_COUNT_MAX} orang.`
-    }
-  }
-
-  if (!guestName || fieldErrors.guestCount) {
+  if (!guestName) {
     return { valid: false, fieldErrors, formError: '', payload: null }
   }
 
@@ -93,8 +65,6 @@ export function validateRsvpForm(values: RsvpFormValues): RsvpFormValidationResu
       guestName,
       message: values.message.trim(),
       attendance: values.attendance,
-      // Server tetap menormalkan nilai ini; kontrak klien dibuat eksplisit.
-      guestCount: normalizeGuestCount(values.attendance, values.guestCount),
     },
   }
 }

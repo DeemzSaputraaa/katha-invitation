@@ -8,6 +8,10 @@ export const SUPPORTED_TEMPLATE_COMPONENTS = [
   'florena',
   'rosalia',
   'amalia',
+  'azure-garden',
+  'azure-garden-aria',
+  'noir-gold',
+  'ciela',
 ] as const
 
 export type SupportedTemplateComponent = (typeof SUPPORTED_TEMPLATE_COMPONENTS)[number]

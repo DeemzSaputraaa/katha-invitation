@@ -1,6 +1,7 @@
 /**
  * Seed idempotent:
- * - template katalog Katha (aurelia, florena, rosalia, amalia)
+ * - 8 template katalog Katha (aurelia, florena, rosalia, amalia,
+ *   azure-garden, azure-garden-aria, noir-gold, ciela)
  * - akun staff pertama (super_admin) dari ADMIN_EMAIL / ADMIN_PASSWORD
  *
  * Memakai driver HTTP Neon (`@neondatabase/serverless`) — sama dengan runtime
@@ -91,6 +92,46 @@ const templateSeeds = [
     description: 'Kaligrafi romantis, pink lembut, dan bingkai floral klasik. Portofolio katalog Katha.',
     previewImage: '/images/templates/amalia.webp',
     sortOrder: 40,
+  },
+  {
+    slug: 'azure-garden',
+    component: 'azure-garden',
+    name: 'Azure Garden',
+    category: 'Floral',
+    price: 129000,
+    description: 'Botanical biru premium dengan ilustrasi watercolor, bingkai tipis keemasan, dan komposisi editorial. Untuk pernikahan taman yang tenang dan berkelas.',
+    previewImage: '/images/templates/azure-garden.svg',
+    sortOrder: 50,
+  },
+  {
+    slug: 'azure-garden-aria',
+    component: 'azure-garden-aria',
+    name: 'Azure Garden Aria',
+    category: 'Floral',
+    price: 129000,
+    description: 'Azure Garden dalam layout split Aurelia: panel nama yang tenang di kiri dan alur undangan botanical biru di kolom kanan. Untuk pernikahan taman yang intim dan berkelas.',
+    previewImage: '/images/templates/azure-garden-aria.svg',
+    sortOrder: 60,
+  },
+  {
+    slug: 'noir-gold',
+    component: 'noir-gold',
+    name: 'Noir Gold',
+    category: 'Elegant',
+    price: 129000,
+    description: 'Editorial monokrom: foto pasangan full-bleed, tipografi Cinzel yang tegas, dan aksen gold di atas kanvas hitam-putih. Tanpa ornamen bunga, untuk pernikahan modern yang berkelas.',
+    previewImage: '/images/templates/noir-gold.svg',
+    sortOrder: 70,
+  },
+  {
+    slug: 'ciela',
+    component: 'ciela',
+    name: 'Ciela',
+    category: 'Elegant',
+    price: 129000,
+    description: 'Kolom editorial terpusat tanpa ornamen bunga: tipografi Prata, lockup nama bertingkat, permukaan blush dan biru senja yang bersih, plus animasi masuk berlapis. Untuk pernikahan yang tenang dan personal.',
+    previewImage: '/images/templates/ciela.svg',
+    sortOrder: 80,
   },
 ]
 

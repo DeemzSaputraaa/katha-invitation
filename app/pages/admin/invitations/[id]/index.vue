@@ -104,6 +104,14 @@
                   <input v-model="form.couple.person1.shortName" data-field="person1.shortName" maxlength="80" class="admin-input" :class="fieldError('couple', 'person1.shortName') ? '!border-rose-400' : ''" placeholder="Nama panggilan">
                   <p v-if="fieldError('couple', 'person1.shortName')" class="mt-1 text-[11px] font-medium text-rose-600">{{ fieldError('couple', 'person1.shortName') }}</p>
                 </div>
+                <div>
+                  <label class="admin-label">Jenis kelamin</label>
+                  <select v-model="form.couple.person1.gender" class="admin-input">
+                    <option value="">Ikuti urutan (default)</option>
+                    <option value="pria">Pria</option>
+                    <option value="wanita">Wanita</option>
+                  </select>
+                </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label class="admin-label">Nama ayah <span class="text-rose-500" aria-hidden="true">*</span></label>
@@ -136,6 +144,14 @@
                   <label class="admin-label">Nama panggilan <span class="text-rose-500" aria-hidden="true">*</span></label>
                   <input v-model="form.couple.person2.shortName" data-field="person2.shortName" maxlength="80" class="admin-input" :class="fieldError('couple', 'person2.shortName') ? '!border-rose-400' : ''" placeholder="Nama panggilan">
                   <p v-if="fieldError('couple', 'person2.shortName')" class="mt-1 text-[11px] font-medium text-rose-600">{{ fieldError('couple', 'person2.shortName') }}</p>
+                </div>
+                <div>
+                  <label class="admin-label">Jenis kelamin</label>
+                  <select v-model="form.couple.person2.gender" class="admin-input">
+                    <option value="">Ikuti urutan (default)</option>
+                    <option value="pria">Pria</option>
+                    <option value="wanita">Wanita</option>
+                  </select>
                 </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -876,8 +892,8 @@ function blankContent(): AdminInvitationContent {
     greeting: '',
     invitationLabel: 'The Wedding Of',
     couple: {
-      person1: { name: '', shortName: '', parents: '', fatherName: '', motherName: '', instagram: '', photo: '' },
-      person2: { name: '', shortName: '', parents: '', fatherName: '', motherName: '', instagram: '', photo: '' },
+      person1: { name: '', shortName: '', gender: '', parents: '', fatherName: '', motherName: '', instagram: '', photo: '' },
+      person2: { name: '', shortName: '', gender: '', parents: '', fatherName: '', motherName: '', instagram: '', photo: '' },
     },
     coverImage: '',
     heroSlides: [],

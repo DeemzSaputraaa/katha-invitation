@@ -6,10 +6,18 @@
  * Jangan hardcode nama/tanggal/venue di dalam komponen template.
  */
 
+export type CoupleGender = 'pria' | 'wanita'
+
 export interface CouplePerson {
   name: string
   /** Nama panggilan untuk cover atau monogram; default memakai nama lengkap. */
   shortName?: string
+  /**
+   * Jenis kelamin mempelai — menentukan label "The Groom/The Bride" dan
+   * sapaan "Putra/Putri dari". Boleh dikosongkan: template lalu memakai
+   * urutan (person1 = pria, person2 = wanita) seperti sebelumnya.
+   */
+  gender?: CoupleGender
   parents: string
   fatherName?: string
   motherName?: string
@@ -40,6 +48,11 @@ export interface StoryItem {
 export interface GalleryItem {
   src: string
   alt: string
+  /**
+   * Kandidat thumbnail (`srcset`), mis. `...-480.webp 480w, ...-960.webp 960w`.
+   * Bila kosong, grid memakai `src` apa adanya.
+   */
+  srcset?: string
 }
 
 export interface GiftAccount {
@@ -131,7 +144,15 @@ export interface InvitationSectionProps {
 }
 
 /** Nama komponen template — key registry. Tambah slug baru saat template baru dibuat. */
-export type TemplateComponentName = 'aurelia' | 'florena' | 'amalia' | 'rosalia'
+export type TemplateComponentName =
+  | 'aurelia'
+  | 'florena'
+  | 'amalia'
+  | 'rosalia'
+  | 'azure-garden'
+  | 'azure-garden-aria'
+  | 'noir-gold'
+  | 'ciela'
 
 /**
  * Satu undangan = TEMPLATE (desain) + DATA (konten).

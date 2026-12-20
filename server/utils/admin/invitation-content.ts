@@ -73,6 +73,7 @@ export function createDefaultInvitationContent(): InvitationContent {
       person1: {
         name: '',
         shortName: '',
+        gender: '',
         parents: '',
         fatherName: '',
         motherName: '',
@@ -82,6 +83,7 @@ export function createDefaultInvitationContent(): InvitationContent {
       person2: {
         name: '',
         shortName: '',
+        gender: '',
         parents: '',
         fatherName: '',
         motherName: '',

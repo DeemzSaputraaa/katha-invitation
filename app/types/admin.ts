@@ -95,6 +95,8 @@ export interface AdminInvitationListItem {
 export interface CouplePersonContent {
   name: string
   shortName: string
+  /** '' | 'pria' | 'wanita' — menentukan label pria/wanita di template. */
+  gender: string
   parents: string
   fatherName: string
   motherName: string
@@ -123,6 +125,8 @@ export interface InvitationStoryContent {
 export interface InvitationGalleryContent {
   src: string
   alt: string
+  /** Kandidat thumbnail dari server (tidak disimpan ke database). */
+  srcset?: string
 }
 
 export interface InvitationVideoContent {

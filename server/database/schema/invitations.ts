@@ -16,6 +16,8 @@ export interface InvitationContent {
     person1: {
       name: string
       shortName?: string
+      /** 'pria' | 'wanita' — menentukan label pria/wanita di template. */
+      gender?: string
       /** Field turunan untuk kompatibilitas template lama. */
       parents: string
       fatherName?: string
@@ -26,6 +28,8 @@ export interface InvitationContent {
     person2: {
       name: string
       shortName?: string
+      /** 'pria' | 'wanita' — menentukan label pria/wanita di template. */
+      gender?: string
       /** Field turunan untuk kompatibilitas template lama. */
       parents: string
       fatherName?: string

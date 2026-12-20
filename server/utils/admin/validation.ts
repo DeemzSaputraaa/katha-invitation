@@ -36,6 +36,8 @@ const couplePersonSchema = z
   .object({
     name: text(160),
     shortName: text(80).optional(),
+    // String kosong = belum ditentukan (template memakai urutan person1/person2).
+    gender: z.union([z.enum(['pria', 'wanita']), z.literal('')]).optional(),
     parents: text(500),
     fatherName: text(160).optional(),
     motherName: text(160).optional(),

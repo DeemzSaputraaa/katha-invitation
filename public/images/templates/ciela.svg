@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="cielaTitle cielaDesc">
+  <title id="cielaTitle">Ciela</title>
+  <desc id="cielaDesc">Pratinjau template Ciela: opening penuh layar dengan foto pasangan, lockup nama bertingkat berhuruf Prata, dan alur undangan kolom editorial bernuansa blush dan biru senja, tanpa ornamen bunga.</desc>
+  <defs>
+    <linearGradient id="clPhoto" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#7C6577"/>
+      <stop offset="46%" stop-color="#4A5470"/>
+      <stop offset="100%" stop-color="#161E31"/>
+    </linearGradient>
+    <linearGradient id="clVeil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161E31" stop-opacity="0.5"/>
+      <stop offset="30%" stop-color="#161E31" stop-opacity="0.06"/>
+      <stop offset="66%" stop-color="#161E31" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#101625" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="clFigure" cx="0.58" cy="0.34" r="0.52">
+      <stop offset="0%" stop-color="#E4C9D6" stop-opacity="0.36"/>
+      <stop offset="72%" stop-color="#B7A0BC" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#B7A0BC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="clBlush" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDFAF9"/>
+      <stop offset="100%" stop-color="#F8E9EE"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#clBlush)"/>
+
+  <!-- FOTO PENUH -->
+  <rect width="600" height="800" fill="url(#clPhoto)"/>
+  <rect width="600" height="800" fill="url(#clFigure)"/>
+
+  <g fill="#0F1626" fill-opacity="0.34">
+    <ellipse cx="330" cy="292" rx="40" ry="47"/>
+    <path d="M282 352c24-14 72-14 94 0 18 11 25 31 23 55l-7 104H266l-7-104c-2-24 5-44 23-55Z"/>
+    <ellipse cx="424" cy="330" rx="33" ry="39"/>
+    <path d="M382 378c19-12 65-12 84 0 15 9 20 26 19 47l-6 80h-110l-6-80c-1-21 4-38 19-47Z"/>
+  </g>
+
+  <rect width="600" height="800" fill="url(#clVeil)"/>
+
+  <!-- LOCKUP NAMA BERTINGKAT -->
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#FFFAFC">
+    <text x="52" y="470" font-size="6.6" letter-spacing="3.4" fill="#F0C8D6" font-family="Verdana, sans-serif">THE WEDDING OF</text>
+    <text x="52" y="536" font-size="52" letter-spacing="-0.6">Rendra</text>
+  </g>
+  <path d="M52 556h26" stroke="#FFFAFC" stroke-opacity="0.4"/>
+  <text x="86" y="562" font-family="Georgia, serif" font-size="16" font-style="italic" fill="#F0C8D6">&amp;</text>
+  <path d="M110 556h26" stroke="#FFFAFC" stroke-opacity="0.4"/>
+  <text x="96" y="616" font-family="Georgia, 'Times New Roman', serif" font-size="52" letter-spacing="-0.6" fill="#FFFAFC">Aurora</text>
+
+  <path d="M52 642h64" stroke="#FFFAFC" stroke-opacity="0.5"/>
+  <text x="52" y="670" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#FAEEF4" fill-opacity="0.9">Sabtu, 12 Juni 2027</text>
+  <text x="52" y="696" font-family="Verdana, sans-serif" font-size="5.8" letter-spacing="2.6" fill="#EEE2EA" fill-opacity="0.62">KEPADA</text>
+  <text x="52" y="716" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#FDF9FB">Tamu Undangan</text>
+
+  <!-- Tombol bergaris -->
+  <rect x="52" y="736" width="164" height="34" fill="none" stroke="#FFFAFC" stroke-opacity="0.44"/>
+  <text x="70" y="757" font-family="Verdana, sans-serif" font-size="5.8" letter-spacing="2.8" fill="#FFFAFC">BUKA UNDANGAN</text>
+  <path d="M188 753h10m-4-4 4 4-4 4" stroke="#FFFAFC" stroke-width="1" fill="none"/>
+
+  <!-- Penanda awal & tanggal: kolom kanan-atas, supaya tidak bertabrakan
+       dengan badge kategori yang ditempel di kiri-atas kartu katalog. -->
+  <circle cx="548" cy="60" r="20" fill="none" stroke="#FFFAFC" stroke-opacity="0.34"/>
+  <text x="548" y="65" text-anchor="middle" font-family="Georgia, serif" font-size="12" letter-spacing="1.4" fill="#FFFAFC">RA</text>
+  <text x="548" y="108" text-anchor="end" font-family="Verdana, sans-serif" font-size="5.6" letter-spacing="3.2" fill="#FAF2F6" fill-opacity="0.72">12 . 06 . 2027</text>
+</svg>

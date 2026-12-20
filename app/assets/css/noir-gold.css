@@ -1,0 +1,1852 @@
+/* ==========================================================================
+   NOIR GOLD — editorial monochrome
+   Bukan split panel seperti Azure Garden Aria: satu kanvas editorial dengan
+   foto full-bleed, band foto sinematik, tipografi Cinzel + Jost, dan elemen
+   masuk bergantian dari kiri/kanan. Semua aturan di-scope ke `.noir-gold`.
+   ========================================================================== */
+
+.noir-gold {
+  --ng-ink: #0b0b0b;
+  --ng-ink-2: #141414;
+  --ng-ivory: #f5f1e8;
+  --ng-cream: #fbf9f4;
+  --ng-gold: #c2a45f;
+  --ng-gold-deep: #8a6f32;
+  --ng-muted: #6d675d;
+  --ng-line: rgba(194, 164, 95, 0.38);
+
+  /* Token komponen Azure yang dipakai ulang (RSVP, galeri, video). */
+  --az-deep: #1a1a1a;
+  --az-deep-ink: #0b0b0b;
+  --az-dusty: #a8863f;
+  --az-pale: #efece5;
+  --az-ivory: #faf9f6;
+  --az-green: #a8863f;
+  --az-gold: #c2a45f;
+  --az-ink: #1b1b1b;
+  --az-ink-soft: #5a5750;
+  --az-font-display: 'Cinzel', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --az-font-body: 'Jost', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  background: var(--ng-ivory);
+  color: #1b1b1b;
+}
+
+/* --------------------------------------------------------------------------
+   SCROLL REVEAL — masuk dari kiri/kanan
+   `data-ng-from` menentukan arah; `--az-i` memberi jeda bertahap.
+   -------------------------------------------------------------------------- */
+
+.noir-gold [data-az-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--az-i, 0) * 110ms);
+  will-change: opacity, transform;
+}
+
+.noir-gold [data-ng-from='left'] {
+  transform: translate3d(-64px, 0, 0);
+}
+
+.noir-gold [data-ng-from='right'] {
+  transform: translate3d(64px, 0, 0);
+}
+
+.noir-gold [data-az-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes ng-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-60px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ng-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(60px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ng-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ng-kenburns {
+  from {
+    transform: scale(1.12);
+  }
+
+  to {
+    transform: scale(1.02);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COVER / OPENING GATE
+   -------------------------------------------------------------------------- */
+
+.ng-cover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* vh = cadangan browser lama; svh = viewport kecil; dvh mengikuti tinggi
+     layar yang benar-benar terlihat. Tanpa ini `inset: 0` di Chrome Android
+     memakai layout viewport yang lebih tinggi dari area tampak saat address
+     bar muncul, sehingga tombol "Buka Undangan" terdorong ke balik toolbar. */
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  z-index: 90;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #060606;
+  color: #f7f2e7;
+  transition: transform 1050ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.ng-cover::-webkit-scrollbar {
+  display: none;
+}
+
+.ng-cover.is-leaving {
+  transform: translate3d(0, -101%, 0);
+}
+
+.ng-cover__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ng-cover__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: grayscale(1) contrast(1.05) brightness(0.8);
+  animation: ng-kenburns 18s ease-out both;
+}
+
+.ng-cover__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(4, 4, 4, 0.68) 0%,
+      rgba(4, 4, 4, 0.1) 30%,
+      rgba(4, 4, 4, 0.5) 66%,
+      rgba(4, 4, 4, 0.96) 100%
+    ),
+    linear-gradient(
+      96deg,
+      rgba(4, 4, 4, 0.92) 0%,
+      rgba(4, 4, 4, 0.38) 54%,
+      rgba(4, 4, 4, 0.12) 100%
+    );
+}
+
+.ng-cover__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+  max-width: 1280px;
+  /* 100% mengikuti tinggi `.ng-cover` (yang memakai dvh) sehingga tombol
+     "Buka Undangan" tidak pernah jatuh di bawah address bar / gesture bar. */
+  min-height: 100%;
+  margin: 0 auto;
+  /* Ruang bawah menambahkan safe-area ponsel berponi (home indicator). */
+  padding:
+    clamp(22px, 4vw, 52px)
+    clamp(22px, 6vw, 88px)
+    calc(clamp(26px, 5vw, 72px) + env(safe-area-inset-bottom, 0px));
+}
+
+.ng-cover__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  animation: ng-in-left 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ng-cover__monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(44px, 5vw, 58px);
+  aspect-ratio: 1;
+  border: 1px solid var(--ng-line);
+  border-radius: 50%;
+  font-family: var(--az-font-display);
+  font-size: clamp(12px, 1.5vw, 16px);
+  letter-spacing: 0.12em;
+  color: #e7d9b4;
+}
+
+.ng-cover__stamp {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(231, 217, 180, 0.82);
+}
+
+.ng-cover__body {
+  max-width: 760px;
+}
+
+/* Tombol "Buka Undangan" selalu menempel di bawah layar: kalau isi cover
+   lebih tinggi dari viewport (nama panjang + nama tamu panjang), bagian teks
+   yang bergeser, tombolnya tetap terlihat. */
+.ng-cover__foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-inline: calc(-1 * clamp(22px, 6vw, 88px));
+  padding: 18px clamp(22px, 6vw, 88px) 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 6, 6, 0) 0%,
+    rgba(6, 6, 6, 0.72) 38%,
+    rgba(6, 6, 6, 0.94) 100%
+  );
+}
+
+.ng-cover__label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.52em;
+  text-transform: uppercase;
+  color: rgba(231, 217, 180, 0.85);
+  animation: ng-in-left 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.ng-cover__names {
+  margin-top: clamp(14px, 2vw, 22px);
+  font-family: var(--az-font-display);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 7vw, 6.4rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  color: #faf6ec;
+}
+
+.ng-cover__name {
+  display: block;
+}
+
+.ng-cover__name--left {
+  animation: ng-in-left 1100ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
+.ng-cover__name--right {
+  animation: ng-in-right 1100ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+}
+
+.ng-cover__amp {
+  display: block;
+  margin: 0.08em 0 0.04em;
+  font-family: var(--az-font-body);
+  font-size: 0.26em;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--ng-gold);
+  animation: ng-fade 900ms ease 400ms both;
+}
+
+.ng-cover__rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 240px;
+  margin-top: clamp(18px, 2.4vw, 28px);
+  animation: ng-in-left 900ms cubic-bezier(0.22, 1, 0.36, 1) 620ms both;
+}
+
+.ng-cover__rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(194, 164, 95, 0.9));
+}
+
+.ng-cover__rule span:last-child {
+  background: linear-gradient(90deg, rgba(194, 164, 95, 0.9), transparent);
+}
+
+.ng-cover__rule i {
+  width: 6px;
+  height: 6px;
+  background: var(--ng-gold);
+  transform: rotate(45deg);
+}
+
+.ng-cover__date {
+  margin-top: clamp(14px, 2vw, 20px);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 231, 0.88);
+  animation: ng-in-left 900ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
+}
+
+.ng-cover__guest {
+  margin-top: 18px;
+  font-size: 13px;
+  color: rgba(231, 217, 180, 0.74);
+  animation: ng-in-right 900ms cubic-bezier(0.22, 1, 0.36, 1) 800ms both;
+}
+
+.ng-cover__guest strong {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #e7d9b4;
+}
+
+.ng-cover__guest--muted {
+  font-style: italic;
+}
+
+.ng-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(22px, 3vw, 32px);
+  padding: 15px 30px;
+  border: 1px solid rgba(194, 164, 95, 0.75);
+  border-radius: 999px;
+  background: rgba(11, 11, 11, 0.28);
+  font-family: var(--az-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #f3e9d3;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    transform 260ms ease;
+  animation: ng-in-right 900ms cubic-bezier(0.22, 1, 0.36, 1) 900ms both;
+}
+
+.ng-btn svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 260ms ease;
+}
+
+.ng-btn:hover,
+.ng-btn:focus-visible {
+  background: var(--ng-gold);
+  border-color: var(--ng-gold);
+  color: #0b0b0b;
+}
+
+.ng-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.ng-btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* Layar pendek (landscape ponsel): rapatkan cover agar tombol tetap terlihat. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .ng-cover__inner {
+    gap: 16px;
+    padding-block: 18px 22px;
+  }
+
+  .ng-cover__monogram {
+    width: 38px;
+  }
+
+  .ng-cover__names {
+    margin-top: 8px;
+    font-size: clamp(2rem, 5vw, 2.6rem);
+  }
+
+  .ng-cover__amp {
+    display: inline;
+    margin: 0 0.28em;
+    font-size: 0.4em;
+  }
+
+  .ng-cover__name {
+    display: inline;
+  }
+
+  .ng-cover__rule {
+    max-width: 180px;
+    margin-top: 10px;
+  }
+
+  .ng-cover__date {
+    margin-top: 8px;
+    font-size: 10px;
+  }
+
+  .ng-cover__guest {
+    margin-top: 8px;
+  }
+
+  .ng-btn {
+    margin-top: 14px;
+    padding: 11px 24px;
+  }
+}
+
+/* Ponsel portrait: clamp desktop (2.7rem = 43px di layar 360px) terlalu besar
+   dan posisi tengah membuat nama menimpa wajah mempelai. Di layar sempit blok
+   teks didorong ke bawah (area foto yang sudah gelap oleh gradasi), nama
+   diskalakan dengan lebar layar, dan jarak dirapatkan. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .ng-cover__inner {
+    gap: 20px;
+    padding-top: clamp(18px, 5vw, 28px);
+  }
+
+  .ng-cover__body {
+    margin-top: auto;
+  }
+
+  .ng-cover__names {
+    margin-top: 10px;
+    font-size: clamp(2rem, 9vw, 3.2rem);
+  }
+
+  .ng-cover__amp {
+    margin: 0.06em 0 0.02em;
+    font-size: 0.32em;
+  }
+
+  .ng-cover__rule {
+    max-width: 200px;
+    margin-top: 14px;
+  }
+
+  .ng-cover__date {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+
+  .ng-cover__guest {
+    margin-top: 12px;
+  }
+
+  .ng-btn {
+    margin-top: 16px;
+    padding: 13px 26px;
+  }
+}
+
+/* Ponsel pendek (address bar browser muncul): rapatkan lagi agar tombol
+   "Buka Undangan" tetap terlihat tanpa perlu menggeser cover. */
+@media (max-width: 767px) and (max-height: 700px) and (orientation: portrait) {
+  .ng-cover__inner {
+    gap: 12px;
+    padding-top: 14px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ng-cover__names {
+    font-size: clamp(1.8rem, 8.4vw, 2.6rem);
+  }
+
+  .ng-cover__rule {
+    margin-top: 10px;
+  }
+
+  .ng-cover__date {
+    margin-top: 8px;
+  }
+
+  .ng-cover__guest {
+    margin-top: 8px;
+  }
+
+  .ng-cover__foot {
+    padding-top: 10px;
+    padding-bottom: 0;
+  }
+
+  .ng-btn {
+    margin-top: 10px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SHELL & SECTION HEADINGS
+   -------------------------------------------------------------------------- */
+
+.ng-main {
+  position: relative;
+  background: var(--ng-ivory);
+}
+
+.ng-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.ng-section {
+  position: relative;
+  padding-block: clamp(64px, 10vw, 120px);
+}
+
+.ng-section--ivory {
+  background: var(--ng-ivory);
+  color: #1b1b1b;
+}
+
+.ng-section--black {
+  background: #0b0b0b;
+  color: #efe8da;
+}
+
+.ng-couple,
+.ng-gallery {
+  background: var(--ng-cream);
+}
+
+.ng-head {
+  max-width: 760px;
+  margin-bottom: clamp(34px, 6vw, 60px);
+}
+
+.ng-kicker {
+  font-family: var(--az-font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ng-muted);
+}
+
+.ng-kicker__index {
+  margin-right: 14px;
+  color: var(--ng-gold-deep);
+}
+
+.ng-kicker--gold {
+  color: rgba(216, 200, 164, 0.68);
+}
+
+.ng-kicker--gold .ng-kicker__index {
+  color: var(--ng-gold);
+}
+
+.ng-title {
+  margin-top: 16px;
+  font-family: var(--az-font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.14;
+  letter-spacing: 0.01em;
+  color: #17150f;
+}
+
+.ng-title em {
+  font-style: normal;
+  color: var(--ng-gold-deep);
+}
+
+.ng-title--light {
+  color: #f6f1e7;
+}
+
+.ng-title--light em {
+  color: var(--ng-gold);
+}
+
+.ng-lede {
+  max-width: 50ch;
+  margin-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ng-muted);
+}
+
+.ng-lede--dark {
+  color: rgba(233, 226, 211, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   INTRO
+   -------------------------------------------------------------------------- */
+
+.ng-intro {
+  overflow-x: clip;
+}
+
+.ng-intro__inner {
+  max-width: 880px;
+  text-align: center;
+}
+
+/* Foto mempelai mengapit teks pembuka di layar lebar. Foto asli 853x1280
+   (rasio 2:3) jadi frame 2:3 menampilkan seluruh foto tanpa terpotong. */
+.ng-intro__portrait {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .ng-intro__portrait {
+    display: block;
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    width: clamp(130px, 12.5vw, 200px);
+    margin: 0;
+    isolation: isolate;
+  }
+
+  .ng-intro__portrait--left {
+    left: clamp(24px, 3.5vw, 64px);
+  }
+
+  .ng-intro__portrait--right {
+    right: clamp(24px, 3.5vw, 64px);
+  }
+
+  /* Garis emas tipis bergeser di belakang foto — bingkai editorial. */
+  .ng-intro__portrait::before {
+    content: '';
+    position: absolute;
+    inset: 9px -9px -9px 9px;
+    border: 1px solid rgba(194, 164, 95, 0.45);
+    z-index: -1;
+  }
+
+  .ng-intro__portrait--right::before {
+    inset: 9px 9px -9px -9px;
+  }
+
+  .ng-intro__portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: center;
+    padding: 6px;
+    border: 1px solid rgba(194, 164, 95, 0.4);
+    background: #fbf7ee;
+    box-shadow: 0 18px 36px rgba(23, 21, 15, 0.14);
+    filter: grayscale(1) contrast(1.03);
+    transition: filter 600ms ease;
+  }
+
+  .ng-intro__portrait:hover img {
+    filter: grayscale(0.25) contrast(1.03);
+  }
+}
+
+.ng-intro__monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(58px, 7vw, 76px);
+  aspect-ratio: 1;
+  border: 1px solid var(--ng-line);
+  border-radius: 50%;
+  font-family: var(--az-font-display);
+  font-size: clamp(15px, 2vw, 20px);
+  letter-spacing: 0.14em;
+  color: var(--ng-gold-deep);
+}
+
+.ng-intro .ng-kicker {
+  margin-top: 22px;
+}
+
+.ng-intro__title {
+  margin-top: 14px;
+  font-family: var(--az-font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4.4vw, 3rem);
+  line-height: 1.2;
+  color: #17150f;
+}
+
+.ng-intro__title span {
+  color: var(--ng-gold-deep);
+}
+
+.ng-intro__greeting {
+  margin-top: 20px;
+  font-family: var(--az-font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  line-height: 1.6;
+  color: #3a352b;
+}
+
+.ng-intro__body {
+  max-width: 62ch;
+  margin: 18px auto 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: #5a5449;
+}
+
+.ng-intro__body p + p {
+  margin-top: 10px;
+}
+
+.ng-verse {
+  max-width: 700px;
+  margin: clamp(28px, 5vw, 44px) auto 0;
+  padding: clamp(24px, 4vw, 38px) clamp(20px, 4vw, 40px);
+  border-top: 1px solid rgba(27, 27, 27, 0.12);
+  border-bottom: 1px solid rgba(27, 27, 27, 0.12);
+}
+
+.ng-verse p {
+  font-family: var(--az-font-body);
+  font-size: clamp(1.02rem, 2vw, 1.28rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.85;
+  color: #2c281f;
+}
+
+.ng-verse cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ng-gold-deep);
+}
+
+/* --------------------------------------------------------------------------
+   COUPLE
+   -------------------------------------------------------------------------- */
+
+.ng-couple__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(42px, 6vw, 72px);
+}
+
+.ng-person {
+  text-align: center;
+}
+
+.ng-person__frame {
+  position: relative;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid rgba(194, 164, 95, 0.45);
+  background: #fff;
+  box-shadow: 0 30px 60px -46px rgba(0, 0, 0, 0.6);
+}
+
+.ng-person__photo,
+.ng-person__placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  /* Foto mempelai tampil berwarna (bukan monokrom seperti band/closing). */
+  filter: none;
+}
+
+.ng-person__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #121212;
+  font-family: var(--az-font-display);
+  font-size: 4rem;
+  color: var(--ng-gold);
+}
+
+.ng-person__role {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  background: rgba(11, 11, 11, 0.74);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #e7d9b4;
+}
+
+.ng-person__name {
+  margin-top: clamp(20px, 3vw, 28px);
+  font-family: var(--az-font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  color: #17150f;
+}
+
+.ng-person__short {
+  margin-top: 6px;
+  font-family: var(--az-font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--ng-gold-deep);
+}
+
+.ng-person__parent {
+  max-width: 34ch;
+  margin: 10px auto 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5f594e;
+}
+
+.ng-person__ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border: 1px solid rgba(194, 164, 95, 0.45);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ng-gold-deep);
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.ng-person__ig svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ng-person__ig:hover,
+.ng-person__ig:focus-visible {
+  background: #0b0b0b;
+  border-color: #0b0b0b;
+  color: #e7d9b4;
+}
+
+@media (min-width: 860px) {
+  .ng-couple__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(36px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .ng-person--right {
+    margin-top: clamp(40px, 6vw, 88px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COUNTDOWN BAND
+   -------------------------------------------------------------------------- */
+
+.ng-band {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(80px, 12vw, 150px);
+  background: #0b0b0b;
+  color: #f6f1e7;
+  text-align: center;
+}
+
+.ng-band__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  filter: grayscale(1) contrast(1.05) brightness(0.5);
+}
+
+.ng-band__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 6, 6, 0.72), rgba(6, 6, 6, 0.42) 45%, rgba(6, 6, 6, 0.86)),
+    radial-gradient(70% 60% at 50% 40%, rgba(194, 164, 95, 0.14), rgba(6, 6, 6, 0) 70%);
+}
+
+.ng-band__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  text-align: center;
+}
+
+.ng-band__title {
+  margin-top: 16px;
+  font-family: var(--az-font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1.2;
+  color: #f8f3e9;
+}
+
+.ng-count {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 16px);
+  max-width: 640px;
+  margin: clamp(30px, 5vw, 46px) auto 0;
+}
+
+.ng-count__cell {
+  padding: clamp(14px, 2.6vw, 22px) 4px;
+  border: 1px solid rgba(194, 164, 95, 0.32);
+  background: rgba(11, 11, 11, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.ng-count__value {
+  display: block;
+  font-family: var(--az-font-display);
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  line-height: 1;
+  color: #f8f3e9;
+  font-variant-numeric: tabular-nums;
+}
+
+.ng-count__label {
+  display: block;
+  margin-top: 8px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(216, 200, 164, 0.72);
+}
+
+.ng-band__passed {
+  margin-top: 24px;
+  font-family: var(--az-font-display);
+  color: #e7d9b4;
+}
+
+/* --------------------------------------------------------------------------
+   EVENTS
+   -------------------------------------------------------------------------- */
+
+.ng-events__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(18px, 3vw, 28px);
+}
+
+.ng-event {
+  position: relative;
+  padding: clamp(28px, 4vw, 42px);
+  border: 1px solid rgba(194, 164, 95, 0.26);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008));
+}
+
+.ng-event::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 54px;
+  height: 1px;
+  background: var(--ng-gold);
+}
+
+.ng-event__no {
+  font-family: var(--az-font-display);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--ng-gold);
+}
+
+.ng-event__title {
+  margin-top: 14px;
+  font-family: var(--az-font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #f6f1e7;
+}
+
+.ng-event__date {
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ng-gold);
+}
+
+.ng-event__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #e9e2d3;
+}
+
+.ng-event__time svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ng-event__venue {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f6f1e7;
+}
+
+.ng-event__address {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(233, 226, 211, 0.7);
+}
+
+.ng-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ng-gold);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.ng-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ng-link:hover,
+.ng-link:focus-visible {
+  color: #f0dfb8;
+}
+
+@media (min-width: 780px) {
+  .ng-events__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   STORY
+   -------------------------------------------------------------------------- */
+
+.ng-story {
+  position: relative;
+  display: grid;
+  gap: clamp(34px, 5vw, 60px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ng-story__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+
+.ng-story__year {
+  font-family: var(--az-font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgba(138, 111, 50, 0.55);
+}
+
+.ng-story__title {
+  margin-top: 10px;
+  font-family: var(--az-font-display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  color: #17150f;
+}
+
+.ng-story__text {
+  max-width: 44ch;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #5a5449;
+}
+
+.ng-story__figure {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid rgba(194, 164, 95, 0.4);
+  background: #fff;
+}
+
+.ng-story__figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.03);
+}
+
+.ng-story__mark {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .ng-story::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(27, 27, 27, 0.18) 8%,
+      rgba(27, 27, 27, 0.18) 92%,
+      transparent
+    );
+  }
+
+  .ng-story__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ng-story__row--flip .ng-story__body {
+    order: 2;
+  }
+
+  .ng-story__row--flip .ng-story__figure,
+  .ng-story__row--flip .ng-story__mark {
+    order: 1;
+  }
+
+  .ng-story__mark {
+    display: block;
+  }
+
+  .ng-story__row:not(.ng-story__row--flip) .ng-story__body {
+    padding-right: clamp(20px, 4vw, 56px);
+    text-align: right;
+  }
+
+  .ng-story__row:not(.ng-story__row--flip) .ng-story__text {
+    margin-left: auto;
+  }
+
+  .ng-story__row--flip .ng-story__body {
+    padding-left: clamp(20px, 4vw, 56px);
+  }
+
+  /* Baris tanpa foto: teks memenuhi lebar dengan simpul gold di garis waktu,
+     supaya tidak menyisakan setengah kolom kosong. */
+  .ng-story__row.ng-story__row--solo {
+    grid-template-columns: 1fr;
+  }
+
+  .ng-story__row.ng-story__row--solo .ng-story__body {
+    position: relative;
+    justify-self: center;
+    max-width: 62ch;
+    padding-block-start: clamp(26px, 4vw, 40px);
+    padding-inline: clamp(24px, 6vw, 64px);
+    text-align: center;
+    background: var(--ng-ivory);
+  }
+
+  .ng-story__row.ng-story__row--solo .ng-story__text {
+    margin-inline: auto;
+  }
+
+  .ng-story__row.ng-story__row--solo .ng-story__body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    background: var(--ng-gold);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   GALLERY
+   -------------------------------------------------------------------------- */
+
+/* Foto galeri tampil berwarna (bukan monokrom) sesuai permintaan customer;
+   bagian lain template (cover, band, story, closing) tetap monokrom. */
+.noir-gold .az-gallery__image {
+  filter: none;
+  transition: filter 420ms ease, transform 420ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   GIFT
+   -------------------------------------------------------------------------- */
+
+.ng-gift__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(16px, 3vw, 24px);
+  align-items: stretch;
+}
+
+.ng-gift__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(16px, 3vw, 24px);
+}
+
+.ng-gift__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid rgba(194, 164, 95, 0.3);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ng-gift__bank {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ng-gold);
+}
+
+.ng-gift__number {
+  margin-top: 8px;
+  font-family: var(--az-font-display);
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+  letter-spacing: 0.04em;
+  color: #f6f1e7;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ng-gift__name {
+  font-size: 13px;
+  color: rgba(233, 226, 211, 0.72);
+}
+
+.ng-gift__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid rgba(194, 164, 95, 0.45);
+  background: transparent;
+  font-family: var(--az-font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ng-gold);
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.ng-gift__copy svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ng-gift__copy:hover,
+.ng-gift__copy:focus-visible {
+  background: var(--ng-gold);
+  color: #0b0b0b;
+}
+
+.ng-gift__address {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid rgba(194, 164, 95, 0.3);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ng-gift__address-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ng-gold);
+}
+
+.ng-gift__address-name {
+  margin-top: 10px;
+  font-family: var(--az-font-display);
+  font-size: 1.2rem;
+  color: #f6f1e7;
+}
+
+.ng-gift__address-line {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgba(233, 226, 211, 0.72);
+}
+
+@media (min-width: 720px) {
+  .ng-gift__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CLOSING → FOOTER
+   Foto closing memudar ke #0b0b0b; footer dimulai dari warna yang sama.
+   -------------------------------------------------------------------------- */
+
+.ng-closing {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(90px, 14vw, 170px);
+  background: #0b0b0b;
+  color: #f6f1e7;
+  text-align: center;
+}
+
+.ng-closing__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Foto closing portrait, section-nya lebar dan pendek, jadi `cover` memotong
+     banyak bagian atas foto (latar & dekorasi) dan menyisakan mempelai.
+     78% = jendela bidik digeser ke bawah foto supaya wajah mempelai yang
+     duduk di bagian bawah foto tampil di area atas section. */
+  object-position: center 78%;
+  filter: grayscale(1) contrast(1.04) brightness(0.72);
+}
+
+/* Di ponsel section closing lebih tinggi daripada lebar, jadi `cover` justru
+   menampilkan SELURUH tinggi foto dan mempelai jatuh di area yang tertutup
+   gradasi gelap. `object-position` tidak berpengaruh di sini (tidak ada sisa
+   tinggi untuk digeser), jadi fotonya diperbesar dari titik bawah: mempelai
+   naik ke bagian atas section, sementara tepi bawah foto tetap menempel di
+   dasar section sehingga tidak ada celah. */
+@media (max-width: 767px) {
+  .ng-closing__photo {
+    transform: scale(1.5);
+    transform-origin: 50% 100%;
+  }
+}
+
+.ng-closing__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 6, 6, 0.55) 0%,
+      rgba(6, 6, 6, 0.32) 30%,
+      rgba(6, 6, 6, 0.72) 66%,
+      rgba(11, 11, 11, 1) 100%
+    ),
+    radial-gradient(60% 50% at 50% 28%, rgba(194, 164, 95, 0.12), rgba(6, 6, 6, 0) 70%);
+}
+
+.ng-closing::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(220px, 32vw, 380px);
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 11, 0) 0%,
+    rgba(11, 11, 11, 0.16) 20%,
+    rgba(11, 11, 11, 0.4) 42%,
+    rgba(11, 11, 11, 0.66) 62%,
+    rgba(11, 11, 11, 0.86) 80%,
+    rgba(11, 11, 11, 0.96) 92%,
+    #0b0b0b 100%
+  );
+  pointer-events: none;
+}
+
+.ng-closing__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+}
+
+.ng-closing__lines p {
+  font-family: var(--az-font-body);
+  font-size: clamp(1rem, 2.2vw, 1.28rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.85;
+  color: rgba(246, 241, 231, 0.92);
+}
+
+.ng-closing__lines p + p {
+  margin-top: 8px;
+}
+
+.ng-closing__names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: clamp(26px, 4vw, 40px);
+  font-family: var(--az-font-display);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.1;
+  color: #f8f3e9;
+}
+
+.ng-closing__names em {
+  font-style: normal;
+  font-size: 0.5em;
+  color: var(--ng-gold);
+}
+
+.ng-closing__date {
+  margin-top: 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(231, 217, 180, 0.7);
+}
+
+.ng-footer {
+  background: linear-gradient(
+    180deg,
+    #0b0b0b 0%,
+    #0b0b0b 14%,
+    #141414 62%,
+    #1c1710 100%
+  );
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .ng-closing::after {
+    height: clamp(140px, 40vh, 220px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   REUSED COMPONENTS — RSVP, video, back-to-top
+   -------------------------------------------------------------------------- */
+
+.noir-gold .az-section--ivory {
+  background: var(--ng-ivory);
+}
+
+.noir-gold .az-section--pale {
+  background: linear-gradient(180deg, #f7f4ee 0%, var(--az-pale) 52%, #f4f1ea 100%);
+}
+
+.noir-gold .az-section--deep {
+  background:
+    radial-gradient(90% 70% at 15% 0%, rgba(194, 164, 95, 0.18) 0%, rgba(0, 0, 0, 0) 60%),
+    linear-gradient(160deg, #1c1c1c 0%, #121212 55%, #0a0a0a 100%);
+  color: #f3efe7;
+}
+
+.noir-gold .az-heading em {
+  color: var(--ng-gold-deep);
+}
+
+.noir-gold .az-video__frame {
+  border-color: rgba(194, 164, 95, 0.34);
+  background: #0f0f0f;
+  box-shadow: 0 30px 60px -42px rgba(0, 0, 0, 0.7);
+}
+
+.noir-gold .az-video__media,
+.noir-gold .az-video__loading {
+  background: #0f0f0f;
+}
+
+.noir-gold .az-backtop {
+  border-color: rgba(194, 164, 95, 0.5);
+  background: rgba(250, 249, 246, 0.94);
+  color: #141414;
+}
+
+.noir-gold .az-backtop:hover,
+.noir-gold .az-backtop:focus-visible {
+  background: #141414;
+  color: #e7d9b4;
+}
+
+/* RSVP & form ------------------------------------------------------------- */
+
+.noir-gold .az-rsvp {
+  border-color: rgba(27, 27, 27, 0.14);
+  background:
+    repeating-linear-gradient(90deg, rgba(194, 164, 95, 0.05) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #fdfcf9 0%, #f7f5ef 100%);
+  box-shadow: 0 26px 50px -42px rgba(0, 0, 0, 0.55);
+}
+
+.noir-gold .az-rsvp::before {
+  background: linear-gradient(
+    180deg,
+    rgba(27, 27, 27, 0) 0%,
+    rgba(27, 27, 27, 0.16) 12%,
+    rgba(27, 27, 27, 0.16) 88%,
+    rgba(27, 27, 27, 0) 100%
+  );
+}
+
+.noir-gold .az-rsvp__page--write,
+.noir-gold .az-rsvp__head {
+  border-bottom-color: rgba(27, 27, 27, 0.12);
+}
+
+.noir-gold .az-rsvp__submit:hover:not(:disabled) {
+  background: #000;
+}
+
+.noir-gold .az-rsvp__count--yes .az-rsvp__count-value {
+  color: #a8863f;
+}
+
+.noir-gold .az-rsvp__count--yes .az-rsvp__count-label i {
+  background: #c2a45f;
+}
+
+/* Jawaban "tidak hadir" memakai charcoal hangat agar tetap di palet. */
+.noir-gold .az-rsvp__count--no {
+  border-left-color: rgba(27, 27, 27, 0.12);
+}
+
+.noir-gold .az-rsvp__count--no .az-rsvp__count-value {
+  color: #6b6259;
+}
+
+.noir-gold .az-rsvp__count--no .az-rsvp__count-label i {
+  background: #a39a8e;
+}
+
+/* "Masih ragu" memakai emas redup, di antara hadir dan tidak hadir. */
+.noir-gold .az-rsvp__count--maybe {
+  border-left-color: rgba(27, 27, 27, 0.12);
+}
+
+.noir-gold .az-rsvp__count--maybe .az-rsvp__count-value,
+.noir-gold .az-wish__badge--maybe {
+  color: #8a6f32;
+}
+
+.noir-gold .az-rsvp__count--maybe .az-rsvp__count-label i {
+  background: #b8a06a;
+}
+
+.noir-gold .az-rsvp__success {
+  color: #8a6f32;
+}
+
+.noir-gold .az-wish {
+  border-bottom-color: rgba(27, 27, 27, 0.1);
+}
+
+.noir-gold .az-wish.is-fresh {
+  animation: noir-wish-arrive 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes noir-wish-arrive {
+  0% {
+    background: rgba(194, 164, 95, 0.18);
+  }
+
+  100% {
+    background: transparent;
+  }
+}
+
+.noir-gold .az-wish__badge--yes {
+  color: #8a6f32;
+}
+
+.noir-gold .az-wish__badge--no {
+  color: #7a7268;
+}
+
+.noir-gold .az-rsvp__count-label,
+.noir-gold .az-field__optional,
+.noir-gold .az-field__counter,
+.noir-gold .az-field__input::placeholder,
+.noir-gold .az-rsvp__hint,
+.noir-gold .az-wish__time {
+  color: rgba(107, 98, 89, 0.78);
+}
+
+.noir-gold .az-choice__option:hover {
+  border-color: rgba(27, 27, 27, 0.3);
+}
+
+.noir-gold .az-choice__option--yes.is-checked {
+  border-color: #a8863f;
+  background: #a8863f;
+}
+
+.noir-gold .az-choice__option--no.is-checked {
+  border-color: #4a453e;
+  background: #4a453e;
+}
+
+.noir-gold .az-choice__option--maybe.is-checked {
+  border-color: #8a6f32;
+  background: #8a6f32;
+}
+
+.noir-gold .az-field__input,
+.noir-gold .az-field__textarea,
+.noir-gold .az-choice__option {
+  border-color: rgba(27, 27, 27, 0.16);
+}
+
+.noir-gold .az-field__input:hover,
+.noir-gold .az-field__textarea:hover {
+  border-color: rgba(27, 27, 27, 0.26);
+}
+
+.noir-gold .az-field__input:focus,
+.noir-gold .az-field__textarea:focus {
+  border-color: rgba(194, 164, 95, 0.7);
+  box-shadow: 0 0 0 3px rgba(194, 164, 95, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHTBOX (teleported ke body → butuh kelas tema sendiri)
+   -------------------------------------------------------------------------- */
+
+.noir-gold-lightbox {
+  --az-deep: #1a1a1a;
+  --az-ink: #1b1b1b;
+  --az-ink-soft: #5a5750;
+  --az-gold: #c2a45f;
+  --az-font-display: 'Cinzel', ui-serif, Georgia, serif;
+  --az-font-body: 'Jost', ui-sans-serif, system-ui, sans-serif;
+  background: rgba(8, 8, 8, 0.96);
+  color: #f3efe7;
+}
+
+.noir-gold-lightbox .az-lightbox__counter {
+  color: #f3efe7;
+}
+
+.noir-gold-lightbox .az-lightbox__counter span {
+  color: rgba(216, 200, 164, 0.6);
+}
+
+.noir-gold-lightbox .az-lightbox__close,
+.noir-gold-lightbox .az-lightbox__nav {
+  border-color: rgba(216, 200, 164, 0.32);
+  color: #efe8da;
+}
+
+.noir-gold-lightbox .az-lightbox__close:hover,
+.noir-gold-lightbox .az-lightbox__close:focus-visible,
+.noir-gold-lightbox .az-lightbox__nav:hover,
+.noir-gold-lightbox .az-lightbox__nav:focus-visible {
+  border-color: rgba(194, 164, 95, 0.7);
+  color: #c2a45f;
+}
+
+.noir-gold-lightbox .az-lightbox__caption,
+.noir-gold-lightbox .az-lightbox__hint {
+  color: rgba(216, 200, 164, 0.66);
+}
+
+/* --------------------------------------------------------------------------
+   PENYESUAIAN TYAS-ALFIAN (scoped ke halaman /tyas-alfian)
+   Layout desktop dibuat lebih lebar; ornamen hero & penghapusan logo
+   berlaku di semua ukuran. Layout mobile/tablet tidak diubah.
+   -------------------------------------------------------------------------- */
+
+/* Monogram inisial "AT" dihapus dari cover dan intro. */
+[data-invitation-slug='tyas-alfian'] .noir-gold .ng-cover__monogram,
+[data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro__monogram {
+  display: none;
+}
+
+/* Tanpa monogram, tanggal tetap rata kanan di cover. */
+[data-invitation-slug='tyas-alfian'] .noir-gold .ng-cover__top {
+  justify-content: flex-end;
+}
+
+/* Keterangan mode demo pada RSVP tidak ditampilkan di undangan ini. */
+[data-invitation-slug='tyas-alfian'] .noir-gold .az-rsvp__hint {
+  display: none;
+}
+
+/* Ornamen bunga di sudut atas kanan & kiri (kiri dicerminkan agar simetris). */
+[data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro {
+  isolation: isolate;
+}
+
+[data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro__inner {
+  position: relative;
+  z-index: 1;
+}
+
+[data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro::before,
+[data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  width: clamp(170px, 17vw, 280px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: url('/images/templates/noir-gold/bunga-2.webp') center / contain no-repeat;
+}
+
+[data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro::before {
+  right: 0;
+}
+
+[data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro::after {
+  left: 0;
+  transform: scaleX(-1);
+}
+
+@media (min-width: 1280px) {
+  /* Container utama lebih lebar, tetap menyisakan napas di sisi layar.
+     Inner yang memang dikunci sempit (countdown) tidak diubah. */
+  [data-invitation-slug='tyas-alfian'] .noir-gold .ng-wrap:not(.ng-intro__inner):not(.ng-band__inner):not(.ng-closing__inner) {
+    max-width: min(1600px, 92%);
+  }
+
+  /* Intro memakai ruang di antara dua foto mempelai. */
+  [data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro__inner {
+    max-width: min(1380px, calc(100% - 388px));
+  }
+
+  /* Paragraf pembuka & ayat melebar proporsional tanpa memperbesar font. */
+  [data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro__body {
+    max-width: min(900px, 100%);
+    text-wrap: balance;
+  }
+
+  [data-invitation-slug='tyas-alfian'] .noir-gold .ng-verse {
+    max-width: min(1120px, 100%);
+  }
+
+  /* Closing ikut melebar proporsional; spasi antar baris rapat & seragam. */
+  [data-invitation-slug='tyas-alfian'] .noir-gold .ng-closing__inner {
+    max-width: min(1180px, 92%);
+  }
+
+  [data-invitation-slug='tyas-alfian'] .noir-gold .ng-closing__lines p {
+    line-height: 1.6;
+  }
+
+  [data-invitation-slug='tyas-alfian'] .noir-gold .ng-closing__lines p + p {
+    margin-top: 0;
+  }
+}
+
+/* Layar >=1400px: paragraf pembuka muat satu baris dengan jarak aman
+   ke foto mempelai; di 1366px tetap dua baris seimbang. */
+@media (min-width: 1400px) {
+  [data-invitation-slug='tyas-alfian'] .noir-gold .ng-intro__inner {
+    max-width: min(1380px, calc(100% - 340px));
+  }
+
+  [data-invitation-slug='tyas-alfian'] .noir-gold .ng-verse {
+    max-width: min(1120px, calc(100% - 48px));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .noir-gold [data-az-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ng-cover__photo {
+    animation: none;
+  }
+
+  .ng-cover__top,
+  .ng-cover__label,
+  .ng-cover__name,
+  .ng-cover__amp,
+  .ng-cover__rule,
+  .ng-cover__date,
+  .ng-cover__guest,
+  .ng-btn {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .ng-cover {
+    transition-duration: 1ms;
+  }
+}

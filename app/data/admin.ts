@@ -1,8 +1,12 @@
 export const ADMIN_TEMPLATE_COMPONENTS = [
-  { value: 'aurelia', label: 'Aurelia — editorial mewah' },
-  { value: 'florena', label: 'Florena — botanical romantis' },
-  { value: 'rosalia', label: 'Rosalia — blush & wine rose' },
-  { value: 'amalia', label: 'Amalia — kaligrafi floral' },
+  { value: 'aurelia', label: 'Aurelia - editorial mewah' },
+  { value: 'florena', label: 'Florena - botanical romantis' },
+  { value: 'rosalia', label: 'Rosalia - blush & wine rose' },
+  { value: 'amalia', label: 'Amalia - kaligrafi floral' },
+  { value: 'azure-garden', label: 'Azure Garden - botanical biru premium' },
+  { value: 'azure-garden-aria', label: 'Azure Garden Aria - Azure Garden layout split' },
+  { value: 'noir-gold', label: 'Noir Gold - hitam putih gold, editorial tanpa bunga' },
+  { value: 'ciela', label: 'Ciela - pink biru, layout kanan-kiri, tanpa bunga' },
 ] as const
 
 export const ADMIN_TEMPLATE_CATEGORIES = [

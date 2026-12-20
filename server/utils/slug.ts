@@ -2,8 +2,9 @@
  * Daftar slug yang dicadangkan untuk route platform & aset statis
  * agar tidak bertabrakan dengan dynamic route `app/pages/[slug].vue`.
  *
- * Slug demo bawaan juga dicadangkan: `/aurelia`, `/florena`, `/rosalia`, dan
- * `/amalia` sudah dipakai halaman contoh, sehingga undangan baru tidak boleh
+ * Slug demo bawaan juga dicadangkan: `/aurelia`, `/florena`, `/rosalia`,
+ * `/azure-garden`, `/azure-garden-aria`, `/noir-gold`, `/ciela`, dan `/amalia`
+ * sudah dipakai halaman contoh, sehingga undangan baru tidak boleh
  * mengambilnya.
  */
 export const RESERVED_INVITATION_SLUGS = new Set([
@@ -36,6 +37,10 @@ export const RESERVED_INVITATION_SLUGS = new Set([
   'aurelia',
   'florena',
   'rosalia',
+  'azure-garden',
+  'azure-garden-aria',
+  'noir-gold',
+  'ciela',
   // Undangan demo statis.
   'amalia',
   'budi-sinta',
