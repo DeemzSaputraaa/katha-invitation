@@ -171,7 +171,6 @@ export const createTemplateBodySchema = z
     name: requiredText(120, 'Nama template'),
     category: requiredText(60, 'Kategori'),
     description: requiredText(2000, 'Deskripsi'),
-    price: z.number().int().min(0).max(1_000_000_000),
     previewImage: mediaRef('Thumbnail template'),
     defaultThemeConfig: themeConfigSchema.optional(),
     isActive: z.boolean().optional(),

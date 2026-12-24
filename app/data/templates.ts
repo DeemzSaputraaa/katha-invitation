@@ -6,7 +6,7 @@ import type { CatalogTemplate, TemplateComponentName } from '~/types/invitation'
  *
  * Kontrak field ini yang akan dipakai Laravel API di masa depan,
  * jadi JANGAN ubah nama field tanpa migrasi:
- *   id / slug / name / category / price / description / previewImage
+ *   id / slug / name / category / description / previewImage
  * Field `component` adalah key registry komponen Vue (frontend-only,
  * tidak perlu dikirim API — API cukup kirim slug).
  */
@@ -30,7 +30,6 @@ function entry(
   slug: TemplateComponentName,
   name: string,
   category: TemplateCategory,
-  price: number,
   description: string,
   opts?: Partial<Pick<CatalogTemplate, 'portfolioOnly' | 'externalUrl' | 'previewImage'>>,
 ): CatalogTemplate {
@@ -39,7 +38,6 @@ function entry(
     slug,
     name,
     category,
-    price,
     description,
     previewImage: `/images/templates/${slug}.svg`,
     component: slug,
@@ -53,7 +51,6 @@ export const templates: CatalogTemplate[] = [
     'aurelia',
     'Aurelia',
     'Elegant',
-    99000,
     'Editorial mewah dengan serif italic anggun di atas soft blue. Untuk pernikahan gedung yang sophisticated.',
   ),
   entry(
@@ -61,7 +58,6 @@ export const templates: CatalogTemplate[] = [
     'florena',
     'Florena',
     'Floral',
-    99000,
     'Romantis dan hangat dengan dedaunan botanical, hijau sage, krem, serta aksen terracotta. Untuk perayaan bernuansa taman.',
   ),
   entry(
@@ -69,7 +65,6 @@ export const templates: CatalogTemplate[] = [
     'rosalia',
     'Rosalia',
     'Elegant',
-    99000,
     'Blush pink romantis dengan panel wine rose dan segel monogram, kartu tanggal menumpuk di bawah foto, dan galeri berbingkai kartu putih. Untuk pernikahan yang hangat dan personal.',
   ),
   entry(
@@ -77,7 +72,6 @@ export const templates: CatalogTemplate[] = [
     'azure-garden',
     'Azure Garden',
     'Floral',
-    129000,
     'Botanical biru premium dengan ilustrasi watercolor, bingkai tipis keemasan, dan komposisi editorial. Untuk pernikahan taman yang tenang dan berkelas.',
   ),
   entry(
@@ -85,7 +79,6 @@ export const templates: CatalogTemplate[] = [
     'azure-garden-aria',
     'Azure Garden Aria',
     'Floral',
-    129000,
     'Azure Garden dalam layout split Aurelia: panel nama yang tenang di kiri dan alur undangan botanical biru di kolom kanan. Untuk pernikahan taman yang intim dan berkelas.',
     { previewImage: '/images/templates/azure-garden-aria.svg' },
   ),
@@ -94,7 +87,6 @@ export const templates: CatalogTemplate[] = [
     'noir-gold',
     'Noir Gold',
     'Elegant',
-    129000,
     'Editorial monokrom: foto pasangan full-bleed, tipografi Cinzel yang tegas, dan aksen gold di atas kanvas hitam-putih. Tanpa ornamen bunga, untuk pernikahan modern yang berkelas.',
     { previewImage: '/images/templates/noir-gold.svg' },
   ),
@@ -103,7 +95,6 @@ export const templates: CatalogTemplate[] = [
     'ciela',
     'Ciela',
     'Elegant',
-    129000,
     'Kolom editorial terpusat tanpa ornamen bunga: tipografi Prata, lockup nama bertingkat, permukaan blush dan biru senja yang bersih, plus animasi masuk berlapis. Untuk pernikahan yang tenang dan personal.',
     { previewImage: '/images/templates/ciela.svg' },
   ),
@@ -112,7 +103,6 @@ export const templates: CatalogTemplate[] = [
     'amalia',
     'Amalia',
     'Floral',
-    99000,
     'Portofolio hasil nyata Amalia & Fajar: kaligrafi romantis, pink lembut, dan bingkai floral klasik. Hanya katalog, tidak dijual/dipakai ulang.',
     {
       portfolioOnly: true,
@@ -125,7 +115,6 @@ export const templates: CatalogTemplate[] = [
   //   'amalia',
   //   'Khitanan',
   //   'Traditional',
-  //   0,
   //   'Undangan khitanan bernuansa islami dengan sentuhan ornamen tradisional yang hangat untuk merayakan hari istimewa keluarga.',
   //   {
   //     portfolioOnly: true,
@@ -138,7 +127,6 @@ export const templates: CatalogTemplate[] = [
     'amalia',
     'Harum & Ganny',
     'Floral',
-    0,
     'Undangan pernikahan Harum & Ganny dengan suasana romantis, foto pasangan yang manis, dan detail acara yang tertata apik.',
     {
       portfolioOnly: true,
@@ -151,7 +139,6 @@ export const templates: CatalogTemplate[] = [
     'amalia',
     'Rio & Lukma',
     'Elegant',
-    0,
     'Undangan pernikahan Rio & Lukma dengan tampilan elegan dan nuansa hangat untuk membagikan momen bahagia bersama keluarga dan sahabat.',
     {
       portfolioOnly: true,
@@ -163,12 +150,4 @@ export const templates: CatalogTemplate[] = [
 
 export function getTemplateBySlug(slug: string): CatalogTemplate | undefined {
   return templates.find((t) => t.slug === slug)
-}
-
-export function formatPrice(price: number): string {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(price)
 }

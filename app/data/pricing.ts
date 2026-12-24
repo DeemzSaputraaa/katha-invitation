@@ -1,13 +1,11 @@
 /**
- * Paket harga — satu file, mudah diubah.
- * Jangan hardcode harga di component; selalu import dari sini.
+ * Paket undangan — satu file, mudah diubah.
+ * Jangan hardcode daftar paket di component; selalu import dari sini.
  * Struktur ini siap dipetakan ke tabel `plans` di Laravel nantinya.
  */
 export interface PricingPlan {
   id: string
   name: string
-  price: number
-  unit: string
   description: string
   features: string[]
   cta: string
@@ -18,8 +16,6 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: 'basic',
     name: 'Basic',
-    price: 49000,
-    unit: 'per undangan',
     description: 'Untuk acara intim yang butuh undangan rapi dan cepat jadi.',
     features: [
       '1 template pilihan',
@@ -35,8 +31,6 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: 'premium',
     name: 'Premium',
-    price: 99000,
-    unit: 'per undangan',
     description: 'Paling dipilih untuk pernikahan — lengkap dan personal.',
     features: [
       'Semua fitur Basic',
@@ -53,8 +47,6 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: 'custom',
     name: 'Custom',
-    price: 199000,
-    unit: 'mulai dari',
     description: 'Desain khusus untuk konsep acara yang tidak biasa.',
     features: [
       'Desain dibuat khusus',

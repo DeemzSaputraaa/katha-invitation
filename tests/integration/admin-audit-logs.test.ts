@@ -404,7 +404,6 @@ describe('pencatatan aktivitas sensitif', () => {
       name: 'Audit Template',
       category: 'Elegant',
       description: 'Template audit.',
-      price: 99000,
       previewImage: '/images/templates/aurelia.svg',
       isActive: true,
       sortOrder: 1,

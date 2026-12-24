@@ -1,5 +1,4 @@
-import { sql } from 'drizzle-orm'
-import { boolean, check, index, integer, jsonb, pgTable, text, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
+import { boolean, index, integer, jsonb, pgTable, text, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
 
 export const templates = pgTable(
   'templates',
@@ -12,8 +11,6 @@ export const templates = pgTable(
     name: varchar('name', { length: 120 }).notNull(),
     category: varchar('category', { length: 60 }).notNull(),
     description: text('description').notNull(),
-    /** Harga dasar dalam Rupiah (integer, tanpa desimal). */
-    price: integer('price').notNull(),
     previewImage: varchar('preview_image', { length: 255 }).notNull(),
     defaultThemeConfig: jsonb('default_theme_config')
       .$type<Record<string, unknown>>()
@@ -28,7 +25,6 @@ export const templates = pgTable(
       .$onUpdate(() => new Date()),
   },
   table => [
-    check('templates_price_non_negative', sql`${table.price} >= 0`),
     index('templates_category_idx').on(table.category),
     index('templates_component_idx').on(table.component),
     index('templates_active_sort_idx').on(table.isActive, table.sortOrder),

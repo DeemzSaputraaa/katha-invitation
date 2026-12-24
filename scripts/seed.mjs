@@ -58,7 +58,6 @@ const templateSeeds = [
     component: 'aurelia',
     name: 'Aurelia',
     category: 'Elegant',
-    price: 99000,
     description: 'Editorial mewah dengan serif italic anggun di atas soft blue. Untuk pernikahan gedung yang sophisticated.',
     previewImage: '/images/templates/aurelia.svg',
     sortOrder: 10,
@@ -68,7 +67,6 @@ const templateSeeds = [
     component: 'florena',
     name: 'Florena',
     category: 'Floral',
-    price: 99000,
     description: 'Romantis dan hangat dengan dedaunan botanical, hijau sage, krem, serta aksen terracotta. Untuk perayaan bernuansa taman.',
     previewImage: '/images/templates/florena.svg',
     sortOrder: 20,
@@ -78,7 +76,6 @@ const templateSeeds = [
     component: 'rosalia',
     name: 'Rosalia',
     category: 'Elegant',
-    price: 99000,
     description: 'Blush pink romantis dengan panel wine rose dan segel monogram, kartu tanggal menumpuk di bawah foto, dan galeri berbingkai kartu putih.',
     previewImage: '/images/templates/rosalia.svg',
     sortOrder: 30,
@@ -88,7 +85,6 @@ const templateSeeds = [
     component: 'amalia',
     name: 'Amalia',
     category: 'Floral',
-    price: 99000,
     description: 'Kaligrafi romantis, pink lembut, dan bingkai floral klasik. Portofolio katalog Katha.',
     previewImage: '/images/templates/amalia.webp',
     sortOrder: 40,
@@ -98,7 +94,6 @@ const templateSeeds = [
     component: 'azure-garden',
     name: 'Azure Garden',
     category: 'Floral',
-    price: 129000,
     description: 'Botanical biru premium dengan ilustrasi watercolor, bingkai tipis keemasan, dan komposisi editorial. Untuk pernikahan taman yang tenang dan berkelas.',
     previewImage: '/images/templates/azure-garden.svg',
     sortOrder: 50,
@@ -108,7 +103,6 @@ const templateSeeds = [
     component: 'azure-garden-aria',
     name: 'Azure Garden Aria',
     category: 'Floral',
-    price: 129000,
     description: 'Azure Garden dalam layout split Aurelia: panel nama yang tenang di kiri dan alur undangan botanical biru di kolom kanan. Untuk pernikahan taman yang intim dan berkelas.',
     previewImage: '/images/templates/azure-garden-aria.svg',
     sortOrder: 60,
@@ -118,7 +112,6 @@ const templateSeeds = [
     component: 'noir-gold',
     name: 'Noir Gold',
     category: 'Elegant',
-    price: 129000,
     description: 'Editorial monokrom: foto pasangan full-bleed, tipografi Cinzel yang tegas, dan aksen gold di atas kanvas hitam-putih. Tanpa ornamen bunga, untuk pernikahan modern yang berkelas.',
     previewImage: '/images/templates/noir-gold.svg',
     sortOrder: 70,
@@ -128,7 +121,6 @@ const templateSeeds = [
     component: 'ciela',
     name: 'Ciela',
     category: 'Elegant',
-    price: 129000,
     description: 'Kolom editorial terpusat tanpa ornamen bunga: tipografi Prata, lockup nama bertingkat, permukaan blush dan biru senja yang bersih, plus animasi masuk berlapis. Untuk pernikahan yang tenang dan personal.',
     previewImage: '/images/templates/ciela.svg',
     sortOrder: 80,
@@ -139,10 +131,10 @@ async function main() {
   for (const template of templateSeeds) {
     await sql`
       insert into templates (
-        slug, component, name, category, description, price, preview_image, sort_order
+        slug, component, name, category, description, preview_image, sort_order
       ) values (
         ${template.slug}, ${template.component}, ${template.name}, ${template.category},
-        ${template.description}, ${template.price}, ${template.previewImage}, ${template.sortOrder}
+        ${template.description}, ${template.previewImage}, ${template.sortOrder}
       )
       on conflict (slug) do nothing
     `

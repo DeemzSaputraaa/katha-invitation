@@ -55,7 +55,6 @@ async function createFixture(): Promise<TestFixture> {
     name: 'Aurelia Test',
     category: 'Elegant',
     description: 'Template untuk integration test.',
-    price: 99000,
     previewImage: '/images/templates/aurelia.svg',
     isActive: true,
     sortOrder: 1,

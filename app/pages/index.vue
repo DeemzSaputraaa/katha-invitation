@@ -50,8 +50,6 @@ const structuredData = [
         name: `Undangan digital ${template.name}`,
         description: template.description,
       },
-      price: template.price,
-      priceCurrency: 'IDR',
       url: `${siteConfig.url}/${template.slug}`,
     })),
   },

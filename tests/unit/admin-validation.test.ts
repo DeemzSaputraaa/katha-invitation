@@ -97,7 +97,6 @@ describe('validasi konten undangan admin', () => {
       name: 'Aurelia Premium',
       category: 'Elegant',
       description: 'Deskripsi.',
-      price: 99000,
       previewImage: '',
     }).success).toBe(true)
   })

@@ -177,7 +177,6 @@ export interface CatalogTemplate {
   slug: string
   name: string
   category: string
-  price: number
   description: string
   previewImage: string
   component: TemplateComponentName

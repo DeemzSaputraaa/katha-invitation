@@ -100,7 +100,7 @@ const links = [
   { label: 'Template', href: '/katalog' },
   { label: 'Fitur', href: '/#fitur' },
   { label: 'Cara Pesan', href: '/#cara-pesan' },
-  { label: 'Harga', href: '/#harga' },
+  { label: 'Paket', href: '/#paket' },
   { label: 'FAQ', href: '/#faq' },
 ]
 

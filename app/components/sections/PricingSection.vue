@@ -1,11 +1,11 @@
 <template>
-  <section id="harga" aria-labelledby="harga-heading" class="scroll-mt-20 bg-white">
+  <section id="paket" aria-labelledby="paket-heading" class="scroll-mt-20 bg-white">
     <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       <UiSectionHeading
-        id="harga-heading"
-        eyebrow="Harga"
-        title="Harga Jujur, Sekali Bayar"
-        subtitle="Tanpa biaya tersembunyi. Semua paket sudah termasuk RSVP, peta lokasi, dan musik."
+        id="paket-heading"
+        eyebrow="Paket"
+        title="Pilih Paket Sesuai Acaramu"
+        subtitle="Semua paket sudah termasuk RSVP, peta lokasi, dan musik."
       />
 
       <div class="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
@@ -36,15 +36,6 @@
               Populer
             </span>
           </div>
-          <p class="mt-4 flex items-baseline gap-2">
-            <span v-if="plan.id === 'custom'" class="text-sm font-normal opacity-70">Mulai</span>
-            <span class="font-serif text-[42px] font-medium leading-none">
-              {{ formatPrice(plan.price) }}
-            </span>
-          </p>
-          <p :class="['mt-1 text-sm', plan.highlighted ? 'text-stone-300' : 'text-stone-500']">
-            {{ plan.unit }}
-          </p>
           <p :class="['mt-4 text-[15px] leading-relaxed', plan.highlighted ? 'text-stone-200' : 'text-stone-600']">
             {{ plan.description }}
           </p>
@@ -90,7 +81,7 @@
       </div>
 
       <p v-reveal class="mx-auto mt-8 max-w-xl text-center text-sm leading-relaxed text-stone-500">
-        Butuh sesuatu yang berbeda? Semua harga dapat disesuaikan dengan kebutuhan acaramu —
+        Butuh sesuatu yang berbeda? Paket dapat disesuaikan dengan kebutuhan acaramu —
         <a :href="waGeneral" target="_blank" rel="noopener" class="font-bold text-brand-deep underline decoration-brand/40 decoration-2 underline-offset-4 hover:decoration-brand">tanya dulu, gratis.</a>
       </p>
     </div>
@@ -99,7 +90,6 @@
 
 <script setup lang="ts">
 import { pricingPlans } from '~/data/pricing'
-import { formatPrice } from '~/data/templates'
 import { useWhatsApp } from '~/composables/useWhatsApp'
 
 const { planInterest, general } = useWhatsApp()
@@ -110,5 +100,5 @@ const planLinks = computed<Record<string, string>>(() => ({
   custom: planInterest('Custom'),
 }))
 
-const waGeneral = general('Halo Katha, saya ingin bertanya tentang paket harga undangan digital.')
+const waGeneral = general('Halo Katha, saya ingin bertanya tentang paket undangan digital.')
 </script>

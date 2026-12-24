@@ -64,7 +64,6 @@ export interface AdminTemplate {
   name: string
   category: string
   description: string
-  price: number
   previewImage: string
   defaultThemeConfig: Record<string, unknown>
   isActive: boolean

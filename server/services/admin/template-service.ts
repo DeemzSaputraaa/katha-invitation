@@ -15,7 +15,6 @@ export interface AdminTemplateDto {
   name: string
   category: string
   description: string
-  price: number
   previewImage: string
   defaultThemeConfig: Record<string, unknown>
   isActive: boolean
@@ -37,7 +36,6 @@ function toDto(template: TemplateRecord, invitationCount: number): AdminTemplate
     name: template.name,
     category: template.category,
     description: template.description,
-    price: template.price,
     previewImage: template.previewImage,
     defaultThemeConfig: template.defaultThemeConfig,
     isActive: template.isActive,
@@ -98,7 +96,6 @@ export async function createTemplate(input: CreateTemplateBody): Promise<AdminTe
         name: input.name,
         category: input.category,
         description: input.description,
-        price: input.price,
         previewImage: input.previewImage,
         defaultThemeConfig: input.defaultThemeConfig ?? {},
         isActive: input.isActive ?? true,
@@ -135,7 +132,6 @@ export async function updateTemplate(id: string, input: UpdateTemplateBody): Pro
   if (input.name !== undefined) patch.name = input.name
   if (input.category !== undefined) patch.category = input.category
   if (input.description !== undefined) patch.description = input.description
-  if (input.price !== undefined) patch.price = input.price
   if (input.previewImage !== undefined) patch.previewImage = input.previewImage
   if (input.defaultThemeConfig !== undefined) patch.defaultThemeConfig = input.defaultThemeConfig
   if (input.isActive !== undefined) patch.isActive = input.isActive
@@ -260,7 +256,6 @@ export async function syncCatalogTemplates(): Promise<SyncCatalogTemplatesResult
         name: item.name,
         category: item.category,
         description: item.description,
-        price: item.price,
         previewImage: item.previewImage,
         defaultThemeConfig: {},
         isActive: true,

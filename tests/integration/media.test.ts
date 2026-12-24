@@ -117,7 +117,6 @@ async function createFixture(): Promise<{
     name: 'Aurelia Media Test',
     category: 'Elegant',
     description: 'Template untuk integration test media.',
-    price: 99000,
     previewImage: '/images/templates/aurelia.svg',
     isActive: true,
     sortOrder: 1,

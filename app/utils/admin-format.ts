@@ -29,14 +29,6 @@ export function formatAdminBytes(bytes: number): string {
   return `${value.toFixed(index === 0 ? 0 : 1)} ${units[index]}`
 }
 
-export function formatAdminPrice(price: number): string {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(price)
-}
-
 export function invitationStatusLabel(status: string): string {
   switch (status) {
     case 'published':
