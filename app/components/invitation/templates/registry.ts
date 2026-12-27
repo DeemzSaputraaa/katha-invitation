@@ -6,6 +6,7 @@ import AmaliaTemplate from './AmaliaTemplate.vue'
 import RosaliaTemplate from './RosaliaTemplate.vue'
 import AzureGardenTemplate from './AzureGardenTemplate.vue'
 import AzureGardenAriaTemplate from './AzureGardenAriaTemplate.vue'
+import YusufAnggiTemplate from './YusufAnggiTemplate.vue'
 import NoirGoldTemplate from './NoirGoldTemplate.vue'
 import CielaTemplate from './CielaTemplate.vue'
 
@@ -23,6 +24,7 @@ export const templateRegistry: Record<TemplateComponentName, Component> = {
   rosalia: RosaliaTemplate,
   'azure-garden': AzureGardenTemplate,
   'azure-garden-aria': AzureGardenAriaTemplate,
+  'yusuf-anggi': YusufAnggiTemplate,
   'noir-gold': NoirGoldTemplate,
   ciela: CielaTemplate,
 }

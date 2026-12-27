@@ -15,11 +15,12 @@ import { isDemoInvitationSlug } from '~/data/demo'
 import { templates, getTemplateBySlug } from '~/data/templates'
 import { resolveTemplateComponent } from '~/components/invitation/templates/registry'
 import { contentToInvitationData } from '~/utils/invitation-mapping'
+import { applyTemplateDemoPhotos } from '~/utils/template-demo'
 import { setPreviewMode } from '~/utils/static-invitation'
 import { fontLinkTags, templateFontUrls } from '~/utils/invitation-fonts'
 import { siteConfig } from '~/data/site'
 import type { AdminInvitationContent } from '~/types/admin'
-import type { InvitationData } from '~/types/invitation'
+import type { InvitationData, TemplateDemoPhotos } from '~/types/invitation'
 
 definePageMeta({
   // Undangan fullscreen: tanpa navbar/footer landing, karena template punya
@@ -41,18 +42,30 @@ interface PublicInvitationPayload {
   expiresAt: string | null
 }
 
+interface PublicTemplateDemoPayload {
+  slug: string
+  photos: TemplateDemoPhotos
+}
+
 const route = useRoute()
 const slug = String(route.params.slug ?? '')
 const staticInvitation = getInvitation(slug)
 const staticTemplate = getTemplateBySlug(slug)
 
-let invitationData: InvitationData
+let initialData: InvitationData
 let templateComponentName: string
 let templateName: string
 let isDemo = false
 
 if (staticInvitation) {
-  invitationData = staticInvitation.data
+  const source = staticInvitation.data
+  initialData = {
+    ...source,
+    couple: {
+      person1: { ...source.couple.person1 },
+      person2: { ...source.couple.person2 },
+    },
+  }
   templateComponentName = staticInvitation.template
   templateName = templates.find(t => t.component === staticInvitation.template)?.name ?? staticInvitation.template
   // Demo katalog = slug template (aurelia, florena, …); undangan contoh seperti
@@ -77,9 +90,28 @@ else {
     throw createError({ statusCode: 404, statusMessage: 'Undangan tidak ditemukan' })
   }
 
-  invitationData = contentToInvitationData(payload.content)
+  initialData = contentToInvitationData(payload.content)
   templateComponentName = payload.template.component
   templateName = payload.template.name
+}
+
+const invitationData = ref<InvitationData>(initialData)
+
+// Demo template bisa di-override fotonya dari Admin → Template. Halaman demo
+// di-prerender, jadi override diambil di client agar perubahan admin langsung
+// berlaku tanpa build ulang.
+if (isDemo) {
+  onMounted(async () => {
+    try {
+      const response = await $fetch<{ ok: true, data: PublicTemplateDemoPayload }>(
+        `/api/v1/public/templates/${encodeURIComponent(slug)}/demo`,
+      )
+      applyTemplateDemoPhotos(invitationData.value, response.data.photos)
+    }
+    catch {
+      // Biarkan foto demo statis bawaan bila override tidak tersedia.
+    }
+  })
 }
 
 // Formulir RSVP/Ucapan wajib mode lokal saat pratinjau draft: jangan pernah
@@ -92,15 +124,15 @@ if (!TemplateComponent) {
   throw createError({ statusCode: 404, statusMessage: 'Template tidak ditemukan' })
 }
 
-const coupleTitle = `${invitationData.couple.person1.name} & ${invitationData.couple.person2.name}`
+const coupleTitle = `${invitationData.value.couple.person1.name} & ${invitationData.value.couple.person2.name}`
 const title = isDemo && staticTemplate ? `Demo ${staticTemplate.name}` : `Undangan ${coupleTitle}`
 const description = isDemo && staticTemplate
   ? `${staticTemplate.description} Lihat demo undangan digital ${staticTemplate.name}.`
-  : `Undangan digital ${coupleTitle} — ${invitationData.dateLabel}.`
+  : `Undangan digital ${coupleTitle} — ${invitationData.value.dateLabel}.`
 
 // Open Graph butuh URL absolut. Utamakan foto cover pasangan agar preview
 // WhatsApp/media sosial tampil sebagai foto, bukan mockup SVG template.
-const ogImagePath = invitationData.coverImage || staticTemplate?.previewImage || '/og-cover.png'
+const ogImagePath = invitationData.value.coverImage || staticTemplate?.previewImage || '/og-cover.png'
 const ogImage = ogImagePath.startsWith('http') ? ogImagePath : `${siteConfig.url}${ogImagePath}`
 
 // Undangan memakai native scroll — Lenis sudah dimatikan otomatis

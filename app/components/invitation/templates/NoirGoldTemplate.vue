@@ -527,7 +527,8 @@ const closingPhoto = computed(() =>
 )
 
 const bandPhoto = computed(() =>
-  props.data.heroSlides?.[1]?.src
+  props.data.heroImage
+  || props.data.heroSlides?.[1]?.src
   || props.data.heroSlides?.[0]?.src
   || props.data.coverImage
   || closingPhoto.value,

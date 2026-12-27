@@ -39,6 +39,8 @@ export interface InvitationContent {
     }
   }
   coverImage: string
+  leftCoverImage?: string
+  heroImage?: string
   heroSlides?: Array<{ src: string; alt: string }>
   closingImage?: string
   musicUrl?: string

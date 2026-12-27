@@ -1,3 +1,5 @@
+import type { TemplateDemoPhotos } from './invitation'
+
 export type AdminInvitationStatus = 'draft' | 'published' | 'archived' | 'expired'
 
 export type StaffRole = 'super_admin' | 'admin'
@@ -65,6 +67,7 @@ export interface AdminTemplate {
   category: string
   description: string
   previewImage: string
+  demoPhotos: TemplateDemoPhotos
   defaultThemeConfig: Record<string, unknown>
   isActive: boolean
   sortOrder: number
@@ -150,6 +153,8 @@ export interface AdminInvitationContent {
     person2: CouplePersonContent
   }
   coverImage: string
+  leftCoverImage: string
+  heroImage: string
   heroSlides: Array<{ src: string; alt: string }>
   closingImage: string
   musicUrl: string

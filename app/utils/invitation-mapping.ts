@@ -38,6 +38,8 @@ export function contentToInvitationData(content: AdminInvitationContent): Invita
       },
     },
     coverImage: content.coverImage,
+    leftCoverImage: content.leftCoverImage ?? '',
+    heroImage: content.heroImage ?? '',
     heroSlides: content.heroSlides ?? [],
     closingImage: content.closingImage,
     musicUrl: content.musicUrl,

@@ -2,7 +2,7 @@
   <div>
     <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <p class="max-w-2xl text-sm leading-relaxed text-stone-500">
-        Kelola identitas, thumbnail, status, dan komponen desain setiap template. Template nonaktif tidak bisa dipakai untuk undangan baru.
+        Kelola identitas, thumbnail, foto demo mempelai, cover kiri, galeri, status, dan komponen desain setiap template. Template nonaktif tidak bisa dipakai untuk undangan baru.
       </p>
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" class="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-4 py-2.5 text-xs font-bold text-stone-700 shadow-sm transition hover:bg-stone-50 disabled:opacity-60" :disabled="syncing" @click="syncFromCatalog">

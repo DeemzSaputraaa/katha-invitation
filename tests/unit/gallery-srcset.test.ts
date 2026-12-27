@@ -17,6 +17,8 @@ function contentWithGallery(): AdminInvitationContent {
       person2: { name: 'Alfian', shortName: 'Alfian', gender: 'pria', parents: '', fatherName: '', motherName: '', instagram: '', photo: '/invitations/tyas-alfian/mempelai-pria.jpg' },
     },
     coverImage: '/invitations/tyas-alfian/cover.jpg',
+    leftCoverImage: '',
+    heroImage: '',
     heroSlides: [],
     closingImage: '/invitations/tyas-alfian/closing.jpg',
     musicUrl: '/audio/gending-jawa-instrumental.mp3',

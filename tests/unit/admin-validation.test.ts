@@ -99,6 +99,47 @@ describe('validasi konten undangan admin', () => {
       description: 'Deskripsi.',
       previewImage: '',
     }).success).toBe(true)
+
+    const templateWithDemoPhotos = {
+      slug: 'aurelia-premium',
+      component: 'aurelia',
+      name: 'Aurelia Premium',
+      category: 'Elegant',
+      description: 'Deskripsi.',
+      previewImage: '',
+      demoPhotos: {
+        person1: '/api/v1/media/demo-pria.webp',
+        person2: 'https://cdn.example.com/demo-wanita.webp',
+        coverImage: '',
+        leftCoverImage: '/api/v1/media/demo-cover-kiri.webp',
+        heroImage: '/api/v1/media/demo-hero.webp',
+        closingImage: '/api/v1/media/demo-closing.webp',
+        story: [
+          { year: '2019', title: 'Pertemuan', text: 'Cerita', photo: '/api/v1/media/demo-story.webp' },
+        ],
+        gallery: ['/api/v1/media/demo-galeri-1.webp', 'https://cdn.example.com/demo-galeri-2.webp'],
+      },
+    }
+
+    expect(createTemplateBodySchema.safeParse(templateWithDemoPhotos).success).toBe(true)
+    expect(createTemplateBodySchema.safeParse({
+      ...templateWithDemoPhotos,
+      demoPhotos: { ...templateWithDemoPhotos.demoPhotos, person1: 'javascript:alert(1)' },
+    }).success).toBe(false)
+    expect(createTemplateBodySchema.safeParse({
+      ...templateWithDemoPhotos,
+      demoPhotos: {
+        ...templateWithDemoPhotos.demoPhotos,
+        story: [{ year: '2019', title: 'Pertemuan', text: 'Cerita', photo: 'javascript:alert(1)' }],
+      },
+    }).success).toBe(false)
+    expect(createTemplateBodySchema.safeParse({
+      ...templateWithDemoPhotos,
+      demoPhotos: {
+        ...templateWithDemoPhotos.demoPhotos,
+        gallery: ['/api/v1/media/demo-galeri-1.webp', 'javascript:alert(1)'],
+      },
+    }).success).toBe(false)
   })
 })
 

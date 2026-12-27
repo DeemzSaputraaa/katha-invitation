@@ -92,6 +92,8 @@ export function createDefaultInvitationContent(): InvitationContent {
       },
     },
     coverImage: '',
+    leftCoverImage: '',
+    heroImage: '',
     heroSlides: [],
     closingImage: '',
     musicUrl: '',
@@ -168,6 +170,8 @@ export function normalizeInvitationContent(content: InvitationContent): Invitati
     heroSlides: content.heroSlides?.length
       ? content.heroSlides
       : content.gallery.slice(0, 5).map(item => ({ src: item.src, alt: item.alt })),
+    heroImage: content.heroImage ?? '',
+    leftCoverImage: content.leftCoverImage ?? '',
     closingImage: content.closingImage || content.coverImage,
     story: content.story.map(item => ({ ...item })),
     gallery: content.gallery.map(item => ({ ...item })),

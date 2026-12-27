@@ -36,8 +36,9 @@ Arsitektur produksi memakai:
    npm run db:seed
    ```
 
-`db:seed` idempoten: 8 template Katha (`aurelia`, `florena`, `rosalia`,
-`amalia`, `azure-garden`, `azure-garden-aria`, `noir-gold`, `ciela`) dibuat
+`db:seed` idempoten: 9 template Katha (`aurelia`, `florena`, `rosalia`,
+`amalia`, `azure-garden`, `azure-garden-aria`, `yusuf-anggi`, `noir-gold`,
+`ciela`) dibuat
 bila belum ada dan akun `super_admin` dari `ADMIN_EMAIL`/`ADMIN_PASSWORD`
 dibuat bila belum ada (password akun yang sudah ada tidak diganti).
 

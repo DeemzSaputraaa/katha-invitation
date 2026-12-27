@@ -5,6 +5,7 @@ import { invitations, orders, templates } from '../../database/schema'
 import { createApiError } from '../../utils/api-response'
 import type { CreateTemplateBody, UpdateTemplateBody } from '../../utils/admin/validation'
 import { isSupportedTemplateComponent } from '../../utils/admin/template-components'
+import { normalizeTemplateDemoPhotos, type NormalizedTemplateDemoPhotos } from '../../utils/template-demo-photos'
 import { isForeignKeyViolation, isUniqueViolation } from '../../utils/db-errors'
 import { getDb } from '../../utils/db'
 
@@ -16,6 +17,7 @@ export interface AdminTemplateDto {
   category: string
   description: string
   previewImage: string
+  demoPhotos: NormalizedTemplateDemoPhotos
   defaultThemeConfig: Record<string, unknown>
   isActive: boolean
   sortOrder: number
@@ -37,6 +39,7 @@ function toDto(template: TemplateRecord, invitationCount: number): AdminTemplate
     category: template.category,
     description: template.description,
     previewImage: template.previewImage,
+    demoPhotos: normalizeTemplateDemoPhotos(template.demoPhotos),
     defaultThemeConfig: template.defaultThemeConfig,
     isActive: template.isActive,
     sortOrder: template.sortOrder,
@@ -97,6 +100,7 @@ export async function createTemplate(input: CreateTemplateBody): Promise<AdminTe
         category: input.category,
         description: input.description,
         previewImage: input.previewImage,
+        demoPhotos: normalizeTemplateDemoPhotos(input.demoPhotos),
         defaultThemeConfig: input.defaultThemeConfig ?? {},
         isActive: input.isActive ?? true,
         sortOrder: input.sortOrder ?? 0,
@@ -133,6 +137,7 @@ export async function updateTemplate(id: string, input: UpdateTemplateBody): Pro
   if (input.category !== undefined) patch.category = input.category
   if (input.description !== undefined) patch.description = input.description
   if (input.previewImage !== undefined) patch.previewImage = input.previewImage
+  if (input.demoPhotos !== undefined) patch.demoPhotos = normalizeTemplateDemoPhotos(input.demoPhotos)
   if (input.defaultThemeConfig !== undefined) patch.defaultThemeConfig = input.defaultThemeConfig
   if (input.isActive !== undefined) patch.isActive = input.isActive
   if (input.sortOrder !== undefined) patch.sortOrder = input.sortOrder
@@ -257,6 +262,7 @@ export async function syncCatalogTemplates(): Promise<SyncCatalogTemplatesResult
         category: item.category,
         description: item.description,
         previewImage: item.previewImage,
+        demoPhotos: {},
         defaultThemeConfig: {},
         isActive: true,
         sortOrder: (index + 1) * 10,

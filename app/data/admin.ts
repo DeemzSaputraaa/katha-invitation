@@ -5,6 +5,7 @@ export const ADMIN_TEMPLATE_COMPONENTS = [
   { value: 'amalia', label: 'Amalia - kaligrafi floral' },
   { value: 'azure-garden', label: 'Azure Garden - botanical biru premium' },
   { value: 'azure-garden-aria', label: 'Azure Garden Aria - Azure Garden layout split' },
+  { value: 'yusuf-anggi', label: 'Yusuf & Anggi - layout split Azure Garden Aria' },
   { value: 'noir-gold', label: 'Noir Gold - hitam putih gold, editorial tanpa bunga' },
   { value: 'ciela', label: 'Ciela - pink biru, layout kanan-kiri, tanpa bunga' },
 ] as const

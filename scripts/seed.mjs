@@ -1,7 +1,7 @@
 /**
  * Seed idempotent:
- * - 8 template katalog Katha (aurelia, florena, rosalia, amalia,
- *   azure-garden, azure-garden-aria, noir-gold, ciela)
+ * - 9 template katalog Katha (aurelia, florena, rosalia, amalia,
+ *   azure-garden, azure-garden-aria, yusuf-anggi, noir-gold, ciela)
  * - akun staff pertama (super_admin) dari ADMIN_EMAIL / ADMIN_PASSWORD
  *
  * Memakai driver HTTP Neon (`@neondatabase/serverless`) — sama dengan runtime
@@ -106,6 +106,15 @@ const templateSeeds = [
     description: 'Azure Garden dalam layout split Aurelia: panel nama yang tenang di kiri dan alur undangan botanical biru di kolom kanan. Untuk pernikahan taman yang intim dan berkelas.',
     previewImage: '/images/templates/azure-garden-aria.svg',
     sortOrder: 60,
+  },
+  {
+    slug: 'yusuf-anggi',
+    component: 'yusuf-anggi',
+    name: 'Yusuf & Anggi',
+    category: 'Floral',
+    description: 'Layout split kiri-kanan seperti Azure Garden Aria: panel nama yang tenang di kiri dan alur undangan di kolom kanan. Contoh pasangan Yusuf & Anggi, dengan tema visual yang dapat disesuaikan.',
+    previewImage: '/images/templates/yusuf-anggi.svg',
+    sortOrder: 65,
   },
   {
     slug: 'noir-gold',

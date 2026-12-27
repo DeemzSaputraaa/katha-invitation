@@ -310,7 +310,7 @@
                 <label class="admin-label">Deskripsi</label>
                 <textarea v-model="story.text" rows="3" maxlength="4000" class="admin-input resize-y" placeholder="Ceritakan momen ini…" />
               </div>
-              <div class="sm:col-span-2">
+              <div v-if="mediaCapabilities.storyPhotos" class="sm:col-span-2">
                 <AdminMediaField v-model="story.photo" label="Foto cerita (opsional)" kind="image" :invitation-id="id" />
               </div>
             </div>
@@ -381,6 +381,52 @@
 
         <!-- F. GALERI -->
         <section v-show="activeTab === 'gallery'" class="space-y-5">
+          <div class="admin-card p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-ink">Foto Utama &amp; Background</h3>
+                <p class="mt-1 text-xs text-stone-500">
+                  Foto yang tampil di cover, hero, dan penutup undangan. Hanya field yang didukung template
+                  <strong>{{ selectedTemplate?.name ?? invitation.template.name }}</strong> yang ditampilkan.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <AdminMediaField
+                v-model="form.coverImage"
+                label="Foto cover utama"
+                kind="image"
+                hint="Dipakai sebagai cover undangan dan fallback foto lain."
+                :invitation-id="id"
+              />
+              <AdminMediaField
+                v-if="mediaCapabilities.heroBackground"
+                v-model="form.heroImage"
+                label="Foto background hero"
+                kind="image"
+                hint="Kosongkan untuk memakai foto galeri/cover."
+                :invitation-id="id"
+              />
+              <AdminMediaField
+                v-if="mediaCapabilities.leftCoverImage"
+                v-model="form.leftCoverImage"
+                label="Foto cover kiri (panel opening)"
+                kind="image"
+                hint="Kosongkan untuk memakai foto cover utama."
+                :invitation-id="id"
+              />
+              <AdminMediaField
+                v-if="mediaCapabilities.closingImage"
+                v-model="form.closingImage"
+                label="Foto penutup (closing)"
+                kind="image"
+                hint="Kosongkan untuk memakai foto cover utama."
+                :invitation-id="id"
+              />
+            </div>
+          </div>
+
           <div class="admin-card p-5 sm:p-6">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -665,6 +711,7 @@ import type {
   AdminTemplate,
 } from '~/types/admin'
 import { ADMIN_MUSIC_PRESETS } from '~/data/admin'
+import { getTemplateMediaCapabilities } from '~/utils/template-media'
 import {
   formatAdminDate,
   invitationStatusClass,
@@ -733,6 +780,9 @@ const meta = reactive({
 const akad = computed(() => form.value.events[0] as AdminInvitationContent['events'][number])
 const resepsi = computed(() => form.value.events[1] as AdminInvitationContent['events'][number])
 const selectedTemplate = computed(() => templates.value.find(template => template.id === meta.templateId) ?? null)
+const mediaCapabilities = computed(() =>
+  getTemplateMediaCapabilities(selectedTemplate.value?.component ?? invitation.value?.template.component),
+)
 const currentTabIndex = computed(() => Math.max(0, tabs.findIndex(tab => tab.id === activeTab.value)))
 const currentTab = computed(() => tabs[currentTabIndex.value] ?? tabs[0])
 
@@ -896,6 +946,8 @@ function blankContent(): AdminInvitationContent {
       person2: { name: '', shortName: '', gender: '', parents: '', fatherName: '', motherName: '', instagram: '', photo: '' },
     },
     coverImage: '',
+    leftCoverImage: '',
+    heroImage: '',
     heroSlides: [],
     closingImage: '',
     musicUrl: '',
@@ -1063,10 +1115,21 @@ function buildContent(): AdminInvitationContent {
   content.couple.person2.parents = composeParents(content.couple.person2)
   content.events = content.events.map(event => ({ ...event, time: composeEventTime(event) }))
   content.gallery = content.gallery.filter(item => item.src)
-  content.story = content.story.filter(item => item.title || item.text || item.photo)
+  content.story = content.story
+    .map(item => ({
+      ...item,
+      photo: mediaCapabilities.value.storyPhotos ? (item.photo ?? '') : '',
+    }))
+    .filter(item => item.title || item.text || item.photo)
   content.videos = (content.videos ?? []).filter(item => item.src)
   content.heroSlides = content.gallery.slice(0, 5).map(item => ({ src: item.src, alt: item.alt }))
-  content.closingImage = content.closingImage || content.coverImage
+  // Field yang tidak didukung desain template dikosongkan agar tidak ada
+  // pengaturan tersimpan yang tidak pernah dirender.
+  content.leftCoverImage = mediaCapabilities.value.leftCoverImage ? (content.leftCoverImage || '') : ''
+  content.heroImage = mediaCapabilities.value.heroBackground ? (content.heroImage || '') : ''
+  content.closingImage = mediaCapabilities.value.closingImage
+    ? (content.closingImage || content.coverImage)
+    : ''
   content.activeVideoIndex = Math.min(
     Math.max(0, Number(content.activeVideoIndex) || 0),
     Math.max(0, (content.videos?.length ?? 0) - 1),

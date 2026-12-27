@@ -54,6 +54,142 @@
 
             <AdminMediaField v-model="form.previewImage" label="Thumbnail template" kind="image" hint="Gunakan gambar potret/landscape yang mewakili desain." />
 
+            <div class="rounded-2xl border border-stone-200 bg-stone-50/60 p-4 sm:p-5">
+              <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">Foto Demo Template</p>
+              <p class="mt-1 text-xs leading-relaxed text-stone-500">
+                Tampil di halaman demo
+                <code class="rounded bg-stone-200/70 px-1 py-0.5 text-[11px]">/{{ form.slug || 'slug' }}</code>.
+                Kosongkan field untuk memakai foto bawaan template; template lain tidak ikut berubah.
+                Hanya field yang didukung desain template ini yang ditampilkan.
+              </p>
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <AdminMediaField v-model="form.demoPhotos.person1" label="Foto mempelai pria" kind="image" hint="Kosongkan untuk foto demo bawaan." />
+                <AdminMediaField v-model="form.demoPhotos.person2" label="Foto mempelai wanita" kind="image" hint="Kosongkan untuk foto demo bawaan." />
+              </div>
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <AdminMediaField v-model="form.demoPhotos.coverImage" label="Foto cover utama / kanan" kind="image" hint="Kosongkan untuk foto cover demo bawaan." />
+                <AdminMediaField v-if="capabilities.leftCoverImage" v-model="form.demoPhotos.leftCoverImage" label="Foto cover kiri (panel opening)" kind="image" hint="Kosongkan untuk memakai foto cover utama." />
+              </div>
+              <div v-if="capabilities.heroBackground || capabilities.closingImage" class="mt-4 grid gap-4 sm:grid-cols-2">
+                <AdminMediaField
+                  v-if="capabilities.heroBackground"
+                  v-model="form.demoPhotos.heroImage"
+                  label="Foto background hero"
+                  kind="image"
+                  hint="Kosongkan untuk memakai foto hero bawaan template."
+                />
+                <AdminMediaField
+                  v-if="capabilities.closingImage"
+                  v-model="form.demoPhotos.closingImage"
+                  label="Foto penutup (closing)"
+                  kind="image"
+                  hint="Kosongkan untuk memakai foto penutup bawaan template."
+                />
+              </div>
+
+              <div v-if="capabilities.storyPhotos" class="mt-5 border-t border-stone-200 pt-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.12em] text-stone-500">Love Story Demo</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-500">
+                      Tambah bab cerita dan pasang fotonya. Hapus semua bab untuk memakai cerita bawaan template.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-stone-700 shadow-sm ring-1 ring-stone-200 transition hover:bg-stone-50"
+                    @click="addDemoStory"
+                  >
+                    <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                    Tambah Cerita
+                  </button>
+                </div>
+
+                <div v-if="form.demoPhotos.story.length === 0" class="mt-3 rounded-xl border border-dashed border-stone-300 bg-white px-4 py-6 text-center text-xs text-stone-400">
+                  Belum ada cerita demo. Halaman demo memakai love story bawaan template.
+                </div>
+                <div v-else class="mt-3 space-y-3">
+                  <article v-for="(item, index) in form.demoPhotos.story" :key="index" class="rounded-xl border border-stone-200 bg-white p-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand">Cerita {{ index + 1 }}</span>
+                      <div class="flex items-center gap-0.5">
+                        <button type="button" class="rounded p-1 text-stone-400 hover:bg-stone-100 disabled:opacity-30" :disabled="index === 0" aria-label="Naikkan cerita" @click="moveDemoStory(index, -1)">
+                          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></svg>
+                        </button>
+                        <button type="button" class="rounded p-1 text-stone-400 hover:bg-stone-100 disabled:opacity-30" :disabled="index === form.demoPhotos.story.length - 1" aria-label="Turunkan cerita" @click="moveDemoStory(index, 1)">
+                          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                        </button>
+                        <button type="button" class="rounded p-1 text-rose-400 hover:bg-rose-50" aria-label="Hapus cerita" @click="removeDemoStory(index)">
+                          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13" /></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-stone-400">Judul</label>
+                        <input v-model="item.title" maxlength="160" class="admin-input" placeholder="Pertama bertemu">
+                      </div>
+                      <div>
+                        <label class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-stone-400">Tanggal / tahun</label>
+                        <input v-model="item.year" maxlength="40" class="admin-input" placeholder="2019">
+                      </div>
+                      <div class="sm:col-span-2">
+                        <label class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-stone-400">Deskripsi</label>
+                        <textarea v-model="item.text" rows="2" maxlength="4000" class="admin-input resize-y" placeholder="Ceritakan momen ini…" />
+                      </div>
+                      <div class="sm:col-span-2">
+                        <AdminMediaField v-model="item.photo" label="Foto cerita" kind="image" hint="Kosongkan bila bab ini tanpa foto." />
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div v-if="capabilities.gallery" class="mt-5 border-t border-stone-200 pt-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.12em] text-stone-500">Galeri Foto Demo</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-500">
+                      Unggah satu atau beberapa foto sekaligus. Kosongkan untuk memakai galeri bawaan template.
+                    </p>
+                  </div>
+                  <div>
+                    <input ref="galleryInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple class="hidden" @change="handleGalleryUpload">
+                    <button
+                      type="button"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-stone-700 shadow-sm ring-1 ring-stone-200 transition hover:bg-stone-50 disabled:opacity-60"
+                      :disabled="galleryUploading > 0"
+                      @click="galleryInput?.click()"
+                    >
+                      {{ galleryUploading ? `Mengunggah ${galleryUploading}…` : 'Unggah Foto Galeri' }}
+                    </button>
+                  </div>
+                </div>
+
+                <div v-if="form.demoPhotos.gallery.length === 0" class="mt-3 rounded-xl border border-dashed border-stone-300 bg-white px-4 py-6 text-center text-xs text-stone-400">
+                  Belum ada foto galeri demo.
+                </div>
+                <div v-else class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <figure v-for="(src, index) in form.demoPhotos.gallery" :key="src + index" class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+                    <img :src="src" :alt="`Foto galeri demo ${index + 1}`" class="aspect-[4/3] w-full object-cover">
+                    <figcaption class="flex items-center justify-between gap-1 p-1.5">
+                      <div class="flex items-center gap-0.5">
+                        <button type="button" class="rounded p-1 text-stone-400 hover:bg-stone-100 disabled:opacity-30" :disabled="index === 0" aria-label="Geser foto ke kiri" @click="moveGalleryPhoto(index, -1)">
+                          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                        </button>
+                        <button type="button" class="rounded p-1 text-stone-400 hover:bg-stone-100 disabled:opacity-30" :disabled="index === form.demoPhotos.gallery.length - 1" aria-label="Geser foto ke kanan" @click="moveGalleryPhoto(index, 1)">
+                          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                        </button>
+                      </div>
+                      <button type="button" class="rounded p-1 text-rose-400 hover:bg-rose-50" :aria-label="`Hapus foto galeri ${index + 1}`" @click="removeGalleryPhoto(index)">
+                        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13" /></svg>
+                      </button>
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
             <label class="flex items-center gap-3 rounded-xl border border-stone-200 bg-stone-50/60 px-4 py-3">
               <input v-model="form.isActive" type="checkbox" class="h-4 w-4 accent-brand">
               <span>
@@ -84,7 +220,9 @@
 
 <script setup lang="ts">
 import type { AdminTemplate } from '~/types/admin'
+import type { TemplateDemoStoryItem } from '~/types/invitation'
 import { ADMIN_TEMPLATE_CATEGORIES, ADMIN_TEMPLATE_COMPONENTS } from '~/data/admin'
+import { getTemplateMediaCapabilities } from '~/utils/template-media'
 
 const props = defineProps<{
   open: boolean
@@ -93,8 +231,21 @@ const props = defineProps<{
 
 const emit = defineEmits<{ close: [], saved: [template: AdminTemplate] }>()
 
-const { adminFetch, errorMessage: getErrorMessage, errorFields } = useAdminApi()
+const { adminFetch, uploadMedia, errorMessage: getErrorMessage, errorFields } = useAdminApi()
 const toast = useAdminToast()
+
+function emptyDemoPhotos() {
+  return {
+    person1: '',
+    person2: '',
+    coverImage: '',
+    leftCoverImage: '',
+    heroImage: '',
+    closingImage: '',
+    story: [] as TemplateDemoStoryItem[],
+    gallery: [] as string[],
+  }
+}
 
 const form = reactive({
   name: '',
@@ -103,14 +254,19 @@ const form = reactive({
   category: 'Elegant',
   description: '',
   previewImage: '',
+  demoPhotos: emptyDemoPhotos(),
   isActive: true,
   sortOrder: 0,
 })
+
+const capabilities = computed(() => getTemplateMediaCapabilities(form.component))
 
 const saving = ref(false)
 const errorMessage = ref('')
 const fieldErrors = ref<Array<{ path: string, message: string }>>([])
 const isEdit = computed(() => Boolean(props.template))
+const galleryInput = ref<HTMLInputElement | null>(null)
+const galleryUploading = ref(0)
 
 watch(() => props.open, (open) => {
   if (!open) return
@@ -125,6 +281,16 @@ watch(() => props.open, (open) => {
       category: props.template.category,
       description: props.template.description,
       previewImage: props.template.previewImage,
+      demoPhotos: {
+        person1: props.template.demoPhotos?.person1 ?? '',
+        person2: props.template.demoPhotos?.person2 ?? '',
+        coverImage: props.template.demoPhotos?.coverImage ?? '',
+        leftCoverImage: props.template.demoPhotos?.leftCoverImage ?? '',
+        heroImage: props.template.demoPhotos?.heroImage ?? '',
+        closingImage: props.template.demoPhotos?.closingImage ?? '',
+        story: (props.template.demoPhotos?.story ?? []).map(item => ({ ...item })),
+        gallery: [...(props.template.demoPhotos?.gallery ?? [])],
+      },
       isActive: props.template.isActive,
       sortOrder: props.template.sortOrder,
     })
@@ -137,6 +303,7 @@ watch(() => props.open, (open) => {
       category: 'Elegant',
       description: '',
       previewImage: '',
+      demoPhotos: emptyDemoPhotos(),
       isActive: true,
       sortOrder: 0,
     })
@@ -155,6 +322,27 @@ async function save(): Promise<void> {
     category: form.category,
     description: form.description.trim(),
     previewImage: form.previewImage.trim(),
+    demoPhotos: {
+      person1: form.demoPhotos.person1.trim(),
+      person2: form.demoPhotos.person2.trim(),
+      coverImage: form.demoPhotos.coverImage.trim(),
+      leftCoverImage: capabilities.value.leftCoverImage ? form.demoPhotos.leftCoverImage.trim() : '',
+      heroImage: capabilities.value.heroBackground ? form.demoPhotos.heroImage.trim() : '',
+      closingImage: capabilities.value.closingImage ? form.demoPhotos.closingImage.trim() : '',
+      story: capabilities.value.storyPhotos
+        ? form.demoPhotos.story
+            .map(item => ({
+              year: item.year.trim(),
+              title: item.title.trim(),
+              text: item.text.trim(),
+              photo: item.photo.trim(),
+            }))
+            .filter(item => item.year || item.title || item.text || item.photo)
+        : [],
+      gallery: capabilities.value.gallery
+        ? form.demoPhotos.gallery.map(src => src.trim()).filter(Boolean)
+        : [],
+    },
     isActive: form.isActive,
     sortOrder: Number(form.sortOrder) || 0,
   }
@@ -173,6 +361,84 @@ async function save(): Promise<void> {
   }
   finally {
     saving.value = false
+  }
+}
+
+function moveGalleryPhoto(index: number, direction: number): void {
+  const target = index + direction
+
+  if (target < 0 || target >= form.demoPhotos.gallery.length) {
+    return
+  }
+
+  const [item] = form.demoPhotos.gallery.splice(index, 1)
+  if (item !== undefined) {
+    form.demoPhotos.gallery.splice(target, 0, item)
+  }
+}
+
+function addDemoStory(): void {
+  form.demoPhotos.story.push({ year: '', title: '', text: '', photo: '' })
+}
+
+function moveDemoStory(index: number, direction: number): void {
+  const target = index + direction
+
+  if (target < 0 || target >= form.demoPhotos.story.length) {
+    return
+  }
+
+  const [item] = form.demoPhotos.story.splice(index, 1)
+  if (item !== undefined) {
+    form.demoPhotos.story.splice(target, 0, item)
+  }
+}
+
+function removeDemoStory(index: number): void {
+  form.demoPhotos.story.splice(index, 1)
+}
+
+function removeGalleryPhoto(index: number): void {
+  form.demoPhotos.gallery.splice(index, 1)
+}
+
+async function handleGalleryUpload(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files ?? [])
+  input.value = ''
+
+  if (files.length === 0) {
+    return
+  }
+
+  galleryUploading.value += files.length
+  let uploadedCount = 0
+  let compressedCount = 0
+
+  for (const file of files) {
+    try {
+      const asset = await uploadMedia(file)
+      form.demoPhotos.gallery.push(asset.url)
+      uploadedCount += 1
+
+      if (asset.mimeType === 'image/webp' && file.type !== 'image/webp') {
+        compressedCount += 1
+      }
+    }
+    catch (error) {
+      toast.error(getErrorMessage(error, `Gagal mengunggah ${file.name}.`))
+    }
+    finally {
+      galleryUploading.value -= 1
+    }
+  }
+
+  if (uploadedCount > 0) {
+    toast.success(
+      compressedCount > 0
+        ? `Foto galeri ditambahkan (${compressedCount} foto dikompres ke WebP).`
+        : `${uploadedCount} foto galeri ditambahkan.`,
+    )
   }
 }
 </script>

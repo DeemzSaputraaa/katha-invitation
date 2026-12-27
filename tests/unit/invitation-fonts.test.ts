@@ -25,8 +25,8 @@ describe('peta font per template', () => {
     }
   })
 
-  it('azure-garden dan azure-garden-aria memakai Cormorant Garamond + Manrope', () => {
-    for (const slug of ['azure-garden', 'azure-garden-aria']) {
+  it('azure-garden, azure-garden-aria, dan yusuf-anggi memakai Cormorant Garamond + Manrope', () => {
+    for (const slug of ['azure-garden', 'azure-garden-aria', 'yusuf-anggi']) {
       expect(templateFontUrls(slug)).toEqual([fontLinks.azure])
     }
   })

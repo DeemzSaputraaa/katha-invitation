@@ -606,7 +606,8 @@ const coverPhoto = computed(() =>
 
 /** Hero memakai foto kedua bila ada supaya tidak sama dengan cover. */
 const heroPhoto = computed(() =>
-  props.data.heroSlides?.[1]?.src
+  props.data.heroImage
+  || props.data.heroSlides?.[1]?.src
   || props.data.heroSlides?.[0]?.src
   || props.data.coverImage
   || closingPhoto.value,

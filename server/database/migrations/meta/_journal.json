@@ -15,6 +15,13 @@
       "when": 1798122944535,
       "tag": "0001_drop_template_price",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798350685191,
+      "tag": "0002_pale_whistler",
+      "breakpoints": true
     }
   ]
 }

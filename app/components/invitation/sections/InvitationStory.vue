@@ -34,12 +34,34 @@
             <p class="mt-1.5 text-[15px] leading-relaxed" :class="dark ? 'text-stone-300' : 'text-stone-600'">
               {{ s.text }}
             </p>
+            <figure v-if="s.photo" class="mt-4 overflow-hidden rounded-xl bg-stone-100">
+              <img
+                :src="s.photo"
+                :alt="s.title ? `Foto cerita ${s.title}` : 'Foto cerita perjalanan kami'"
+                width="760"
+                height="570"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover"
+              >
+            </figure>
           </li>
         </ol>
 
         <!-- Editorial -->
         <div v-else class="mx-auto grid max-w-3xl gap-8 sm:grid-cols-2">
           <article v-for="(s, i) in data.story" :key="s.year" :class="i % 2 === 1 ? 'sm:mt-12' : ''">
+            <figure v-if="s.photo" class="mb-4 overflow-hidden rounded-xl bg-stone-100">
+              <img
+                :src="s.photo"
+                :alt="s.title ? `Foto cerita ${s.title}` : 'Foto cerita perjalanan kami'"
+                width="760"
+                height="570"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover"
+              >
+            </figure>
             <p class="font-serif text-5xl font-light opacity-20" aria-hidden="true">{{ s.year }}</p>
             <h3 class="-mt-4 font-serif text-2xl italic">{{ s.title }}</h3>
             <p class="mt-2 text-[15px] leading-relaxed" :class="dark ? 'text-stone-300' : 'text-stone-600'">

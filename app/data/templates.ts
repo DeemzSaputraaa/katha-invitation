@@ -99,6 +99,14 @@ export const templates: CatalogTemplate[] = [
     { previewImage: '/images/templates/ciela.svg' },
   ),
   entry(
+    'tpl-yusuf-anggi',
+    'yusuf-anggi',
+    'Yusuf & Anggi',
+    'Floral',
+    'Layout split kiri-kanan seperti Azure Garden Aria: panel nama yang tenang di kiri dan alur undangan di kolom kanan. Contoh pasangan Yusuf & Anggi, dengan tema visual yang dapat disesuaikan.',
+    { previewImage: '/images/templates/yusuf-anggi.svg' },
+  ),
+  entry(
     'tpl-amalia',
     'amalia',
     'Amalia',

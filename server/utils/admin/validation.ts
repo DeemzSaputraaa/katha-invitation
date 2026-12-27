@@ -32,6 +32,28 @@ const optionalUrl = (label: string) =>
 
 const themeConfigSchema = z.record(z.string(), z.unknown())
 
+const templateDemoStorySchema = z
+  .object({
+    year: text(40),
+    title: text(160),
+    text: text(4000),
+    photo: mediaRef('Foto cerita').optional(),
+  })
+  .strict()
+
+const templateDemoPhotosSchema = z
+  .object({
+    person1: mediaRef('Foto mempelai pria').optional(),
+    person2: mediaRef('Foto mempelai wanita').optional(),
+    coverImage: mediaRef('Foto utama').optional(),
+    leftCoverImage: mediaRef('Foto cover kiri').optional(),
+    heroImage: mediaRef('Foto hero').optional(),
+    closingImage: mediaRef('Foto penutup').optional(),
+    story: z.array(templateDemoStorySchema).max(50).optional(),
+    gallery: z.array(mediaRef('Foto galeri')).max(200).optional(),
+  })
+  .strict()
+
 const couplePersonSchema = z
   .object({
     name: text(160),
@@ -107,6 +129,8 @@ export const invitationContentSchema = z
       })
       .strict(),
     coverImage: mediaRef('Foto utama'),
+    leftCoverImage: mediaRef('Foto cover kiri').optional(),
+    heroImage: mediaRef('Foto hero').optional(),
     heroSlides: z.array(z.object({ src: mediaRef('Foto hero'), alt: text(255) }).strict()).max(20).optional(),
     closingImage: mediaRef('Foto penutup').optional(),
     musicUrl: mediaRef('Musik latar').optional(),
@@ -172,6 +196,7 @@ export const createTemplateBodySchema = z
     category: requiredText(60, 'Kategori'),
     description: requiredText(2000, 'Deskripsi'),
     previewImage: mediaRef('Thumbnail template'),
+    demoPhotos: templateDemoPhotosSchema.optional(),
     defaultThemeConfig: themeConfigSchema.optional(),
     isActive: z.boolean().optional(),
     sortOrder: z.number().int().min(-1000).max(1000).optional(),

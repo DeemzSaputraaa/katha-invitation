@@ -10,6 +10,7 @@ export const SUPPORTED_TEMPLATE_COMPONENTS = [
   'amalia',
   'azure-garden',
   'azure-garden-aria',
+  'yusuf-anggi',
   'noir-gold',
   'ciela',
 ] as const

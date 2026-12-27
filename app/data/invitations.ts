@@ -556,6 +556,107 @@ if (azureGardenDemo) {
   }
 }
 
+// ── DEMO katalog Yusuf & Anggi (URL demo: /yusuf-anggi).
+// Layout split kiri-kanan seperti Azure Garden Aria; tema visual menyusul.
+// Data fiktif dengan aset dummy /images/gallery.
+invitations['yusuf-anggi'] = {
+  template: 'yusuf-anggi',
+  data: {
+    greeting: 'Assalamu’alaikum warahmatullahi wabarakatuh',
+    invitationLabel: 'The Wedding Of',
+    couple: {
+      person1: {
+        name: 'Yusuf',
+        shortName: 'Yusuf',
+        parents: 'Putra pertama dari Bpk. Ahmad Fauzi & Ibu Siti Aminah',
+        photo: '/images/gallery/mempelaipria.jpg',
+      },
+      person2: {
+        name: 'Anggi',
+        shortName: 'Anggi',
+        parents: 'Putri kedua dari Bpk. Hasan Basri & Ibu Nur Aisyah',
+        photo: '/images/gallery/mempelaiwanita.jpg',
+      },
+    },
+    dateLabel: 'Sabtu, 24 Juli 2027',
+    shortDateLabel: '24 . 07 . 2027',
+    countdownTo: '2027-07-24T08:00:00+07:00',
+    coverImage: '/images/gallery/berdua1.jpg',
+    heroSlides: [
+      { src: '/images/gallery/berdua1.jpg', alt: 'Yusuf & Anggi di taman' },
+      { src: '/images/gallery/berdua3.jpg', alt: 'Potret kebersamaan Yusuf & Anggi' },
+    ],
+    closingImage: '/images/gallery/berdua6.jpg',
+    musicUrl: '/audio/romantic-pieces-1.mp3',
+    venue: {
+      name: 'Graha Asri',
+      address: 'Jl. Diponegoro No. 21, Bandung, Jawa Barat',
+      mapsUrl: venueMaps('Graha Asri Bandung'),
+    },
+    verse: {
+      source: 'Q.S. Ar-Rum : 21',
+      text: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
+    },
+    events: [
+      {
+        title: 'Akad Nikah',
+        date: '2027-07-24',
+        time: '',
+        startTime: '08:00',
+        endTime: '10:00',
+        venue: 'Graha Asri',
+        address: 'Jl. Diponegoro No. 21, Bandung',
+        mapsUrl: venueMaps('Graha Asri Bandung'),
+      },
+      {
+        title: 'Resepsi',
+        date: '2027-07-24',
+        time: '',
+        startTime: '11:00',
+        endTime: '14:00',
+        venue: 'Graha Asri',
+        address: 'Jl. Diponegoro No. 21, Bandung',
+        mapsUrl: venueMaps('Graha Asri Bandung'),
+      },
+    ],
+    story: [
+      { year: '2019', title: 'Kursi paling belakang', text: 'Sebuah kelas fotografi mempertemukan kami di kursi paling belakang — satu kamera, dua sudut pandang.', photo: '/images/gallery/berdua2.jpg' },
+      { year: '2022', title: 'Musim hujan pertama', text: 'Perjalanan ke kebun raya saat hujan menjadi kebiasaan kecil yang selalu kami tunggu.', photo: '' },
+      { year: '2026', title: 'Sebuah janji', text: 'Di antara bunga dan doa kedua keluarga, kami memilih berjalan ke arah yang sama.', photo: '/images/gallery/berdua4.jpg' },
+    ],
+    gallery: [
+      { src: '/images/gallery/berdua1.jpg', alt: 'Yusuf & Anggi di taman' },
+      { src: '/images/gallery/berdua2.jpg', alt: 'Momen hangat Yusuf & Anggi' },
+      { src: '/images/gallery/berdua3.jpg', alt: 'Potret Yusuf & Anggi' },
+      { src: '/images/gallery/berdua4.jpg', alt: 'Kebersamaan Yusuf & Anggi' },
+      { src: '/images/gallery/berdua5.jpg', alt: 'Senyum Yusuf & Anggi' },
+      { src: '/images/gallery/berdua6.jpg', alt: 'Kenangan Yusuf & Anggi' },
+    ],
+    videos: [],
+    activeVideoIndex: 0,
+    gifts: [
+      { bank: 'Bank BCA', number: '123 456 7890', name: 'Yusuf' },
+      { bank: 'Bank Mandiri', number: '098 765 4321', name: 'Anggi' },
+    ],
+    giftAddress: {
+      name: 'Yusuf & Anggi',
+      phone: '0812-0000-0000',
+      address: 'Jl. Diponegoro No. 21, Bandung, Jawa Barat',
+    },
+    wishes: [
+      { name: 'Keluarga Fauzi', message: 'Semoga rumah tangga kalian tumbuh seperti taman yang selalu dirawat — rindang, teduh, dan penuh syukur.' },
+      { name: 'Sasha & Dimas', message: 'Selamat menempuh hidup baru, Yusuf dan Anggi. Sampai jumpa di hari bahagia!' },
+    ],
+    opening: [
+      'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyempurnakan separuh agama kami dalam ikatan suci pernikahan.',
+    ],
+    closing: [
+      'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir untuk memberikan doa restu.',
+      'Kami yang berbahagia,',
+    ],
+  },
+}
+
 // ── DEMO katalog Noir Gold (URL demo: /noir-gold).
 // Data fiktif bernuansa walimatul ursy (akad + resepsi di kediaman mempelai
 // wanita) agar demo punya karakter sendiri, bukan meminjam data Azure Garden.

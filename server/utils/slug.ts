@@ -3,9 +3,9 @@
  * agar tidak bertabrakan dengan dynamic route `app/pages/[slug].vue`.
  *
  * Slug demo bawaan juga dicadangkan: `/aurelia`, `/florena`, `/rosalia`,
- * `/azure-garden`, `/azure-garden-aria`, `/noir-gold`, `/ciela`, dan `/amalia`
- * sudah dipakai halaman contoh, sehingga undangan baru tidak boleh
- * mengambilnya.
+ * `/azure-garden`, `/azure-garden-aria`, `/yusuf-anggi`, `/noir-gold`,
+ * `/ciela`, dan `/amalia` sudah dipakai halaman contoh, sehingga undangan baru
+ * tidak boleh mengambilnya.
  */
 export const RESERVED_INVITATION_SLUGS = new Set([
   'api',
@@ -39,6 +39,7 @@ export const RESERVED_INVITATION_SLUGS = new Set([
   'rosalia',
   'azure-garden',
   'azure-garden-aria',
+  'yusuf-anggi',
   'noir-gold',
   'ciela',
   // Undangan demo statis.

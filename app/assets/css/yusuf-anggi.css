@@ -1,0 +1,773 @@
+/* ==========================================================================
+   YUSUF & ANGGI — Romantic Garden
+   Palet:
+   - Forest Green  #2F4F2F  (utama / permukaan gelap / teks judul)
+   - Sage Green    #A7C957  (aksen di latar gelap & elemen dekoratif)
+   - Cream White   #F8F8F5  (latar utama)
+   - Beige         #D7C9B1  (garis, bingkai, aksen lembut)
+
+   Layout split kiri-kanan diwarisi dari Azure Garden Aria. Semua aturan
+   di-scope ke `.yusuf-anggi`; ornamen bunga sudah dihapus dari komponen.
+   ========================================================================== */
+
+.yusuf-anggi {
+  --az-deep: #2f4f2f;
+  --az-deep-ink: #233b23;
+  --az-dusty: #5e7d3a;
+  --az-pale: #efe9dc;
+  --az-ivory: #f8f8f5;
+  --az-green: #5e7d3a;
+  --az-gold: #d7c9b1;
+  --az-ink: #263626;
+  --az-ink-soft: #56614f;
+  --ya-forest: #2f4f2f;
+  --ya-forest-deep: #233b23;
+  --ya-forest-soft: #3a5f3a;
+  --ya-sage: #a7c957;
+  --ya-sage-ink: #5e7d3a;
+  --ya-cream: #f8f8f5;
+  --ya-beige: #d7c9b1;
+
+  background: var(--ya-cream);
+  color: var(--az-ink);
+}
+
+/* --------------------------------------------------------------------------
+   PANEL KIRI
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-aria-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 100svh;
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 12% 8%, rgba(167, 201, 87, 0.24) 0%, rgba(47, 79, 47, 0) 58%),
+    radial-gradient(100% 80% at 88% 92%, rgba(215, 201, 177, 0.2) 0%, rgba(47, 79, 47, 0) 62%),
+    linear-gradient(168deg, var(--ya-forest-soft) 0%, var(--ya-forest) 52%, var(--ya-forest-deep) 100%);
+  color: var(--ya-cream);
+  isolation: isolate;
+}
+
+.yusuf-anggi .az-aria-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(180deg, rgba(23, 42, 23, 0.68) 0%, rgba(47, 79, 47, 0.42) 45%, rgba(23, 42, 23, 0.74) 100%),
+    var(--ya-panel-image, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.yusuf-anggi .az-aria-panel__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.yusuf-anggi .az-aria-panel__label {
+  color: rgba(248, 248, 245, 0.8);
+}
+
+.yusuf-anggi .az-aria-panel__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.22em;
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-aria-panel__names span,
+.yusuf-anggi .az-aria-panel__names em {
+  display: inline;
+  margin: 0;
+}
+
+.yusuf-anggi .az-aria-panel__names em {
+  font-size: 0.62em;
+  line-height: 1;
+  color: var(--ya-sage);
+}
+
+.yusuf-anggi .az-aria-panel__rule {
+  width: min(230px, 100%);
+  margin-inline: auto;
+  color: var(--ya-beige);
+}
+
+.yusuf-anggi .az-aria-panel__rule span {
+  background: linear-gradient(90deg, transparent, rgba(215, 201, 177, 0.85));
+}
+
+.yusuf-anggi .az-aria-panel__rule span:last-child {
+  background: linear-gradient(90deg, rgba(215, 201, 177, 0.85), transparent);
+}
+
+.yusuf-anggi .az-aria-panel__date {
+  color: rgba(248, 248, 245, 0.92);
+}
+
+.yusuf-anggi .az-aria-panel__venue {
+  color: rgba(215, 201, 177, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   SPLIT SHELL
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-aria-col {
+  box-shadow: 0 25px 50px -12px rgba(35, 59, 35, 0.42);
+}
+
+.yusuf-anggi .az-aria-main {
+  background: var(--ya-cream);
+}
+
+/* --------------------------------------------------------------------------
+   OPENING COVER
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-aria-opening-panel {
+  background: var(--ya-forest-deep);
+}
+
+.yusuf-anggi .az-aria-cover-overlay {
+  background:
+    linear-gradient(180deg, rgba(35, 59, 35, 0.84) 0%, rgba(47, 79, 47, 0.5) 38%, rgba(35, 59, 35, 0.92) 100%),
+    radial-gradient(80% 60% at 50% 48%, rgba(167, 201, 87, 0.14) 0%, rgba(23, 42, 23, 0.66) 100%);
+}
+
+.yusuf-anggi .az-aria-cover-content {
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-aria-cover-label {
+  color: rgba(215, 201, 177, 0.88);
+}
+
+.yusuf-anggi .az-aria-cover-names {
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-aria-cover-names em {
+  color: var(--ya-sage);
+}
+
+.yusuf-anggi .az-aria-cover-date {
+  color: rgba(248, 248, 245, 0.9);
+}
+
+.yusuf-anggi .az-aria-cover-guest,
+.yusuf-anggi .az-aria-cover-note {
+  color: rgba(215, 201, 177, 0.78);
+}
+
+.yusuf-anggi .az-aria-cover-guest strong {
+  color: var(--ya-beige);
+}
+
+.yusuf-anggi .az-cover__button {
+  border-color: rgba(215, 201, 177, 0.78);
+  background: rgba(248, 248, 245, 0.08);
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-cover__button:hover,
+.yusuf-anggi .az-cover__button:focus-visible {
+  background: var(--ya-cream);
+  color: var(--ya-forest);
+  box-shadow: 0 14px 34px -18px rgba(15, 31, 15, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION SURFACES
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-opening {
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgba(215, 201, 177, 0.52) 0%, rgba(248, 248, 245, 0) 68%),
+    var(--ya-cream);
+}
+
+.yusuf-anggi .az-section--ivory {
+  background: var(--ya-cream);
+}
+
+.yusuf-anggi .az-section--pale {
+  background:
+    linear-gradient(180deg, rgba(248, 248, 245, 0) 0%, rgba(215, 201, 177, 0.42) 52%, rgba(248, 248, 245, 0) 100%),
+    var(--ya-cream);
+}
+
+.yusuf-anggi .az-section--deep {
+  background:
+    radial-gradient(90% 70% at 15% 0%, rgba(167, 201, 87, 0.24) 0%, rgba(47, 79, 47, 0) 60%),
+    linear-gradient(160deg, var(--ya-forest-soft) 0%, var(--ya-forest) 55%, var(--ya-forest-deep) 100%);
+  color: var(--ya-cream);
+}
+
+/* --------------------------------------------------------------------------
+   TIPOGRAFI & AKSEN
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-heading {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-heading em {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-section--deep .az-heading {
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-section--deep .az-heading em {
+  color: var(--ya-sage);
+}
+
+.yusuf-anggi .az-section--deep .az-lede {
+  color: rgba(248, 248, 245, 0.8);
+}
+
+.yusuf-anggi .az-section--deep .az-rail__label {
+  color: rgba(248, 248, 245, 0.72);
+}
+
+.yusuf-anggi .az-section--deep .az-rail__index {
+  color: var(--ya-sage);
+}
+
+.yusuf-anggi .az-rail__index {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-rail__line {
+  background: linear-gradient(90deg, rgba(215, 201, 177, 0.95), rgba(215, 201, 177, 0));
+}
+
+.yusuf-anggi .az-rule {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-rule span {
+  background: linear-gradient(90deg, rgba(215, 201, 177, 0.95), rgba(215, 201, 177, 0.2));
+}
+
+.yusuf-anggi .az-opening__label {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-opening__greeting {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-opening__verse {
+  border-top-color: rgba(215, 201, 177, 0.85);
+  border-bottom-color: rgba(215, 201, 177, 0.85);
+}
+
+.yusuf-anggi .az-opening__verse cite {
+  color: var(--ya-sage-ink);
+}
+
+/* --------------------------------------------------------------------------
+   MEMPELAI
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-person__portrait {
+  border-color: rgba(215, 201, 177, 0.9);
+  background: linear-gradient(180deg, rgba(215, 201, 177, 0.4), rgba(248, 248, 245, 0.95));
+}
+
+.yusuf-anggi .az-person__initial {
+  background:
+    radial-gradient(60% 50% at 50% 18%, rgba(215, 201, 177, 0.9) 0%, rgba(215, 201, 177, 0) 70%),
+    linear-gradient(160deg, #f8f8f5 0%, #d7c9b1 100%);
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-person__name {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-person__nickname {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-person__ig {
+  border-color: rgba(47, 79, 47, 0.24);
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-person__ig:hover,
+.yusuf-anggi .az-person__ig:focus-visible {
+  background: var(--ya-forest);
+  border-color: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-couple__amp {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-couple__amp i {
+  background: linear-gradient(180deg, rgba(215, 201, 177, 0.9), rgba(215, 201, 177, 0));
+}
+
+/* --------------------------------------------------------------------------
+   COUNTDOWN
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-countdown__date {
+  color: rgba(248, 248, 245, 0.9);
+}
+
+.yusuf-anggi .az-countdown__cell {
+  border-color: rgba(215, 201, 177, 0.3);
+  background: rgba(248, 248, 245, 0.06);
+}
+
+.yusuf-anggi .az-countdown__value {
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-countdown__unit {
+  color: rgba(215, 201, 177, 0.75);
+}
+
+.yusuf-anggi .az-countdown__passed {
+  color: var(--ya-sage);
+}
+
+/* --------------------------------------------------------------------------
+   ACARA
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-event {
+  border-color: rgba(47, 79, 47, 0.16);
+  background: rgba(248, 248, 245, 0.86);
+  box-shadow: 0 18px 40px -34px rgba(47, 79, 47, 0.5);
+}
+
+.yusuf-anggi .az-event::before {
+  background: var(--ya-sage);
+}
+
+.yusuf-anggi .az-event__title {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-event__date {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-event__time {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-event__maps {
+  border-bottom-color: rgba(215, 201, 177, 0.9);
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-event__maps:hover,
+.yusuf-anggi .az-event__maps:focus-visible {
+  color: var(--ya-sage-ink);
+  border-color: var(--ya-sage-ink);
+}
+
+/* --------------------------------------------------------------------------
+   CERITA
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-story::before {
+  background: linear-gradient(180deg, rgba(215, 201, 177, 0.95), rgba(215, 201, 177, 0.12));
+}
+
+.yusuf-anggi .az-story__dot {
+  border-color: var(--ya-sage-ink);
+  background: var(--ya-cream);
+}
+
+.yusuf-anggi .az-story__dot::after {
+  background: var(--ya-sage);
+}
+
+.yusuf-anggi .az-story__year {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-story__title {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-story__photo {
+  border-color: rgba(215, 201, 177, 0.8);
+  box-shadow: 0 26px 50px -42px rgba(47, 79, 47, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   GALERI
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-gallery__figure {
+  background: #efe9dc;
+}
+
+.yusuf-anggi .az-gallery__zoom {
+  background: rgba(248, 248, 245, 0.92);
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi-lightbox {
+  --az-deep: #2f4f2f;
+  --az-ink: #263626;
+  --az-ink-soft: #56614f;
+  --az-gold: #a7c957;
+  /* Lightbox di-teleport ke <body>, jadi token tema harus didefinisikan ulang di sini. */
+  --ya-forest: #2f4f2f;
+  --ya-forest-deep: #233b23;
+  --ya-sage: #a7c957;
+  --ya-cream: #f8f8f5;
+  --ya-beige: #d7c9b1;
+  --ya-sage-ink: #5e7d3a;
+  background: rgba(23, 42, 23, 0.95);
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi-lightbox .az-lightbox__counter {
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi-lightbox .az-lightbox__counter span {
+  color: rgba(215, 201, 177, 0.6);
+}
+
+.yusuf-anggi-lightbox .az-lightbox__close,
+.yusuf-anggi-lightbox .az-lightbox__nav {
+  border-color: rgba(215, 201, 177, 0.35);
+  background: rgba(248, 248, 245, 0.08);
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi-lightbox .az-lightbox__close:hover,
+.yusuf-anggi-lightbox .az-lightbox__nav:hover,
+.yusuf-anggi-lightbox .az-lightbox__close:focus-visible,
+.yusuf-anggi-lightbox .az-lightbox__nav:focus-visible {
+  background: var(--ya-cream);
+  border-color: var(--ya-cream);
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi-lightbox .az-lightbox__caption {
+  color: rgba(248, 248, 245, 0.78);
+}
+
+.yusuf-anggi-lightbox .az-lightbox__hint {
+  color: rgba(215, 201, 177, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   VIDEO
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-video__frame {
+  border-color: rgba(215, 201, 177, 0.6);
+  background: var(--ya-forest-deep);
+  box-shadow: 0 30px 60px -42px rgba(47, 79, 47, 0.55);
+}
+
+.yusuf-anggi .az-video__media,
+.yusuf-anggi .az-video__loading {
+  background: var(--ya-forest-deep);
+}
+
+.yusuf-anggi .az-video__loading {
+  color: rgba(215, 201, 177, 0.78);
+}
+
+.yusuf-anggi .az-video__spinner {
+  border-color: rgba(215, 201, 177, 0.3);
+  border-top-color: var(--ya-sage);
+}
+
+.yusuf-anggi .az-video__error {
+  color: rgba(248, 248, 245, 0.88);
+}
+
+.yusuf-anggi .az-video__error a {
+  color: var(--ya-sage);
+}
+
+.yusuf-anggi .az-video__title {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-video__link {
+  border-bottom-color: rgba(47, 79, 47, 0.28);
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-video__link:hover {
+  color: var(--ya-forest);
+}
+
+/* --------------------------------------------------------------------------
+   WEDDING GIFT
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-gift__card {
+  border-color: rgba(47, 79, 47, 0.16);
+  background: rgba(248, 248, 245, 0.92);
+}
+
+.yusuf-anggi .az-gift__card:hover,
+.yusuf-anggi .az-gift__card:focus-visible {
+  border-color: rgba(167, 201, 87, 0.9);
+  box-shadow: 0 22px 44px -34px rgba(47, 79, 47, 0.55);
+}
+
+.yusuf-anggi .az-gift__bank {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-gift__number {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-gift__copy {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-gift__copy.is-copied {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-gift__address {
+  border-color: rgba(47, 79, 47, 0.28);
+  background: rgba(215, 201, 177, 0.24);
+}
+
+.yusuf-anggi .az-gift__address-label {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-gift__address-name {
+  color: var(--ya-forest);
+}
+
+/* --------------------------------------------------------------------------
+   RSVP / BUKU TAMU
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-rsvp {
+  border-color: rgba(47, 79, 47, 0.16);
+  background:
+    repeating-linear-gradient(90deg, rgba(47, 79, 47, 0.04) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #fdfcf8 0%, #f4f0e6 100%);
+  box-shadow: 0 26px 50px -42px rgba(47, 79, 47, 0.55);
+}
+
+.yusuf-anggi .az-rsvp::before {
+  background: linear-gradient(
+    180deg,
+    rgba(47, 79, 47, 0) 0%,
+    rgba(47, 79, 47, 0.16) 12%,
+    rgba(47, 79, 47, 0.16) 88%,
+    rgba(47, 79, 47, 0) 100%
+  );
+}
+
+.yusuf-anggi .az-rsvp__page--write,
+.yusuf-anggi .az-rsvp__head,
+.yusuf-anggi .az-rsvp__tally {
+  border-color: rgba(47, 79, 47, 0.13);
+}
+
+.yusuf-anggi .az-rsvp__count--no,
+.yusuf-anggi .az-rsvp__count--maybe {
+  border-left-color: rgba(47, 79, 47, 0.13);
+}
+
+.yusuf-anggi .az-rsvp__count--yes .az-rsvp__count-value {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-rsvp__count--yes .az-rsvp__count-label i {
+  background: var(--ya-sage);
+}
+
+.yusuf-anggi .az-field__input,
+.yusuf-anggi .az-choice__option {
+  border-color: rgba(47, 79, 47, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.yusuf-anggi .az-field__input:hover,
+.yusuf-anggi .az-choice__option:hover {
+  border-color: rgba(47, 79, 47, 0.34);
+}
+
+.yusuf-anggi .az-field__input:focus {
+  border-color: var(--ya-sage-ink);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(167, 201, 87, 0.28);
+}
+
+.yusuf-anggi .az-choice__option--yes.is-checked {
+  border-color: var(--ya-forest);
+  background: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-rsvp__submit {
+  background: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-rsvp__submit:hover:not(:disabled) {
+  background: var(--ya-forest-deep);
+}
+
+.yusuf-anggi .az-rsvp__success {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-wish {
+  border-bottom-color: rgba(47, 79, 47, 0.1);
+}
+
+.yusuf-anggi .az-wish__avatar {
+  background: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-wish__name {
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-wish__badge--yes {
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .az-rsvp__more {
+  border-color: rgba(47, 79, 47, 0.18);
+}
+
+.yusuf-anggi .az-rsvp__more:hover:not(:disabled) {
+  background: rgba(47, 79, 47, 0.06);
+  color: var(--ya-forest);
+}
+
+.yusuf-anggi .az-rsvp__skeleton-avatar,
+.yusuf-anggi .az-rsvp__skeleton-lines span {
+  background: rgba(47, 79, 47, 0.09);
+}
+
+.yusuf-anggi .az-choice__option:focus-within {
+  outline-color: var(--ya-sage-ink);
+}
+
+/* --------------------------------------------------------------------------
+   PENUTUP & FOOTER
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-closing {
+  color: var(--ya-cream);
+  background:
+    radial-gradient(70% 60% at 50% 100%, rgba(167, 201, 87, 0.22) 0%, rgba(47, 79, 47, 0) 65%),
+    linear-gradient(170deg, var(--ya-forest-soft) 0%, var(--ya-forest) 52%, var(--ya-forest) 100%);
+}
+
+.yusuf-anggi .az-closing__photo {
+  opacity: 0.28;
+}
+
+.yusuf-anggi .az-closing::after {
+  background: linear-gradient(
+    180deg,
+    rgba(47, 79, 47, 0) 0%,
+    rgba(47, 79, 47, 0.16) 20%,
+    rgba(47, 79, 47, 0.4) 42%,
+    rgba(47, 79, 47, 0.66) 62%,
+    rgba(47, 79, 47, 0.86) 80%,
+    rgba(47, 79, 47, 0.96) 92%,
+    #2f4f2f 100%
+  );
+}
+
+.yusuf-anggi .az-closing__lines p {
+  color: rgba(248, 248, 245, 0.9);
+}
+
+.yusuf-anggi .az-closing__names {
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi .az-closing__names em {
+  color: var(--ya-sage);
+}
+
+.yusuf-anggi .az-closing__date {
+  color: rgba(215, 201, 177, 0.78);
+}
+
+.yusuf-anggi .az-footer {
+  --az-footer-deep: #233b23;
+  --az-footer-teal: #1b2f1b;
+  background: linear-gradient(
+    180deg,
+    #2f4f2f 0%,
+    #2f4f2f 16%,
+    var(--az-footer-deep) 64%,
+    var(--az-footer-teal) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   KONTROL MELAYANG
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .az-backtop {
+  border-color: rgba(215, 201, 177, 0.85);
+  background: rgba(248, 248, 245, 0.94);
+  color: var(--ya-forest);
+  box-shadow: 0 12px 28px -20px rgba(47, 79, 47, 0.6);
+}
+
+.yusuf-anggi .az-backtop:hover,
+.yusuf-anggi .az-backtop:focus-visible {
+  background: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.yusuf-anggi :focus-visible {
+  outline-color: var(--ya-sage-ink);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIF: pertahankan aksen beige pada rail & garis saat lebar berubah
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 900px) {
+  .yusuf-anggi .az-rail__line {
+    background: linear-gradient(180deg, rgba(215, 201, 177, 0.95), rgba(215, 201, 177, 0));
+  }
+}
+
+@media (orientation: landscape) {
+  .yusuf-anggi .az-aria-col .az-rsvp__page--write {
+    border-bottom-color: rgba(47, 79, 47, 0.13);
+  }
+}

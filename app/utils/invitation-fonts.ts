@@ -7,7 +7,7 @@
  *
  *   landing, /katalog, halaman auth/admin -> Fraunces + Plus Jakarta Sans
  *   aurelia, florena, rosalia, budi-sinta -> Fraunces + Plus Jakarta Sans
- *   azure-garden, azure-garden-aria       -> Cormorant Garamond + Manrope
+ *   azure-garden, azure-garden-aria, yusuf-anggi -> Cormorant Garamond + Manrope
  *   noir-gold                             -> Cinzel + Jost
  *   ciela                                 -> Prata + Outfit
  *   amalia                                -> tanpa Google Fonts (woff2 lokal)
@@ -41,6 +41,7 @@ export const templateFontKeys: Record<string, FontKey | null> = {
   rosalia: 'editorial',
   'azure-garden': 'azure',
   'azure-garden-aria': 'azure',
+  'yusuf-anggi': 'azure',
   'noir-gold': 'noir',
   ciela: 'ciela',
   amalia: null,

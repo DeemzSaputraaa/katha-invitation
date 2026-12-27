@@ -92,6 +92,10 @@ export interface InvitationData {
   }
   /** Visual utama cover/panel kanan (foto/placeholder). */
   coverImage: string
+  /** Foto latar panel kiri opening (opsional; fallback ke coverImage). */
+  leftCoverImage?: string
+  /** Foto latar section hero (opsional; hanya dipakai template yang punya hero bg). */
+  heroImage?: string
   /** Slide foto untuk section hero (opsional, jika tidak ada pakai coverImage). */
   heroSlides?: GalleryItem[]
   /** Foto closing/penutup (opsional). */
@@ -132,6 +136,26 @@ export interface InvitationData {
   closing: string[]
 }
 
+/** Satu bab love story yang bisa diatur fotonya dari admin template. */
+export interface TemplateDemoStoryItem {
+  year: string
+  title: string
+  text: string
+  photo: string
+}
+
+/** Override foto demo per template (diatur dari admin). String kosong/array kosong = pakai bawaan. */
+export interface TemplateDemoPhotos {
+  person1: string
+  person2: string
+  coverImage: string
+  leftCoverImage: string
+  heroImage: string
+  closingImage: string
+  story: TemplateDemoStoryItem[]
+  gallery: string[]
+}
+
 /** Props umum semua invitation sections. */
 export interface InvitationSectionProps {
   data: InvitationData
@@ -151,6 +175,7 @@ export type TemplateComponentName =
   | 'rosalia'
   | 'azure-garden'
   | 'azure-garden-aria'
+  | 'yusuf-anggi'
   | 'noir-gold'
   | 'ciela'
 

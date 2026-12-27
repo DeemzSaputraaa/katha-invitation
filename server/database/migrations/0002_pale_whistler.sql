@@ -1,0 +1,1 @@
+ALTER TABLE "templates" ADD COLUMN "demo_photos" jsonb DEFAULT '{}'::jsonb NOT NULL;

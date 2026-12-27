@@ -1,5 +1,5 @@
 <template>
-  <div class="az-aria-panel">
+  <div class="az-aria-panel" :style="panelStyle">
     <div v-if="florals" class="az-aria-panel__florals" aria-hidden="true">
       <FloralDecoration
         class="az-aria-panel__floral az-aria-panel__floral--tl"
@@ -29,7 +29,7 @@
     <div class="az-aria-panel__inner">
       <p class="az-aria-panel__label">{{ data.invitationLabel || 'The Wedding Of' }}</p>
 
-      <div class="az-aria-panel__monogram" aria-hidden="true">
+      <div v-if="showMonogram" class="az-aria-panel__monogram" aria-hidden="true">
         {{ view.couple.initials }}
       </div>
 
@@ -56,12 +56,29 @@ import type { InvitationData } from '~/types/invitation'
 import type { AzureGardenViewModel } from '~/utils/azure-garden'
 import FloralDecoration from './FloralDecoration.vue'
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   data: InvitationData
   view: AzureGardenViewModel
   /** Tampilkan ornamen bunga di panel (default true). */
   florals?: boolean
+  /** Tampilkan monogram inisial mempelai (default true). */
+  showMonogram?: boolean
+  /** Foto latar panel kiri (opsional). */
+  backgroundImage?: string
 }>(), {
   florals: true,
+  showMonogram: true,
+  backgroundImage: '',
+})
+
+const panelStyle = computed<Record<string, string> | undefined>(() => {
+  const image = props.backgroundImage?.trim()
+
+  if (!image) {
+    return undefined
+  }
+
+  const safeImage = image.replace(/["\\]/g, '\\$&')
+  return { '--ya-panel-image': `url("${safeImage}")` }
 })
 </script>

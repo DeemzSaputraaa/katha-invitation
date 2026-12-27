@@ -119,9 +119,18 @@ const props = withDefaults(
   },
 )
 
-const resolvedSlides = computed<GalleryItem[]>(() =>
-  props.slides ?? props.data.heroSlides ?? [],
-)
+const resolvedSlides = computed<GalleryItem[]>(() => {
+  if (props.slides) {
+    return props.slides
+  }
+
+  // Foto hero khusus (diatur admin) mengalahkan slide turunan galeri.
+  if (props.data.heroImage) {
+    return [{ src: props.data.heroImage, alt: 'Foto hero undangan' }]
+  }
+
+  return props.data.heroSlides ?? []
+})
 
 const overlayStyle = computed(() => ({
   background: props.overlayBg,
