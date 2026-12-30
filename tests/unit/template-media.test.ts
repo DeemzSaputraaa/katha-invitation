@@ -13,7 +13,7 @@ describe('kapabilitas media template', () => {
       expect(getTemplateMediaCapabilities(component).heroBackground).toBe(true)
     }
 
-    for (const component of ['azure-garden', 'azure-garden-aria', 'yusuf-anggi', 'amalia']) {
+    for (const component of ['azure-garden', 'azure-garden-aria', 'amalia']) {
       expect(getTemplateMediaCapabilities(component).heroBackground).toBe(false)
     }
   })

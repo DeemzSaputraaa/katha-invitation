@@ -405,7 +405,7 @@
                 v-model="form.heroImage"
                 label="Foto background hero"
                 kind="image"
-                hint="Kosongkan untuk memakai foto galeri/cover."
+                hint="Kosongkan untuk memakai latar bawaan template."
                 :invitation-id="id"
               />
               <AdminMediaField

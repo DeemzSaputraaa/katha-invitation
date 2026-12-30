@@ -97,19 +97,42 @@ else {
 
 const invitationData = ref<InvitationData>(initialData)
 
-// Demo template bisa di-override fotonya dari Admin → Template. Halaman demo
-// di-prerender, jadi override diambil di client agar perubahan admin langsung
-// berlaku tanpa build ulang.
+// Demo template bisa di-override fotonya dari Admin → Template.
+//
+// Override diambil saat render server (termasuk saat prerender) supaya HTML
+// pertama sudah memuat foto yang benar. Sebelumnya pengambilan hanya terjadi
+// di `onMounted`, sehingga paint pertama selalu menampilkan foto dummy statis
+// lalu menukarnya setelah hidrasi (kedipan foto yang salah).
+//
+// Setelah halaman aktif, data tetap disegarkan di client agar perubahan dari
+// admin langsung berlaku tanpa build ulang.
 if (isDemo) {
+  const { data: demoPhotos, refresh: refreshDemoPhotos } = await useAsyncData(
+    `template-demo:${slug}`,
+    async (): Promise<Partial<TemplateDemoPhotos> | null> => {
+      try {
+        const response = await $fetch<{ ok: true, data: PublicTemplateDemoPayload }>(
+          `/api/v1/public/templates/${encodeURIComponent(slug)}/demo`,
+        )
+        return response.data.photos
+      }
+      catch {
+        // Override tidak tersedia: tetap memakai foto demo statis bawaan.
+        return null
+      }
+    },
+    { default: () => null },
+  )
+
+  if (demoPhotos.value) {
+    applyTemplateDemoPhotos(invitationData.value, demoPhotos.value)
+  }
+
   onMounted(async () => {
-    try {
-      const response = await $fetch<{ ok: true, data: PublicTemplateDemoPayload }>(
-        `/api/v1/public/templates/${encodeURIComponent(slug)}/demo`,
-      )
-      applyTemplateDemoPhotos(invitationData.value, response.data.photos)
-    }
-    catch {
-      // Biarkan foto demo statis bawaan bila override tidak tersedia.
+    await refreshDemoPhotos()
+
+    if (demoPhotos.value) {
+      applyTemplateDemoPhotos(invitationData.value, demoPhotos.value)
     }
   })
 }

@@ -217,6 +217,286 @@
 }
 
 /* --------------------------------------------------------------------------
+   HERO — section pertama setelah cover.
+   Foto pasangan sebagai latar, panel lengkung kaca di tengah berisi crest,
+   monogram script, label, nama script, tanggal, dan panah gulir.
+   Ornamen bunga (kiri atas & kanan bawah) menyusul di atas latar foto.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Yusuf Anggi Script';
+  src: url('/fonts/yusuf-anggi/great-vibes.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.yusuf-anggi {
+  --ya-script: 'Yusuf Anggi Script', 'Great Vibes', 'Brush Script MT', cursive;
+}
+
+.yusuf-anggi .ya-hero {
+  /* Satuan cqw dipakai agar tipografi mengikuti lebar kolom undangan
+     (430px di landscape), bukan lebar viewport. */
+  container-type: inline-size;
+  padding-block: 0;
+  background: var(--ya-cream);
+}
+
+/* Di landscape, Azure Garden Aria memberi padding pada `.az-opening`;
+   hero ini setinggi layar sehingga padding itu harus dinolkan. */
+.yusuf-anggi .az-aria-col .ya-hero {
+  padding-block: 0;
+}
+
+.yusuf-anggi .ya-hero__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: clamp(26px, 7cqw, 44px) clamp(18px, 5cqw, 30px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.yusuf-anggi .ya-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: saturate(0.86) contrast(0.98);
+}
+
+/* Wash krem tipis: foto tetap terlihat seperti referensi, teks tetap terbaca. */
+.yusuf-anggi .ya-hero__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(64% 48% at 50% 44%, rgba(248, 248, 245, 0.34) 0%, rgba(248, 248, 245, 0) 74%),
+    linear-gradient(180deg, rgba(248, 248, 245, 0.3) 0%, rgba(248, 248, 245, 0.1) 46%, rgba(248, 248, 245, 0.5) 100%);
+}
+
+.yusuf-anggi .ya-hero__arch {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(88%, 372px);
+  min-height: min(74svh, 560px);
+  padding: clamp(40px, 11cqw, 66px) clamp(16px, 5.4cqw, 30px) clamp(28px, 7cqw, 44px);
+  border: 1px solid rgba(215, 201, 177, 0.95);
+  border-radius: 50% 50% 26px 26px / 40% 40% 26px 26px;
+  background:
+    radial-gradient(90% 58% at 50% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(248, 248, 245, 0) 72%),
+    rgba(248, 248, 245, 0.44);
+  box-shadow:
+    0 34px 64px -44px rgba(35, 59, 35, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+  text-align: center;
+}
+
+.yusuf-anggi .ya-hero__crest {
+  display: block;
+  width: clamp(58px, 17cqw, 78px);
+  color: rgba(94, 125, 58, 0.42);
+}
+
+.yusuf-anggi .ya-hero__crest svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.yusuf-anggi .ya-hero__monogram {
+  margin-top: clamp(2px, 1cqw, 8px);
+  font-family: var(--ya-script);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 13.5cqw, 4rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .ya-hero__label {
+  margin-top: clamp(8px, 2.4cqw, 14px);
+  font-family: var(--az-font-body);
+  font-size: clamp(9px, 2.3cqw, 10.5px);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ya-forest);
+  opacity: 0.78;
+}
+
+.yusuf-anggi .ya-hero__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.3em;
+  margin-top: clamp(6px, 2cqw, 12px);
+  font-family: var(--ya-script);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 9.4cqw, 2.75rem);
+  line-height: 1.22;
+  color: var(--ya-forest);
+}
+
+/* Great Vibes hanya punya satu gaya; miring sintetis membuat hurufnya pecah. */
+.yusuf-anggi .ya-hero__names em {
+  display: inline-block;
+  font-size: 0.82em;
+  font-style: normal;
+  color: var(--ya-sage-ink);
+}
+
+.yusuf-anggi .ya-hero__date {
+  margin-top: clamp(8px, 2.4cqw, 14px);
+  font-family: var(--az-font-display);
+  font-size: clamp(0.95rem, 4.2cqw, 1.15rem);
+  letter-spacing: 0.04em;
+  color: var(--ya-forest);
+  opacity: 0.84;
+}
+
+.yusuf-anggi .ya-hero__cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 54px;
+  margin-top: clamp(20px, 5.4cqw, 36px);
+  border: 1.4px solid rgba(47, 79, 47, 0.42);
+  border-radius: 999px;
+  background: rgba(248, 248, 245, 0.34);
+  color: var(--ya-forest);
+  transition:
+    background 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease;
+}
+
+.yusuf-anggi .ya-hero__cue svg {
+  width: 16px;
+  height: 16px;
+  animation: ya-hero-cue 2.4s ease-in-out infinite;
+}
+
+.yusuf-anggi .ya-hero__cue:hover,
+.yusuf-anggi .ya-hero__cue:focus-visible {
+  border-color: var(--ya-forest);
+  background: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+@keyframes ya-hero-cue {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.yusuf-anggi .ya-hero__intro {
+  padding-block: clamp(46px, 10cqw, 76px) clamp(40px, 9cqw, 64px);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   HERO — animasi masuk (dipicu class `.ya-hero--entering`, lihat template).
+   Murni fade in (tanpa zoom/geser): latar muncul lebih dulu, baru kartu
+   "The Wedding Of" menyusul dengan tempo yang lebih pelan.
+   Semua state dasar tetap terlihat supaya tanpa animasi (prerender, JS mati,
+   prefers-reduced-motion) hero tidak pernah kosong.
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .ya-hero--entering .ya-hero__photo {
+  animation: ya-hero-fade-in 2400ms ease-out both;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__wash {
+  animation: ya-hero-fade-in 2000ms ease-out 200ms both;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__arch {
+  animation: ya-hero-fade-in 2200ms ease-out 1900ms both;
+}
+
+/* Isi kartu menyusul satu per satu dengan jeda kecil agar tidak muncul serentak. */
+.yusuf-anggi .ya-hero--entering .ya-hero__arch > * {
+  animation: ya-hero-fade-in 1400ms ease-out both;
+}
+
+/* Label & tanggal punya opacity dasar < 1; animasi harus berhenti di nilai
+   itu, bukan di 1, supaya tampilannya sama seperti sebelum ada animasi. */
+.yusuf-anggi .ya-hero__label {
+  --ya-fade-end-opacity: 0.78;
+}
+
+.yusuf-anggi .ya-hero__date {
+  --ya-fade-end-opacity: 0.84;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__crest {
+  animation-delay: 2300ms;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__monogram {
+  animation-delay: 2450ms;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__label {
+  animation-delay: 2600ms;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__names {
+  animation-delay: 2750ms;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__date {
+  animation-delay: 2900ms;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__cue {
+  animation-delay: 3050ms;
+}
+
+@keyframes ya-hero-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: var(--ya-fade-end-opacity, 1);
+  }
+}
+
+/* Reduced motion: matikan animasi SEKALIGUS delay-nya, karena aturan global
+   hanya mengecilkan durasi sehingga `animation-fill-mode: both` masih akan
+   menyembunyikan elemen selama masa delay. */
+@media (prefers-reduced-motion: reduce) {
+  .yusuf-anggi .ya-hero--entering .ya-hero__photo,
+  .yusuf-anggi .ya-hero--entering .ya-hero__wash,
+  .yusuf-anggi .ya-hero--entering .ya-hero__arch,
+  .yusuf-anggi .ya-hero--entering .ya-hero__arch > * {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
    TIPOGRAFI & AKSEN
    -------------------------------------------------------------------------- */
 

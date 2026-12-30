@@ -46,24 +46,72 @@
       <!-- KANAN — kolom selebar HP berisi seluruh alur undangan. -->
       <div class="az-aria-col">
         <main :inert="phase !== 'opened' ? true : undefined" class="az-aria-main" aria-label="Undangan pernikahan">
-          <!-- OPENING ------------------------------------------------------- -->
-          <section id="az-opening" class="az-opening" tabindex="-1" aria-labelledby="az-opening-title">
-            <div class="az-container">
-              <p class="az-opening__label" data-az-reveal style="--az-i: 1">
-                {{ data.invitationLabel || 'The Wedding Of' }}
-              </p>
-              <h1 id="az-opening-title" class="az-heading" data-az-reveal style="--az-i: 2">
-                {{ data.couple.person1.shortName || data.couple.person1.name }}
-                <em>&amp;</em>
-                {{ data.couple.person2.shortName || data.couple.person2.name }}
-              </h1>
-              <p v-if="data.greeting" class="az-opening__greeting" data-az-reveal style="--az-i: 3">
+          <!-- HERO (OPENING) ------------------------------------------------- -->
+          <section
+            id="az-opening"
+            class="az-opening ya-hero"
+            :class="{ 'ya-hero--entering': phase !== 'initial' }"
+            tabindex="-1"
+            aria-labelledby="az-opening-title"
+          >
+            <div class="ya-hero__stage">
+              <img
+                v-if="heroPhoto"
+                class="ya-hero__photo"
+                :src="heroPhoto"
+                alt=""
+                aria-hidden="true"
+                width="900"
+                height="1573"
+                fetchpriority="high"
+                decoding="async"
+              >
+              <span class="ya-hero__wash" aria-hidden="true" />
+
+              <!-- Ornamen bunga (sudut kiri atas & kanan bawah) menyusul di sini. -->
+              <!-- Tanpa `data-az-reveal`: kartu ini punya koreografi sendiri
+                   (fade in setelah latar muncul), lihat `yusuf-anggi.css`. -->
+              <div class="ya-hero__arch">
+                <span class="ya-hero__crest" aria-hidden="true">
+                  <svg viewBox="0 0 120 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                    <path d="M6 48V30a54 54 0 0 1 108 0v18" />
+                    <path d="M16 48V31a44 44 0 0 1 88 0v17" opacity=".5" />
+                    <path d="M60 6c0 6 5 8 5 13a5 5 0 0 1-10 0c0-5 5-7 5-13Z" />
+                    <path d="M38 16c-7 4-11 10-13 17" opacity=".55" />
+                    <path d="M82 16c7 4 11 10 13 17" opacity=".55" />
+                  </svg>
+                </span>
+
+                <p class="ya-hero__monogram" aria-hidden="true">{{ view.couple.initials }}</p>
+
+                <p class="ya-hero__label">
+                  {{ data.invitationLabel || 'The Wedding Of' }}
+                </p>
+
+                <h1 id="az-opening-title" class="ya-hero__names">
+                  <span>{{ data.couple.person1.shortName || data.couple.person1.name }}</span>
+                  <em>&amp;</em>
+                  <span>{{ data.couple.person2.shortName || data.couple.person2.name }}</span>
+                </h1>
+
+                <p v-if="data.dateLabel" class="ya-hero__date">{{ data.dateLabel }}</p>
+
+                <a :href="cueHref" class="ya-hero__cue" aria-label="Gulir ke bagian berikutnya">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div v-if="heroIntroVisible" id="az-hero-intro" class="az-container ya-hero__intro">
+              <p v-if="data.greeting" class="az-opening__greeting" data-az-reveal>
                 {{ data.greeting }}
               </p>
-              <div v-if="data.opening.length" class="az-opening__body" data-az-reveal style="--az-i: 4">
+              <div v-if="data.opening.length" class="az-opening__body" data-az-reveal style="--az-i: 1">
                 <p v-for="(line, i) in data.opening" :key="i">{{ line }}</p>
               </div>
-              <blockquote v-if="data.verse?.text" class="az-opening__verse" data-az-reveal style="--az-i: 5">
+              <blockquote v-if="data.verse?.text" class="az-opening__verse" data-az-reveal style="--az-i: 2">
                 <p>“{{ data.verse.text }}”</p>
                 <cite v-if="data.verse.source">{{ data.verse.source }}</cite>
               </blockquote>
@@ -497,6 +545,29 @@ const guestName = computed(() => guestFromQuery(route.query.to ?? route.query.ke
  */
 const rsvpSlug = computed(() => String(route.params.slug ?? ''))
 const view = computed(() => buildAzureGardenViewModel(props.data))
+
+/**
+ * Latar hero: foto yang diatur admin (`heroImage`) bila ada; bila kosong
+ * memakai ilustrasi taman klasik bawaan template di `public/images/...`.
+ * Dengan begitu admin cukup mengunggah "Foto background hero" untuk
+ * menggantinya, tanpa mengubah kode.
+ */
+const DEFAULT_HERO_BG = '/images/templates/yusuf-anggi/hero-bg.webp'
+
+const heroPhoto = computed(() => props.data.heroImage?.trim() || DEFAULT_HERO_BG)
+
+/** Bagian sambutan (greeting, pembuka, ayat) hanya dirender bila ada isinya. */
+const heroIntroVisible = computed(() => Boolean(
+  props.data.greeting
+  || props.data.opening?.length
+  || props.data.verse?.text,
+))
+
+/**
+ * Panah di dasar hero menggulir ke sambutan; bila sambutan kosong, langsung
+ * ke section mempelai agar panah tidak pernah menjadi tautan mati.
+ */
+const cueHref = computed(() => (heroIntroVisible.value ? '#az-hero-intro' : '#az-couple'))
 const countdown = useCountdown(props.data.countdownTo || '')
 const { days, hours, minutes, seconds, passed, ready } = countdown
 const reduceMotion = ref(false)

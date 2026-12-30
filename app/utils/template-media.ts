@@ -45,8 +45,9 @@ const CAPABILITIES: Record<TemplateComponentName, TemplateMediaCapabilities> = {
   // Azure Garden: opening teks + ornamen (tanpa hero bg foto), story foto, galeri, closing.
   'azure-garden': { leftCoverImage: false, heroBackground: false, closingImage: true, storyPhotos: true, gallery: true },
   'azure-garden-aria': { leftCoverImage: false, heroBackground: false, closingImage: true, storyPhotos: true, gallery: true },
-  // Yusuf & Anggi: panel kiri opening memakai foto (leftCoverImage), tanpa hero bg.
-  'yusuf-anggi': { leftCoverImage: true, heroBackground: false, closingImage: true, storyPhotos: true, gallery: true },
+  // Yusuf & Anggi: panel kiri opening memakai foto (leftCoverImage) dan hero
+  // memakai foto latar (heroImage, fallback coverImage).
+  'yusuf-anggi': { leftCoverImage: true, heroBackground: true, closingImage: true, storyPhotos: true, gallery: true },
   // Noir Gold: cover + band foto (heroSlides), story foto, galeri, closing.
   'noir-gold': { leftCoverImage: false, heroBackground: true, closingImage: true, storyPhotos: true, gallery: true },
   // Ciela: hero foto (heroSlides), story foto, galeri, closing.
