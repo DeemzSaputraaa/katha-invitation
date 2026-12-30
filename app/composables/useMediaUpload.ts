@@ -207,41 +207,48 @@ export function useMediaUpload() {
     if (intent.upload.mode === 'presigned-put') {
       // Upload langsung ke R2: TIDAK memakai cookie/CSRF aplikasi, hanya
       // header yang ikut ditandatangani (content-type).
-      if (input.onProgress) {
-        const result = await sendWithProgress({
-          url: intent.upload.url,
-          method: 'PUT',
-          headers: intent.upload.headers,
-          body: file,
-          onProgress: input.onProgress,
-        })
+      let uploaded = false
 
-        if (!result.ok) {
-          throw new Error(
-            result.status === 403
-              ? 'Tautan upload kedaluwarsa atau tidak sah. Silakan unggah ulang.'
-              : `Upload ke storage gagal (${result.status}).`,
-          )
+      try {
+        if (input.onProgress) {
+          const result = await sendWithProgress({
+            url: intent.upload.url,
+            method: 'PUT',
+            headers: intent.upload.headers,
+            body: file,
+            onProgress: input.onProgress,
+          })
+
+          uploaded = result.ok
+        }
+        else {
+          const putResponse = await fetch(intent.upload.url, {
+            method: 'PUT',
+            headers: intent.upload.headers,
+            body: file,
+          })
+
+          uploaded = putResponse.ok
         }
       }
-      else {
-        const putResponse = await fetch(intent.upload.url, {
-          method: 'PUT',
-          headers: intent.upload.headers,
-          body: file,
-        })
-
-        if (!putResponse.ok) {
-          throw new Error(
-            putResponse.status === 403
-              ? 'Tautan upload kedaluwarsa atau tidak sah. Silakan unggah ulang.'
-              : `Upload ke storage gagal (${putResponse.status}).`,
-          )
-        }
+      catch {
+        // Gagal jaringan/CORS (mis. bucket R2 belum punya aturan CORS untuk
+        // origin admin): `uploaded` tetap false, unggah lewat origin aplikasi
+        // di bawah.
       }
 
-      // Server memverifikasi objek nyata sebelum metadata boleh dipakai.
-      return await commit(intent.id)
+      if (uploaded) {
+        // Server memverifikasi objek nyata sebelum metadata boleh dipakai.
+        return await commit(intent.id)
+      }
+
+      // Fallback same-origin: server yang menulis byte ke R2. Tidak butuh CORS
+      // bucket dan tetap tervalidasi (MIME, magic bytes, ukuran, checksum).
+      return await uploadDirectProxy({
+        file,
+        invitationId: input.invitationId,
+        onProgress: input.onProgress,
+      })
     }
 
     // Mode dev/filesystem: browser mengirim file ke server, server yang

@@ -20,7 +20,8 @@
     "db:seed": "node scripts/seed.mjs",
     "staff:create": "node scripts/create-staff.mjs",
     "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "media:migrate-r2": "node scripts/migrate-media-to-r2.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

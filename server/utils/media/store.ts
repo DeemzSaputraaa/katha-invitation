@@ -105,7 +105,7 @@ export interface ResolvedMediaConfig {
  * `MEDIA_DRIVER`/`NUXT_MEDIA_DRIVER`:
  * - `filesystem` → selalu lokal (berguna untuk dev tanpa R2);
  * - `r2` → wajib R2; error jelas bila kredensial/binding belum diisi;
- * - `auto`/kosong → R2 bila binding + kredensial tersedia, jika tidak filesystem.
+ * - `auto`/kosong → R2 bila binding atau kredensial S3 R2 tersedia, jika tidak filesystem.
  */
 export function resolveMediaConfig(event?: H3Event | null): ResolvedMediaConfig {
   const config = readMediaRuntimeConfig()
@@ -153,7 +153,9 @@ export function resolveMediaConfig(event?: H3Event | null): ResolvedMediaConfig 
     driver = 'r2'
   }
   else {
-    driver = presignReady && bucket ? 'r2' : 'filesystem'
+    // Kredensial S3 R2 saja sudah cukup: operasi baca/tulis memakai binding
+    // bila tersedia, atau fallback S3 API bila binding tidak terpasang.
+    driver = presignReady || bucket ? 'r2' : 'filesystem'
   }
 
   const uploadDir = envValue('MEDIA_UPLOAD_DIR', 'NUXT_MEDIA_UPLOAD_DIR')

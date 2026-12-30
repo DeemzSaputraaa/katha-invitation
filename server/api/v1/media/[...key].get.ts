@@ -36,8 +36,16 @@ export default defineEventHandler(async (event) => {
   }
 
   const asset = await findPublicMediaAsset(storageKey)
-  const store = getMediaStoreForDriver(asset?.storageDriver ?? null, event)
-  const file = await store.readObject(storageKey)
+  let store = getMediaStoreForDriver(asset?.storageDriver ?? null, event)
+  let file = await store.readObject(storageKey)
+
+  // Aset lama yang tercatat `filesystem` (diunggah saat development) tidak
+  // punya file di disk Worker production. Setelah objeknya dipindahkan ke R2,
+  // baca lewat R2 agar URL lama tetap hidup walau metadata belum diperbarui.
+  if (!file && store.driver === 'filesystem') {
+    store = getMediaStoreForDriver('r2', event)
+    file = await store.readObject(storageKey)
+  }
 
   if (!file) {
     setResponseStatus(event, 404)

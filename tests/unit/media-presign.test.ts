@@ -188,13 +188,145 @@ describe('presigned upload R2', () => {
     expect(await store.readObject('../secret.jpg')).toBeNull()
   })
 
-  it('tidak crash bila binding bucket belum tersedia', async () => {
-    const store = createR2MediaStore({ ...DUMMY, bucket: null })
+  it('tidak crash bila binding bucket belum tersedia dan objek tidak ada di S3', async () => {
+    const store = createR2MediaStore({
+      ...DUMMY,
+      bucket: null,
+      fetch: async () => new Response(null, { status: 404 }),
+    })
 
     expect(await store.headObject('2026/12/123e4567-e89b-12d3-a456-426614174000.png')).toBeNull()
     expect(await store.readObject('2026/12/123e4567-e89b-12d3-a456-426614174000.png')).toBeNull()
     await expect(
       store.deleteObject('2026/12/123e4567-e89b-12d3-a456-426614174000.png'),
     ).resolves.toBeUndefined()
+  })
+})
+
+describe('fallback S3 API R2 saat binding tidak tersedia', () => {
+  const key = '2026/12/123e4567-e89b-12d3-a456-426614174000.png'
+
+  function createS3Fetch() {
+    const requests: Array<{
+      url: string
+      method: string
+      authorization: string | null
+      range: string | null
+    }> = []
+    const objects = new Map<string, { bytes: Uint8Array, contentType: string }>()
+
+    const fetchImpl: typeof fetch = async (input) => {
+      const request = input as Request
+      const url = new URL(request.url)
+      const objectKey = decodeURIComponent(url.pathname.replace(/^\/[^/]+\//, ''))
+      const method = request.method.toUpperCase()
+
+      requests.push({
+        url: url.toString(),
+        method,
+        authorization: request.headers.get('authorization'),
+        range: request.headers.get('range'),
+      })
+
+      if (method === 'PUT') {
+        const bytes = new Uint8Array(await request.arrayBuffer())
+        objects.set(objectKey, {
+          bytes,
+          contentType: request.headers.get('content-type') ?? 'application/octet-stream',
+        })
+        return new Response(null, { status: 200 })
+      }
+
+      const object = objects.get(objectKey)
+
+      if (!object) {
+        return new Response(null, { status: 404 })
+      }
+
+      if (method === 'HEAD') {
+        return new Response(null, {
+          status: 200,
+          headers: {
+            'content-type': object.contentType,
+            'content-length': String(object.bytes.byteLength),
+          },
+        })
+      }
+
+      if (method === 'DELETE') {
+        objects.delete(objectKey)
+        return new Response(null, { status: 204 })
+      }
+
+      const range = request.headers.get('range')
+      const match = range ? /^bytes=(\d+)-(\d*)$/.exec(range) : null
+
+      if (match) {
+        const start = Number(match[1])
+        const end = match[2] ? Number(match[2]) : object.bytes.byteLength - 1
+        const slice = object.bytes.subarray(start, end + 1)
+        return new Response(slice, {
+          status: 206,
+          headers: {
+            'content-type': object.contentType,
+            'content-length': String(slice.byteLength),
+            'content-range': `bytes ${start}-${end}/${object.bytes.byteLength}`,
+          },
+        })
+      }
+
+      return new Response(object.bytes, {
+        status: 200,
+        headers: {
+          'content-type': object.contentType,
+          'content-length': String(object.bytes.byteLength),
+        },
+      })
+    }
+
+    return { fetchImpl, requests, objects }
+  }
+
+  it('menulis, membaca, membaca range, dan menghapus lewat S3 API bertanda tangan', async () => {
+    const { fetchImpl, requests } = createS3Fetch()
+    const store = createR2MediaStore({ ...DUMMY, bucket: null, fetch: fetchImpl })
+    const bytes = new Uint8Array([10, 20, 30, 40, 50])
+
+    await store.putObject({ storageKey: key, body: bytes, contentType: 'image/png' })
+
+    expect(await store.headObject(key)).toEqual({ sizeBytes: 5, contentType: 'image/png' })
+
+    const full = await store.readObject(key)
+    expect(full).not.toBeNull()
+    expect(full?.sizeBytes).toBe(5)
+    expect(full?.contentType).toBe('image/png')
+    expect(new Uint8Array(await new Response(full!.body as ReadableStream).arrayBuffer()))
+      .toEqual(bytes)
+
+    const ranged = await store.readObject(key, { offset: 1, length: 2 })
+    expect(ranged?.sizeBytes).toBe(5)
+    expect(ranged?.range).toEqual({ offset: 1, length: 2 })
+    expect(new Uint8Array(await new Response(ranged!.body as ReadableStream).arrayBuffer()))
+      .toEqual(new Uint8Array([20, 30]))
+
+    await store.deleteObject(key)
+    expect(await store.headObject(key)).toBeNull()
+
+    // Semua request memakai endpoint S3 R2 bucket yang dikonfigurasi dan
+    // membawa header Authorization SigV4.
+    expect(requests.map(request => request.method)).toEqual(['PUT', 'HEAD', 'GET', 'GET', 'DELETE', 'HEAD'])
+    expect(requests[0]?.url).toBe(`https://${DUMMY.accountId}.r2.cloudflarestorage.com/${DUMMY.bucketName}/${key}`)
+    expect(requests[0]?.authorization).toContain('AWS4-HMAC-SHA256')
+    expect(requests[3]?.range).toBe('bytes=1-2')
+  })
+
+  it('mengabaikan key tidak aman tanpa memanggil S3', async () => {
+    const { fetchImpl, requests } = createS3Fetch()
+    const store = createR2MediaStore({ ...DUMMY, bucket: null, fetch: fetchImpl })
+
+    expect(await store.readObject('../../etc/passwd')).toBeNull()
+    await store.deleteObject('../../etc/passwd')
+
+    expect(requests).toEqual([])
   })
 })
