@@ -68,10 +68,51 @@
               >
               <span class="ya-hero__wash" aria-hidden="true" />
 
-              <!-- Ornamen bunga (sudut kiri atas & kanan bawah) menyusul di sini. -->
+              <!-- Ornamen bunga: satu komposisi di sisi KANAN, lalu sisi kiri
+                   memakai daftar yang sama dan dicerminkan (scaleX(-1)).
+                   Layer ini berada di ATAS kartu (z-index 3). -->
+              <div class="ya-hero__florals" aria-hidden="true">
+                <div
+                  v-for="side in ['right', 'left']"
+                  :key="side"
+                  class="ya-hero__florals-side"
+                  :class="`ya-hero__florals-side--${side}`"
+                >
+                  <img
+                    v-for="(floral, index) in heroFlorals"
+                    :key="`${floral.src}-${index}`"
+                    class="ya-hero__floral"
+                    :class="`ya-hero__floral--${floral.swayKind}`"
+                    :src="floral.src"
+                    :style="floral.style"
+                    alt=""
+                    width="1080"
+                    height="1080"
+                    loading="eager"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+
               <!-- Tanpa `data-az-reveal`: kartu ini punya koreografi sendiri
                    (fade in setelah latar muncul), lihat `yusuf-anggi.css`. -->
               <div class="ya-hero__arch">
+                <!-- Garis tepi kartu: digambar dengan animasi stroke-dashoffset
+                     sehingga tepinya seperti ditarik mengelilingi kartu. -->
+                <svg
+                  class="ya-hero__arch-line"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    pathLength="100"
+                    vector-effect="non-scaling-stroke"
+                    d="M0 40A50 40 0 0 1 100 40V95.4A7 4.6 0 0 1 93 100H7A7 4.6 0 0 1 0 95.4Z"
+                  />
+                </svg>
+
                 <span class="ya-hero__crest" aria-hidden="true">
                   <svg viewBox="0 0 120 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
                     <path d="M6 48V30a54 54 0 0 1 108 0v18" />
@@ -506,6 +547,7 @@
 <script setup lang="ts">
 import type { InvitationData } from '~/types/invitation'
 import { buildAzureGardenViewModel, guestFromQuery } from '~/utils/azure-garden'
+import { yusufAnggiFlorals } from '~/data/yusuf-anggi-florals'
 import { useCountdown } from '~/composables/useCountdown'
 import { useAzureReveal } from '~/composables/useAzureReveal'
 import InvitationOpening from '../sections/InvitationOpening.vue'
@@ -555,6 +597,35 @@ const view = computed(() => buildAzureGardenViewModel(props.data))
 const DEFAULT_HERO_BG = '/images/templates/yusuf-anggi/hero-bg.webp'
 
 const heroPhoto = computed(() => props.data.heroImage?.trim() || DEFAULT_HERO_BG)
+
+/**
+ * Ornamen bunga hero. Satu daftar dipakai untuk sisi kanan (apa adanya) dan
+ * sisi kiri (dicerminkan lewat CSS), jadi komposisinya otomatis simetris.
+ *
+ * Tiap bunga membawa variabel goyang sendiri (`--ya-floral-sway-*`) supaya
+ * gerakannya tidak seragam: amplitudo, durasi, dan fasenya berbeda-beda.
+ */
+const heroFlorals = yusufAnggiFlorals.map((floral, index) => {
+  const sway = floral.sway
+  const kind = sway?.kind ?? 'sway'
+  return {
+    src: floral.src,
+    swayKind: kind,
+    style: {
+      '--ya-floral-right': `${floral.right}%`,
+      '--ya-floral-bottom': `${floral.bottom}%`,
+      '--ya-floral-w': `${floral.w}%`,
+      '--ya-floral-alpha': String(floral.opacity ?? 1),
+      '--ya-floral-z': String(floral.z ?? 0),
+      '--ya-floral-tilt': `${floral.tilt ?? 0}deg`,
+      '--ya-floral-sway-deg': `${sway?.deg ?? 1.5}deg`,
+      '--ya-floral-sway-dur': `${sway?.dur ?? 6}s`,
+      '--ya-floral-sway-delay': `${sway?.delay ?? -index * 0.7}s`,
+      // Geser horizontal untuk gerakan `drift`, diturunkan dari amplitudonya.
+      '--ya-floral-sway-x': `${((sway?.deg ?? 1.5) * 2.6).toFixed(1)}px`,
+    },
+  }
+})
 
 /** Bagian sambutan (greeting, pembuka, ayat) hanya dirender bila ada isinya. */
 const heroIntroVisible = computed(() => Boolean(

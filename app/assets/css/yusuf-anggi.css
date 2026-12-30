@@ -282,6 +282,114 @@
     linear-gradient(180deg, rgba(248, 248, 245, 0.3) 0%, rgba(248, 248, 245, 0.1) 46%, rgba(248, 248, 245, 0.5) 100%);
 }
 
+/* Ornamen bunga di ATAS kartu (z-index 3). Satu komposisi digambar di sisi
+   kanan, lalu sisi kiri memakai daftar yang sama dan dicerminkan, sehingga
+   hasilnya simetris kiri-kanan. */
+.yusuf-anggi .ya-hero__florals {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.yusuf-anggi .ya-hero__florals-side {
+  position: absolute;
+  inset: 0;
+}
+
+/* Cermin horizontal untuk sisi kiri. */
+.yusuf-anggi .ya-hero__florals-side--left {
+  transform: scaleX(-1);
+}
+
+/* Tambatan BAWAH + KANAN: konten tiap kanvas bunga menempel tepi bawah dan
+   sisi kanan kanvas, jadi `bottom: 0` + `right: 0` membuat semuanya rata di
+   dasar hero dan pas di tepi kanan tanpa terpotong. Sisi kiri memakai daftar
+   yang sama dengan `scaleX(-1)`, sehingga `right` otomatis menjadi tepi kiri.
+
+   `transform-origin` diletakkan sedikit DI BAWAH tepi bawah: pivot di luar
+   kanvas membuat pangkal bunga hampir tidak bergeser vertikal (hanya bergeser
+   horizontal sepersekian piksel), sementara bagian atasnya meliuk — jadi
+   bunganya tetap rata di dasar hero saat bergoyang. */
+.yusuf-anggi .ya-hero__floral {
+  position: absolute;
+  right: var(--ya-floral-right, 0%);
+  bottom: var(--ya-floral-bottom, 0%);
+  z-index: var(--ya-floral-z, 0);
+  display: block;
+  width: var(--ya-floral-w, 50%);
+  max-width: none;
+  height: auto;
+  opacity: var(--ya-floral-alpha, 1);
+  transform: rotate(var(--ya-floral-tilt, 0deg));
+  transform-origin: 50% calc(100% + 18px);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* --------------------------------------------------------------------------
+   Goyangan bunga (ditiup angin). Tiap bunga punya sudut tumbuh (`tilt`),
+   amplitudo, durasi, dan fase sendiri lewat variabel dari manifest, dan tiga
+   bentuk gerak berbeda dipilih per bunga supaya tidak ada yang bergerak
+   serempak:
+     - sway  : ayunan kiri-kanan murni (paling pelan)
+     - nod   : ayunan dengan jeda di satu sisi, seperti mengangguk
+     - drift : ayunan + geser horizontal halus
+   Sudut tumbuh (`--ya-floral-tilt`) selalu DIJUMLAHKAN dengan ayunan, karena
+   keyframes memakai `transform` yang akan menimpa rotasi statis kalau tidak
+   disertakan. Tidak ada yang memakai translateY, jadi tepi bawah bunga tetap
+   rata di dasar hero sepanjang animasi.
+   -------------------------------------------------------------------------- */
+
+.yusuf-anggi .ya-hero__floral--sway {
+  animation: ya-floral-sway var(--ya-floral-sway-dur, 6s) ease-in-out var(--ya-floral-sway-delay, 0s) infinite alternate;
+}
+
+.yusuf-anggi .ya-hero__floral--nod {
+  animation: ya-floral-nod var(--ya-floral-sway-dur, 6s) cubic-bezier(0.37, 0, 0.63, 1) var(--ya-floral-sway-delay, 0s) infinite;
+}
+
+.yusuf-anggi .ya-hero__floral--drift {
+  animation: ya-floral-drift var(--ya-floral-sway-dur, 6s) ease-in-out var(--ya-floral-sway-delay, 0s) infinite alternate;
+}
+
+@keyframes ya-floral-sway {
+  from {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) - var(--ya-floral-sway-deg, 1.5deg)));
+  }
+
+  to {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) + var(--ya-floral-sway-deg, 1.5deg)));
+  }
+}
+
+@keyframes ya-floral-nod {
+  0%,
+  100% {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) - var(--ya-floral-sway-deg, 1.5deg)));
+  }
+
+  38% {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) + var(--ya-floral-sway-deg, 1.5deg)));
+  }
+
+  /* Jeda kecil di sisi kanan sebelum kembali mengangguk ke kiri. */
+  58% {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) + var(--ya-floral-sway-deg, 1.5deg) * 0.86));
+  }
+}
+
+@keyframes ya-floral-drift {
+  from {
+    transform: translateX(calc(var(--ya-floral-sway-x, 4px) * -1)) rotate(calc(var(--ya-floral-tilt, 0deg) - var(--ya-floral-sway-deg, 1.5deg)));
+  }
+
+  to {
+    transform: translateX(var(--ya-floral-sway-x, 4px)) rotate(calc(var(--ya-floral-tilt, 0deg) + var(--ya-floral-sway-deg, 1.5deg)));
+  }
+}
+
 .yusuf-anggi .ya-hero__arch {
   position: relative;
   z-index: 2;
@@ -292,8 +400,22 @@
   width: min(88%, 372px);
   min-height: min(74svh, 560px);
   padding: clamp(40px, 11cqw, 66px) clamp(16px, 5.4cqw, 30px) clamp(28px, 7cqw, 44px);
-  border: 1px solid rgba(215, 201, 177, 0.95);
-  border-radius: 50% 50% 26px 26px / 40% 40% 26px 26px;
+  /* Tanpa `border`: tepi kartu digambar oleh `.ya-hero__arch-line` supaya
+     bisa dianimasikan seperti ditarik mengelilingi kartu. Nilai radius di
+     sini harus sama dengan bentuk path SVG-nya (persentase agar ikut skala
+     di semua ukuran layar). */
+  border-radius: 50% 50% 7% 7% / 40% 40% 4.6% 4.6%;
+  text-align: center;
+}
+
+/* Badan kartu kaca dipisah ke pseudo-element agar bisa memudar sendiri tanpa
+   mengikut sertakan garis tepi SVG yang harus tetap tegas saat "digambar". */
+.yusuf-anggi .ya-hero__arch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background:
     radial-gradient(90% 58% at 50% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(248, 248, 245, 0) 72%),
     rgba(248, 248, 245, 0.44);
@@ -302,7 +424,31 @@
     inset 0 0 0 1px rgba(255, 255, 255, 0.5);
   -webkit-backdrop-filter: blur(2.5px);
   backdrop-filter: blur(2.5px);
-  text-align: center;
+}
+
+/* Garis tepi kartu (menggantikan border). `pathLength="100"` di SVG membuat
+   panjang garis dinormalkan ke 100, jadi animasi dash tidak bergantung pada
+   ukuran kartu. */
+.yusuf-anggi .ya-hero__arch-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* Sedikit lebih pekat dari border sebelumnya supaya proses "menggaris"
+     terbaca jelas di atas kartu kaca. */
+  color: rgba(196, 174, 134, 0.95);
+  pointer-events: none;
+}
+
+.yusuf-anggi .ya-hero__arch-line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
 }
 
 .yusuf-anggi .ya-hero__crest {
@@ -431,13 +577,39 @@
   animation: ya-hero-fade-in 2000ms ease-out 200ms both;
 }
 
-.yusuf-anggi .ya-hero--entering .ya-hero__arch {
-  animation: ya-hero-fade-in 2200ms ease-out 1900ms both;
+/* Bunga menyusul setelah kartu selesai digaris, jadi tidak berebut perhatian
+   dengan proses "menggaris" tepi kartu. */
+.yusuf-anggi .ya-hero--entering .ya-hero__florals {
+  animation: ya-hero-fade-in 2400ms ease-out 3400ms both;
 }
 
-/* Isi kartu menyusul satu per satu dengan jeda kecil agar tidak muncul serentak. */
-.yusuf-anggi .ya-hero--entering .ya-hero__arch > * {
-  animation: ya-hero-fade-in 1400ms ease-out both;
+/* Kartu: badan kartu (kaca) memudar masuk, sementara garis tepinya
+   "digambar" mengelilingi kartu (stroke-dashoffset 100 → 0). Karena garis
+   tepi tidak ikut memudar, proses menggarisnya terlihat tegas. */
+.yusuf-anggi .ya-hero--entering .ya-hero__arch::before {
+  animation: ya-hero-fade-in 1900ms ease-out 1700ms both;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__arch-line path {
+  animation: ya-hero-arch-draw 1900ms cubic-bezier(0.65, 0, 0.35, 1) 1700ms both;
+}
+
+@keyframes ya-hero-arch-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Isi kartu muncul satu per satu SETELAH garis tepi selesai digambar.
+   `:where()` dipakai agar spesifisitasnya tetap 0,3,0 — kalau memakai
+   `:not(.ya-hero__arch-line)` langsung, aturan ini akan menimpa
+   `animation-delay` per elemen di bawah (spesifisitas lebih tinggi). */
+.yusuf-anggi .ya-hero--entering .ya-hero__arch > :where(:not(.ya-hero__arch-line)) {
+  animation: ya-hero-fade-in 1100ms ease-out both;
 }
 
 /* Label & tanggal punya opacity dasar < 1; animasi harus berhenti di nilai
@@ -451,27 +623,27 @@
 }
 
 .yusuf-anggi .ya-hero--entering .ya-hero__crest {
-  animation-delay: 2300ms;
+  animation-delay: 3600ms;
 }
 
 .yusuf-anggi .ya-hero--entering .ya-hero__monogram {
-  animation-delay: 2450ms;
+  animation-delay: 3750ms;
 }
 
 .yusuf-anggi .ya-hero--entering .ya-hero__label {
-  animation-delay: 2600ms;
+  animation-delay: 3900ms;
 }
 
 .yusuf-anggi .ya-hero--entering .ya-hero__names {
-  animation-delay: 2750ms;
+  animation-delay: 4050ms;
 }
 
 .yusuf-anggi .ya-hero--entering .ya-hero__date {
-  animation-delay: 2900ms;
+  animation-delay: 4200ms;
 }
 
 .yusuf-anggi .ya-hero--entering .ya-hero__cue {
-  animation-delay: 3050ms;
+  animation-delay: 4350ms;
 }
 
 @keyframes ya-hero-fade-in {
@@ -490,8 +662,16 @@
 @media (prefers-reduced-motion: reduce) {
   .yusuf-anggi .ya-hero--entering .ya-hero__photo,
   .yusuf-anggi .ya-hero--entering .ya-hero__wash,
-  .yusuf-anggi .ya-hero--entering .ya-hero__arch,
-  .yusuf-anggi .ya-hero--entering .ya-hero__arch > * {
+  .yusuf-anggi .ya-hero--entering .ya-hero__florals,
+  .yusuf-anggi .ya-hero--entering .ya-hero__arch::before,
+  .yusuf-anggi .ya-hero--entering .ya-hero__arch-line path,
+  .yusuf-anggi .ya-hero--entering .ya-hero__arch > :where(:not(.ya-hero__arch-line)) {
+    animation: none !important;
+  }
+
+  /* Goyangan bunga juga dimatikan total (bukan hanya dipercepat), supaya
+     tidak ada lompatan ke sudut miring saat animasi dipaksa selesai. */
+  .yusuf-anggi .ya-hero__floral {
     animation: none !important;
   }
 }
