@@ -141,6 +141,13 @@
   background: var(--ya-forest-deep);
 }
 
+/* Latar solid di balik foto cover opening. Menutup hero di belakangnya saat
+   foto cover belum/tidak termuat (mis. URL media 404), sehingga teks cover
+   tidak menumpuk dengan isi hero. */
+.yusuf-anggi .ya-cover-backdrop {
+  background: var(--ya-forest-deep);
+}
+
 .yusuf-anggi .az-aria-cover-overlay {
   background:
     linear-gradient(180deg, rgba(35, 59, 35, 0.84) 0%, rgba(47, 79, 47, 0.5) 38%, rgba(35, 59, 35, 0.92) 100%),
@@ -559,6 +566,42 @@
 .yusuf-anggi .ya-hero__intro {
   padding-block: clamp(46px, 10cqw, 76px) clamp(40px, 9cqw, 64px);
   text-align: center;
+}
+
+/* Mobile portrait: hero dibuat lebih ringkas. Sebelumnya kartu lengkung
+   memenuhi hampir seluruh layar (tinggi 560px, lebar 88%), sehingga terasa
+   kebesaran dan bagian setelah hero tidak pernah terlihat. Di sini tinggi
+   hero dibatasi, kartu & tipografinya mengecil, sementara komposisi bunga
+   tetap rata di dasar hero. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .yusuf-anggi .ya-hero__stage {
+    min-height: min(86svh, 780px);
+    padding-block: clamp(20px, 5.6cqw, 32px);
+  }
+
+  .yusuf-anggi .ya-hero__arch {
+    width: min(82%, 336px);
+    min-height: min(58svh, 468px);
+    padding: clamp(32px, 9.4cqw, 50px) clamp(14px, 4.4cqw, 24px) clamp(22px, 5.4cqw, 34px);
+  }
+
+  .yusuf-anggi .ya-hero__crest {
+    width: clamp(50px, 14.5cqw, 66px);
+  }
+
+  .yusuf-anggi .ya-hero__monogram {
+    font-size: clamp(2.4rem, 12cqw, 3.4rem);
+  }
+
+  .yusuf-anggi .ya-hero__names {
+    font-size: clamp(1.75rem, 8.8cqw, 2.5rem);
+  }
+
+  .yusuf-anggi .ya-hero__cue {
+    width: 30px;
+    height: 50px;
+    margin-top: clamp(16px, 4.4cqw, 28px);
+  }
 }
 
 /* --------------------------------------------------------------------------

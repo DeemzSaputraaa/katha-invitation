@@ -28,10 +28,13 @@
         :class="leaving ? '-translate-y-full' : 'translate-y-0'"
       >
         <img
-          :src="visual"
+          v-if="currentVisual"
+          ref="visualEl"
+          :src="currentVisual"
           :alt="visualAlt"
           fetchpriority="high"
           class="absolute inset-0 h-full w-full object-cover"
+          @error="handleVisualError"
         >
         <div class="absolute inset-0" :class="overlayClass" aria-hidden="true" />
         <div
@@ -75,11 +78,17 @@
 <script setup lang="ts">
 import type { InvitationData } from '~/types/invitation'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     data: InvitationData
     /** Visual utama panel kanan (foto/placeholder). */
     visual: string
+    /**
+     * Visual cadangan bila `visual` kosong atau gagal dimuat (mis. URL media
+     * yang sudah tidak tersedia). Tanpa cadangan panel memakai latar solid
+     * dari `backdropClass`, jadi isi undangan di belakang cover tidak tembus.
+     */
+    fallbackVisual?: string
     visualAlt?: string
     accent?: string
     backdropClass?: string
@@ -95,6 +104,7 @@ withDefaults(
     leaving?: boolean
   }>(),
   {
+    fallbackVisual: '',
     visualAlt: 'Foto pasangan mempelai',
     accent: '#A4834F',
     backdropClass: 'bg-white',
@@ -113,4 +123,40 @@ withDefaults(
 defineEmits<{
   open: []
 }>()
+
+const currentVisual = ref(props.visual?.trim() || props.fallbackVisual || '')
+const triedFallback = ref(false)
+const visualEl = ref<HTMLImageElement | null>(null)
+
+onMounted(() => {
+  // Gambar SSR bisa sudah gagal dimuat sebelum hidrasi memasang listener
+  // `error`, jadi periksa sekali lagi setelah mount.
+  const el = visualEl.value
+
+  if (el && el.complete && el.naturalWidth === 0) {
+    handleVisualError()
+  }
+})
+
+watch(() => props.visual, (value) => {
+  triedFallback.value = false
+  currentVisual.value = value?.trim() || props.fallbackVisual || ''
+})
+
+/**
+ * Gambar gagal dimuat → coba cadangan sekali; bila cadangan juga gagal,
+ * kosongkan `src` supaya elemen gambar rusak tidak ditampilkan dan panel
+ * memakai latar solid.
+ */
+function handleVisualError(): void {
+  const fallback = props.fallbackVisual?.trim()
+
+  if (!triedFallback.value && fallback && fallback !== currentVisual.value) {
+    triedFallback.value = true
+    currentVisual.value = fallback
+    return
+  }
+
+  currentVisual.value = ''
+}
 </script>

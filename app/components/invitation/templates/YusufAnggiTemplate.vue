@@ -10,10 +10,11 @@
     <InvitationOpening
       v-if="phase !== 'opened'"
       :data="data"
-      :visual="data.coverImage"
+      :visual="coverVisual"
+      fallback-visual="/images/templates/yusuf-anggi/hero-bg.webp"
       visual-alt="Foto pasangan mempelai"
       accent="#D7C9B1"
-      backdrop-class="bg-transparent"
+      backdrop-class="ya-cover-backdrop"
       left-class="az-aria-opening-panel"
       overlay-class="az-aria-cover-overlay"
       content-class="az-aria-cover-content"
@@ -57,6 +58,7 @@
             <div class="ya-hero__stage">
               <img
                 v-if="heroPhoto"
+                ref="heroPhotoEl"
                 class="ya-hero__photo"
                 :src="heroPhoto"
                 alt=""
@@ -65,6 +67,7 @@
                 height="1573"
                 fetchpriority="high"
                 decoding="async"
+                @error="heroPhotoFailed = true"
               >
               <span class="ya-hero__wash" aria-hidden="true" />
 
@@ -596,7 +599,32 @@ const view = computed(() => buildAzureGardenViewModel(props.data))
  */
 const DEFAULT_HERO_BG = '/images/templates/yusuf-anggi/hero-bg.webp'
 
-const heroPhoto = computed(() => props.data.heroImage?.trim() || DEFAULT_HERO_BG)
+/** Foto hero yang gagal dimuat (mis. URL media lama) jatuh ke latar bawaan. */
+const heroPhotoEl = ref<HTMLImageElement | null>(null)
+const heroPhotoFailed = ref(false)
+const heroPhoto = computed(() => {
+  if (heroPhotoFailed.value) {
+    return DEFAULT_HERO_BG
+  }
+
+  return props.data.heroImage?.trim() || DEFAULT_HERO_BG
+})
+
+onMounted(() => {
+  // Error SSR bisa terjadi sebelum hidrasi sempat memasang listener `error`.
+  const el = heroPhotoEl.value
+
+  if (el && el.complete && el.naturalWidth === 0) {
+    heroPhotoFailed.value = true
+  }
+})
+
+/**
+ * Foto cover opening. Bila admin belum mengisi atau URL-nya tidak tersedia,
+ * pakai latar taman bawaan supaya cover tetap menutup hero di belakangnya
+ * (tanpa ini cover transparan dan teks hero menumpuk dengan teks cover).
+ */
+const coverVisual = computed(() => props.data.coverImage?.trim() || DEFAULT_HERO_BG)
 
 /**
  * Ornamen bunga hero. Satu daftar dipakai untuk sisi kanan (apa adanya) dan
