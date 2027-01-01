@@ -295,7 +295,7 @@
 .yusuf-anggi .ya-hero__florals {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 4;
   overflow: hidden;
   pointer-events: none;
 }
@@ -586,6 +586,70 @@
 
 /* Bunga menyusul setelah kartu selesai digaris, jadi tidak berebut perhatian
    dengan proses "menggaris" tepi kartu. */
+/* Merak di kiri bawah, di belakang bunga. Wadah sengaja tanpa z-index. */
+.yusuf-anggi .ya-hero__birds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.yusuf-anggi .ya-hero__peacock {
+  position: absolute;
+  bottom: 0;
+  z-index: 3;
+  left: -14%;
+  width: 34%;
+  height: auto;
+}
+
+.yusuf-anggi .ya-hero__peacock img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.yusuf-anggi .ya-hero__peacock-head {
+  position: absolute;
+  inset: 0;
+  transform-origin: 86.9% 20.6%;
+  animation: ya-peacock-head 5s ease-in-out infinite;
+}
+
+.yusuf-anggi .ya-hero__peacock-body {
+  transform-origin: 85% 40%;
+  animation: ya-peacock-sway 5s ease-in-out infinite alternate;
+}
+
+.yusuf-anggi .ya-hero--entering .ya-hero__peacock {
+  animation: ya-peacock-in 2200ms cubic-bezier(0.22, 1, 0.36, 1) 3000ms both;
+}
+
+@keyframes ya-peacock-in {
+  from { opacity: 0; translate: -45% 8%; }
+}
+
+/* Menoleh, diam sebentar, lalu mengangguk kecil. */
+@keyframes ya-peacock-head {
+  0%, 12%, 100% { rotate: 0deg; }
+  30%, 46% { rotate: -11deg; }
+  64% { rotate: 7deg; }
+  74% { rotate: 1deg; }
+  82% { rotate: 6deg; }
+}
+
+@keyframes ya-peacock-sway {
+  from { rotate: -1.2deg; }
+  to { rotate: 1.6deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yusuf-anggi .ya-hero__birds *,
+  .yusuf-anggi .ya-hero--entering .ya-hero__birds * {
+    animation: none !important;
+  }
+}
+
 .yusuf-anggi .ya-hero--entering .ya-hero__florals {
   transform-origin: 50% 100%;
   animation: ya-hero-florals-rise 2400ms cubic-bezier(0.22, 1, 0.36, 1) 3400ms both;

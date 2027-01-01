@@ -97,6 +97,14 @@
                 </div>
               </div>
 
+              <!-- Merak di kiri; kepala dan badan adalah lapisan gambar terpisah. -->
+              <div class="ya-hero__birds" aria-hidden="true">
+                <div class="ya-hero__peacock">
+                  <img class="ya-hero__peacock-body" src="/images/templates/yusuf-anggi/birds/merak-badan.webp" alt="" width="480" height="822" decoding="async">
+                  <img class="ya-hero__peacock-head" src="/images/templates/yusuf-anggi/birds/merak-kepala.webp" alt="" width="480" height="822" decoding="async">
+                </div>
+              </div>
+
               <!-- Tanpa `data-az-reveal`: kartu ini punya koreografi sendiri
                    (fade in setelah latar muncul), lihat `yusuf-anggi.css`. -->
               <div class="ya-hero__arch">
