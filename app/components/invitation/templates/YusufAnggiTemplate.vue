@@ -281,7 +281,11 @@
           </section>
 
           <!-- EVENTS -------------------------------------------------------- -->
+          <!-- Latar hero yang diam saat digulir (lihat `.ya-fixed-bg`). -->
           <section v-if="view.events.length" id="az-events" class="az-section az-section--pale" aria-labelledby="az-events-title">
+            <div v-if="!heroVideo" class="ya-fixed-bg" aria-hidden="true">
+              <img :src="heroPhoto" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="az-container">
               <div class="az-layout az-layout--reverse">
                 <div class="az-layout__rail" data-az-reveal>
@@ -430,6 +434,9 @@
 
           <!-- GIFT ---------------------------------------------------------- -->
           <section v-if="view.gifts.length || view.giftAddress" id="az-gift" class="az-section az-section--pale" aria-labelledby="az-gift-title">
+            <div v-if="!heroVideo" class="ya-fixed-bg" aria-hidden="true">
+              <img :src="heroPhoto" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="az-container">
               <div class="az-layout az-layout--reverse">
                 <div class="az-layout__rail" data-az-reveal>

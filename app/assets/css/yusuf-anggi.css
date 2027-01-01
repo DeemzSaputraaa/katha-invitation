@@ -216,6 +216,55 @@
     var(--ya-cream);
 }
 
+/* Acara & Tanda Kasih: foto hero transparan yang diam saat digulir. Memakai
+   `position: fixed` yang dipotong `clip-path` section, karena
+   `background-attachment: fixed` tidak jalan di Safari iOS. */
+.yusuf-anggi :is(#az-events, #az-gift) {
+  background: var(--ya-cream);
+  clip-path: inset(0);
+}
+
+.yusuf-anggi .ya-fixed-bg {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+.yusuf-anggi .ya-fixed-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  opacity: 0.3;
+}
+
+/* Teks di luar kartu digelapkan supaya terbaca di atas foto. */
+.yusuf-anggi :is(#az-events, #az-gift) :is(.az-lede, .az-rail__label, .az-rail__index, .az-gift__note) {
+  color: var(--ya-forest-deep);
+  font-weight: 500;
+}
+
+.yusuf-anggi :is(#az-events, #az-gift) .az-heading em {
+  color: #4a6a2a;
+}
+
+.yusuf-anggi #az-gift .az-gift__address {
+  background: rgba(248, 248, 245, 0.88);
+}
+
+/* Landscape: kolom undangan 430px menempel di kanan. */
+@media (orientation: landscape) {
+  .yusuf-anggi .ya-fixed-bg {
+    width: 430px;
+  }
+}
+
 .yusuf-anggi .az-section--deep {
   background:
     radial-gradient(90% 70% at 15% 0%, rgba(167, 201, 87, 0.24) 0%, rgba(47, 79, 47, 0) 60%),

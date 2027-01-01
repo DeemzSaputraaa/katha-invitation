@@ -525,7 +525,6 @@ export const invitations: Record<string, StaticInvitation> = {
       },
       wishes: [
         { name: 'Keluarga Pradana', message: 'Semoga rumah tangga kalian tumbuh seperti taman yang selalu dirawat — rindang, teduh, dan penuh syukur.' },
-        { name: 'Sasha & Dimas', message: 'Selamat menempuh hidup baru, Aurora dan Rendra. Sampai jumpa di hari bahagia!' },
       ],
       opening: [
         'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyempurnakan separuh agama kami dalam ikatan suci pernikahan.',
@@ -581,7 +580,6 @@ invitations['vintage-jawa'] = {
       giftAddress: { name: 'Bagas & Sekar', phone: '0812-0000-0000', address: 'Jl. Diponegoro No. 21, Bandung, Jawa Barat' },
       wishes: [
         { name: 'Keluarga Wiryo', message: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' },
-        { name: 'Sasha & Dimas', message: 'Selamat menempuh hidup baru, Bagas dan Sekar!' },
       ],
     }
   },
@@ -723,7 +721,6 @@ invitations['yusuf-anggi'] = {
     },
     wishes: [
       { name: 'Keluarga Fauzi', message: 'Semoga rumah tangga kalian tumbuh seperti taman yang selalu dirawat — rindang, teduh, dan penuh syukur.' },
-      { name: 'Sasha & Dimas', message: 'Selamat menempuh hidup baru, Yusuf dan Anggi. Sampai jumpa di hari bahagia!' },
     ],
     opening: [
       'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyempurnakan separuh agama kami dalam ikatan suci pernikahan.',
@@ -830,7 +827,6 @@ invitations['noir-gold'] = {
     ],
     wishes: [
       { name: 'Keluarga Pratama', message: 'Barakallahu lakuma wa baraka alaikuma wa jama’a bainakuma fii khair. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' },
-      { name: 'Dinda & Fajar', message: 'Selamat menempuh hidup baru, Bima dan Nadia. Sampai jumpa di hari bahagia!' },
     ],
     giftAddress: {
       name: 'Bima & Nadia',
