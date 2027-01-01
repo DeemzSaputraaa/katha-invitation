@@ -41,12 +41,13 @@
       <!-- Grid -->
       <div
         v-if="visibleTemplates.length"
-        class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
+        :class="preview ? '' : 'md:grid-cols-3'"
       >
         <TemplateCard
           v-for="(t, i) in visibleTemplates"
           :key="t.id"
-          v-reveal="(i % 3) * 80"
+          v-reveal="(i % 4) * 80"
           :template="t"
         />
       </div>
@@ -121,7 +122,7 @@ const filtered = computed(() => {
   return allTemplates.value.filter((t) => t.category === activeFilter.value)
 })
 
-const visibleTemplates = computed(() => props.preview ? catalogTemplates.slice(0, 3) : filtered.value)
+const visibleTemplates = computed(() => props.preview ? catalogTemplates.slice(0, 4) : filtered.value)
 
 const { general } = useWhatsApp()
 const waGeneral = general('Halo Katha, saya ingin konsultasi memilih template undangan digital.')
