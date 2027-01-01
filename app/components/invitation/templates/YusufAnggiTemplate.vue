@@ -6,14 +6,15 @@
     Tema Romantic Garden (Forest Green, Sage Green, Cream White, Beige) tanpa
     ornamen bunga; override ditulis di `assets/css/yusuf-anggi.css`.
   -->
-  <div class="azure-garden azure-garden--aria yusuf-anggi" :class="{ 'is-locked': phase !== 'opened' }">
+  <!-- `variant` mengganti kelas tema & warna; dipakai ulang oleh Amber Vow. -->
+  <div class="azure-garden azure-garden--aria" :class="[variant.themeClass, { 'is-locked': phase !== 'opened' }]">
     <InvitationOpening
       v-if="phase !== 'opened'"
       :data="data"
       :visual="coverVisual"
-      fallback-visual="/images/templates/yusuf-anggi/hero-bg.webp"
+      :fallback-visual="defaultHeroBg"
       visual-alt="Foto pasangan mempelai"
-      accent="#D7C9B1"
+      :accent="variant.accent"
       backdrop-class="ya-cover-backdrop"
       left-class="az-aria-opening-panel"
       overlay-class="az-aria-cover-overlay"
@@ -51,13 +52,28 @@
           <section
             id="az-opening"
             class="az-opening ya-hero"
-            :class="{ 'ya-hero--entering': phase !== 'initial' }"
+            :class="{ 'ya-hero--entering': phase !== 'initial', 'ya-hero--text': heroTextReady }"
             tabindex="-1"
             aria-labelledby="az-opening-title"
           >
             <div class="ya-hero__stage">
+              <!-- Varian dengan video: diputar sekali saat dibuka, lalu
+                   berhenti di adegan terakhir. Menggantikan foto & ornamen. -->
+              <video
+                v-if="heroVideo"
+                ref="heroVideoEl"
+                class="ya-hero__video"
+                :src="heroVideo"
+                :poster="defaultHeroBg"
+                muted
+                playsinline
+                preload="auto"
+                aria-hidden="true"
+                @timeupdate="onHeroTimeUpdate"
+                @error="showHeroText"
+              />
               <img
-                v-if="heroPhoto"
+                v-else-if="heroPhoto"
                 ref="heroPhotoEl"
                 class="ya-hero__photo"
                 :src="heroPhoto"
@@ -74,7 +90,7 @@
               <!-- Ornamen bunga: satu komposisi di sisi KANAN, lalu sisi kiri
                    memakai daftar yang sama dan dicerminkan (scaleX(-1)).
                    Layer ini berada di ATAS kartu (z-index 3). -->
-              <div class="ya-hero__florals" aria-hidden="true">
+              <div v-if="!heroVideo" class="ya-hero__florals" aria-hidden="true">
                 <div
                   v-for="side in ['right', 'left']"
                   :key="side"
@@ -98,7 +114,7 @@
               </div>
 
               <!-- Merak di kiri; kepala dan badan adalah lapisan gambar terpisah. -->
-              <div class="ya-hero__birds" aria-hidden="true">
+              <div v-if="!heroVideo" class="ya-hero__birds" aria-hidden="true">
                 <div class="ya-hero__peacock">
                   <img class="ya-hero__peacock-body" src="/images/templates/yusuf-anggi/birds/merak-badan.webp" alt="" width="480" height="822" decoding="async">
                   <img class="ya-hero__peacock-head" src="/images/templates/yusuf-anggi/birds/merak-kepala.webp" alt="" width="480" height="822" decoding="async">
@@ -384,7 +400,7 @@
                     Sentuh foto untuk melihat lebih dekat. Gunakan panah atau geser untuk berpindah.
                   </p>
                   <div data-az-reveal style="--az-i: 2">
-                    <AzureGallery :items="view.gallery" theme-class="yusuf-anggi-lightbox" />
+                    <AzureGallery :items="view.gallery" :theme-class="`${variant.themeClass}-lightbox`" />
                   </div>
                 </div>
               </div>
@@ -511,11 +527,11 @@
             <InvitationFooter
               bg-color="transparent"
               bg-color-deep="transparent"
-              text-color="#F8F8F5"
-              accent-color="#D7C9B1"
+              :text-color="variant.cream"
+              :accent-color="variant.accent"
               label-color="rgba(248,248,245,0.78)"
-              wa-icon-color="#2F4F2F"
-              wa-bg-color="#F8F8F5"
+              :wa-icon-color="variant.deep"
+              :wa-bg-color="variant.cream"
               :template-name="templateName"
             />
           </div>
@@ -527,8 +543,8 @@
       v-if="data.musicUrl"
       ref="musicRef"
       :src="data.musicUrl"
-      bg-color="#2F4F2F"
-      icon-color="#F8F8F5"
+      :bg-color="variant.deep"
+      :icon-color="variant.cream"
       avoid-selector="#az-rsvp .az-rsvp__form"
     />
 
@@ -563,8 +579,13 @@ import AzureGallery from './azure/AzureGallery.vue'
 import AzureRsvp from './azure/AzureRsvp.vue'
 import AzureVideo from './azure/AzureVideo.vue'
 
-const props = withDefaults(defineProps<{ data: InvitationData, templateName?: string }>(), {
+const props = withDefaults(defineProps<{
+  data: InvitationData
+  templateName?: string
+  variant?: { themeClass: string, deep: string, cream: string, accent: string, heroBg?: string, heroVideo?: string }
+}>(), {
   templateName: 'Emerald Vow',
+  variant: () => ({ themeClass: 'yusuf-anggi', deep: '#2F4F2F', cream: '#F8F8F5', accent: '#D7C9B1' }),
 })
 
 type Phase = 'initial' | 'opening' | 'opened'
@@ -599,17 +620,50 @@ const view = computed(() => buildAzureGardenViewModel(props.data))
  * Dengan begitu admin cukup mengunggah "Foto background hero" untuk
  * menggantinya, tanpa mengubah kode.
  */
-const DEFAULT_HERO_BG = '/images/templates/yusuf-anggi/hero-bg.webp'
+const defaultHeroBg = props.variant.heroBg || '/images/templates/yusuf-anggi/hero-bg.webp'
+
+const heroVideoEl = ref<HTMLVideoElement | null>(null)
+const heroVideo = computed(() => (props.variant.heroVideo
+  ? props.data.backgroundVideo?.trim() || props.variant.heroVideo
+  : ''))
+
+/** Detik video saat nama & tanggal mulai tampil (hanya varian bervideo). */
+const HERO_TEXT_AT = 6
+/** Video berhenti di detik ini; frame terakhirnya menjadi latar hero. */
+const HERO_VIDEO_END = 9.3
+const heroTextReady = ref(false)
+let heroTextTimer: ReturnType<typeof setTimeout> | null = null
+
+function showHeroText(): void {
+  heroTextReady.value = true
+}
+
+function onHeroTimeUpdate(): void {
+  const video = heroVideoEl.value
+
+  if (!video) {
+    return
+  }
+
+  if (video.currentTime >= HERO_TEXT_AT) {
+    showHeroText()
+  }
+
+  if (video.currentTime >= HERO_VIDEO_END && !video.paused) {
+    video.pause()
+    video.currentTime = HERO_VIDEO_END
+  }
+}
 
 /** Foto hero yang gagal dimuat (mis. URL media lama) jatuh ke latar bawaan. */
 const heroPhotoEl = ref<HTMLImageElement | null>(null)
 const heroPhotoFailed = ref(false)
 const heroPhoto = computed(() => {
   if (heroPhotoFailed.value) {
-    return DEFAULT_HERO_BG
+    return defaultHeroBg
   }
 
-  return props.data.heroImage?.trim() || DEFAULT_HERO_BG
+  return props.data.heroImage?.trim() || defaultHeroBg
 })
 
 onMounted(() => {
@@ -626,7 +680,7 @@ onMounted(() => {
  * pakai latar taman bawaan supaya cover tetap menutup hero di belakangnya
  * (tanpa ini cover transparan dan teks hero menumpuk dengan teks cover).
  */
-const coverVisual = computed(() => props.data.coverImage?.trim() || DEFAULT_HERO_BG)
+const coverVisual = computed(() => props.data.coverImage?.trim() || defaultHeroBg)
 
 /**
  * Ornamen bunga hero. Satu daftar dipakai untuk sisi kanan (apa adanya) dan
@@ -697,6 +751,19 @@ function handleOpen(): void {
 
   phase.value = 'opening'
 
+  const video = heroVideoEl.value
+
+  if (video && !reduceMotion.value) {
+    video.muted = true
+    // Ditolak (mis. mode hemat daya): poster tetap tampil, teks langsung muncul.
+    video.play().catch(showHeroText)
+    // Jaga-jaga bila video tersendat di jaringan lambat.
+    heroTextTimer = setTimeout(showHeroText, (HERO_TEXT_AT + 4) * 1000)
+  }
+  else {
+    showHeroText()
+  }
+
   // Klik tombol adalah user gesture → aman untuk memulai audio.
   try {
     musicRef.value?.play()
@@ -755,6 +822,10 @@ watch(phase, (value) => {
 })
 
 onBeforeUnmount(() => {
+  if (heroTextTimer) {
+    clearTimeout(heroTextTimer)
+  }
+
   if (revealTimer) {
     clearTimeout(revealTimer)
   }

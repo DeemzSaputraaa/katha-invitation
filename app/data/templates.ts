@@ -110,6 +110,13 @@ export const templates: CatalogTemplate[] = [
     'Latar video penuh layar dengan teks putih, nama pasangan besar, foto mempelai berlabel vertikal, dan alur sinematik.',
   ),
   entry(
+    'tpl-amber-vow',
+    'amber-vow',
+    'Amber Vow',
+    'Floral',
+    'Layout split seperti Emerald Vow dalam warna cokelat keemasan, dengan video hero bernuansa Jawa: air terjun, gunungan, wayang, dan joglo.',
+  ),
+  entry(
     'tpl-yusuf-anggi',
     'yusuf-anggi',
     'Emerald Vow',
@@ -192,6 +199,26 @@ export const templates: CatalogTemplate[] = [
 
 /** Entri yang tampil di katalog; `templates` tetap lengkap untuk routing dan demo. */
 export const catalogTemplates = templates.filter(t => !t.hidden)
+
+/** Alamat demo mengikuti nama template: "Rosé Royale" → `rose-royale`. */
+function urlName(name: string): string {
+  return name.normalize('NFD').replace(/[\u0300-\u036F]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+/** Alamat publik → slug internal yang dipakai data & database (`emerald-vow` → `yusuf-anggi`). */
+export const demoUrlSlugs: Record<string, string> = Object.fromEntries(
+  catalogTemplates.map(template => [urlName(template.name), template.slug]),
+)
+
+export function resolveDemoSlug(urlSlug: string): string {
+  return demoUrlSlugs[urlSlug] ?? urlSlug
+}
+
+/** Path demo sebuah template. Template buatan admin tetap memakai slug-nya. */
+export function demoPath(slug: string): string {
+  const template = catalogTemplates.find(item => item.slug === slug)
+  return `/${template ? urlName(template.name) : slug}`
+}
 
 export function getTemplateBySlug(slug: string): CatalogTemplate | undefined {
   return templates.find((t) => t.slug === slug)

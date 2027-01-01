@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { siteConfig } from '~/data/site'
 import { faqs } from '~/data/faq'
-import { catalogTemplates as templates } from '~/data/templates'
+import { demoPath, catalogTemplates as templates } from '~/data/templates'
 
 const pageUrl = `${siteConfig.url}/`
 
@@ -50,7 +50,7 @@ const structuredData = [
         name: `Undangan digital ${template.name}`,
         description: template.description,
       },
-      url: `${siteConfig.url}/${template.slug}`,
+      url: `${siteConfig.url}${demoPath(template.slug)}`,
     })),
   },
   {

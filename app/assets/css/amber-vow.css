@@ -1,0 +1,1369 @@
+/* AMBER VOW — turunan Emerald Vow (yusuf-anggi.css) dengan palet cokelat keemasan. */
+
+.amber-vow {
+  --az-deep: #6b4028;
+  --az-deep-ink: #4d2c1b;
+  --az-dusty: #9a6530;
+  --az-pale: #f1e4d6;
+  --az-ivory: #faf4ec;
+  --az-green: #9a6530;
+  --az-gold: #d9bc8c;
+  --az-ink: #43291c;
+  --az-ink-soft: #76594a;
+  --ya-forest: #6b4028;
+  --ya-forest-deep: #4d2c1b;
+  --ya-forest-soft: #83523a;
+  --ya-sage: #d9a95c;
+  --ya-sage-ink: #9a6530;
+  --ya-cream: #faf4ec;
+  --ya-beige: #d9bc8c;
+
+  background: var(--ya-cream);
+  color: var(--az-ink);
+}
+
+/* --------------------------------------------------------------------------
+   PANEL KIRI
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-aria-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 100svh;
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 12% 8%, rgba(217, 169, 92, 0.24) 0%, rgba(107, 64, 40, 0) 58%),
+    radial-gradient(100% 80% at 88% 92%, rgba(217, 188, 140, 0.2) 0%, rgba(107, 64, 40, 0) 62%),
+    linear-gradient(168deg, var(--ya-forest-soft) 0%, var(--ya-forest) 52%, var(--ya-forest-deep) 100%);
+  color: var(--ya-cream);
+  isolation: isolate;
+}
+
+.amber-vow .az-aria-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(180deg, rgba(52, 29, 17, 0.68) 0%, rgba(107, 64, 40, 0.42) 45%, rgba(52, 29, 17, 0.74) 100%),
+    var(--ya-panel-image, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.amber-vow .az-aria-panel__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.amber-vow .az-aria-panel__label {
+  color: rgba(250, 244, 236, 0.8);
+}
+
+.amber-vow .az-aria-panel__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.22em;
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-aria-panel__names span,
+.amber-vow .az-aria-panel__names em {
+  display: inline;
+  margin: 0;
+}
+
+.amber-vow .az-aria-panel__names em {
+  font-size: 0.62em;
+  line-height: 1;
+  color: var(--ya-sage);
+}
+
+.amber-vow .az-aria-panel__rule {
+  width: min(230px, 100%);
+  margin-inline: auto;
+  color: var(--ya-beige);
+}
+
+.amber-vow .az-aria-panel__rule span {
+  background: linear-gradient(90deg, transparent, rgba(217, 188, 140, 0.85));
+}
+
+.amber-vow .az-aria-panel__rule span:last-child {
+  background: linear-gradient(90deg, rgba(217, 188, 140, 0.85), transparent);
+}
+
+.amber-vow .az-aria-panel__date {
+  color: rgba(250, 244, 236, 0.92);
+}
+
+.amber-vow .az-aria-panel__venue {
+  color: rgba(217, 188, 140, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   SPLIT SHELL
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-aria-col {
+  box-shadow: 0 25px 50px -12px rgba(77, 44, 27, 0.42);
+}
+
+.amber-vow .az-aria-main {
+  background: var(--ya-cream);
+}
+
+/* --------------------------------------------------------------------------
+   OPENING COVER
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-aria-opening-panel {
+  background: var(--ya-forest-deep);
+}
+
+/* Latar solid di balik foto cover opening. Menutup hero di belakangnya saat
+   foto cover belum/tidak termuat (mis. URL media 404), sehingga teks cover
+   tidak menumpuk dengan isi hero. */
+.amber-vow .ya-cover-backdrop {
+  background: var(--ya-forest-deep);
+}
+
+.amber-vow .az-aria-cover-overlay {
+  background:
+    linear-gradient(180deg, rgba(77, 44, 27, 0.84) 0%, rgba(107, 64, 40, 0.5) 38%, rgba(77, 44, 27, 0.92) 100%),
+    radial-gradient(80% 60% at 50% 48%, rgba(217, 169, 92, 0.14) 0%, rgba(52, 29, 17, 0.66) 100%);
+}
+
+.amber-vow .az-aria-cover-content {
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-aria-cover-label {
+  color: rgba(217, 188, 140, 0.88);
+}
+
+.amber-vow .az-aria-cover-names {
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-aria-cover-names em {
+  color: var(--ya-sage);
+}
+
+.amber-vow .az-aria-cover-date {
+  color: rgba(250, 244, 236, 0.9);
+}
+
+.amber-vow .az-aria-cover-guest,
+.amber-vow .az-aria-cover-note {
+  color: rgba(217, 188, 140, 0.78);
+}
+
+.amber-vow .az-aria-cover-guest strong {
+  color: var(--ya-beige);
+}
+
+.amber-vow .az-cover__button {
+  border-color: rgba(217, 188, 140, 0.78);
+  background: rgba(250, 244, 236, 0.08);
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-cover__button:hover,
+.amber-vow .az-cover__button:focus-visible {
+  background: var(--ya-cream);
+  color: var(--ya-forest);
+  box-shadow: 0 14px 34px -18px rgba(40, 22, 12, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION SURFACES
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-opening {
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgba(217, 188, 140, 0.52) 0%, rgba(250, 244, 236, 0) 68%),
+    var(--ya-cream);
+}
+
+.amber-vow .az-section--ivory {
+  background: var(--ya-cream);
+}
+
+.amber-vow .az-section--pale {
+  background:
+    linear-gradient(180deg, rgba(250, 244, 236, 0) 0%, rgba(217, 188, 140, 0.42) 52%, rgba(250, 244, 236, 0) 100%),
+    var(--ya-cream);
+}
+
+.amber-vow .az-section--deep {
+  background:
+    radial-gradient(90% 70% at 15% 0%, rgba(217, 169, 92, 0.24) 0%, rgba(107, 64, 40, 0) 60%),
+    linear-gradient(160deg, var(--ya-forest-soft) 0%, var(--ya-forest) 55%, var(--ya-forest-deep) 100%);
+  color: var(--ya-cream);
+}
+
+/* --------------------------------------------------------------------------
+   HERO — section pertama setelah cover.
+   Foto pasangan sebagai latar, panel lengkung kaca di tengah berisi crest,
+   monogram script, label, nama script, tanggal, dan panah gulir.
+   Ornamen bunga (kiri atas & kanan bawah) menyusul di atas latar foto.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Yusuf Anggi Script';
+  src: url('/fonts/yusuf-anggi/great-vibes.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.amber-vow {
+  --ya-script: 'Yusuf Anggi Script', 'Great Vibes', 'Brush Script MT', cursive;
+}
+
+.amber-vow .ya-hero {
+  /* Satuan cqw dipakai agar tipografi mengikuti lebar kolom undangan
+     (430px di landscape), bukan lebar viewport. */
+  container-type: inline-size;
+  padding-block: 0;
+  background: var(--ya-cream);
+}
+
+/* Di landscape, Azure Garden Aria memberi padding pada `.az-opening`;
+   hero ini setinggi layar sehingga padding itu harus dinolkan. */
+.amber-vow .az-aria-col .ya-hero {
+  padding-block: 0;
+}
+
+.amber-vow .ya-hero__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: clamp(26px, 7cqw, 44px) clamp(18px, 5cqw, 30px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.amber-vow .ya-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: saturate(0.86) contrast(0.98);
+}
+
+/* Wash krem tipis: foto tetap terlihat seperti referensi, teks tetap terbaca. */
+.amber-vow .ya-hero__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(64% 48% at 50% 44%, rgba(250, 244, 236, 0.34) 0%, rgba(250, 244, 236, 0) 74%),
+    linear-gradient(180deg, rgba(250, 244, 236, 0.3) 0%, rgba(250, 244, 236, 0.1) 46%, rgba(250, 244, 236, 0.5) 100%);
+}
+
+/* Ornamen bunga di ATAS kartu (z-index 3). Satu komposisi digambar di sisi
+   kanan, lalu sisi kiri memakai daftar yang sama dan dicerminkan, sehingga
+   hasilnya simetris kiri-kanan. */
+.amber-vow .ya-hero__florals {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.amber-vow .ya-hero__florals-side {
+  position: absolute;
+  inset: 0;
+}
+
+/* Cermin horizontal untuk sisi kiri. */
+.amber-vow .ya-hero__florals-side--left {
+  transform: scaleX(-1);
+}
+
+/* Tambatan BAWAH + KANAN: konten tiap kanvas bunga menempel tepi bawah dan
+   sisi kanan kanvas, jadi `bottom: 0` + `right: 0` membuat semuanya rata di
+   dasar hero dan pas di tepi kanan tanpa terpotong. Sisi kiri memakai daftar
+   yang sama dengan `scaleX(-1)`, sehingga `right` otomatis menjadi tepi kiri.
+
+   `transform-origin` diletakkan sedikit DI BAWAH tepi bawah: pivot di luar
+   kanvas membuat pangkal bunga hampir tidak bergeser vertikal (hanya bergeser
+   horizontal sepersekian piksel), sementara bagian atasnya meliuk — jadi
+   bunganya tetap rata di dasar hero saat bergoyang. */
+.amber-vow .ya-hero__floral {
+  position: absolute;
+  right: var(--ya-floral-right, 0%);
+  bottom: var(--ya-floral-bottom, 0%);
+  z-index: var(--ya-floral-z, 0);
+  display: block;
+  width: var(--ya-floral-w, 50%);
+  max-width: none;
+  height: auto;
+  opacity: var(--ya-floral-alpha, 1);
+  transform: rotate(var(--ya-floral-tilt, 0deg));
+  transform-origin: 50% calc(100% + 18px);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* --------------------------------------------------------------------------
+   Goyangan bunga (ditiup angin). Tiap bunga punya sudut tumbuh (`tilt`),
+   amplitudo, durasi, dan fase sendiri lewat variabel dari manifest, dan tiga
+   bentuk gerak berbeda dipilih per bunga supaya tidak ada yang bergerak
+   serempak:
+     - sway  : ayunan kiri-kanan murni (paling pelan)
+     - nod   : ayunan dengan jeda di satu sisi, seperti mengangguk
+     - drift : ayunan + geser horizontal halus
+   Sudut tumbuh (`--ya-floral-tilt`) selalu DIJUMLAHKAN dengan ayunan, karena
+   keyframes memakai `transform` yang akan menimpa rotasi statis kalau tidak
+   disertakan. Tidak ada yang memakai translateY, jadi tepi bawah bunga tetap
+   rata di dasar hero sepanjang animasi.
+   -------------------------------------------------------------------------- */
+
+.amber-vow .ya-hero__floral--sway {
+  animation: ya-floral-sway var(--ya-floral-sway-dur, 6s) ease-in-out var(--ya-floral-sway-delay, 0s) infinite alternate;
+}
+
+.amber-vow .ya-hero__floral--nod {
+  animation: ya-floral-nod var(--ya-floral-sway-dur, 6s) cubic-bezier(0.37, 0, 0.63, 1) var(--ya-floral-sway-delay, 0s) infinite;
+}
+
+.amber-vow .ya-hero__floral--drift {
+  animation: ya-floral-drift var(--ya-floral-sway-dur, 6s) ease-in-out var(--ya-floral-sway-delay, 0s) infinite alternate;
+}
+
+@keyframes ya-floral-sway {
+  from {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) - var(--ya-floral-sway-deg, 1.5deg)));
+  }
+
+  to {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) + var(--ya-floral-sway-deg, 1.5deg)));
+  }
+}
+
+@keyframes ya-floral-nod {
+  0%,
+  100% {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) - var(--ya-floral-sway-deg, 1.5deg)));
+  }
+
+  38% {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) + var(--ya-floral-sway-deg, 1.5deg)));
+  }
+
+  /* Jeda kecil di sisi kanan sebelum kembali mengangguk ke kiri. */
+  58% {
+    transform: rotate(calc(var(--ya-floral-tilt, 0deg) + var(--ya-floral-sway-deg, 1.5deg) * 0.86));
+  }
+}
+
+@keyframes ya-floral-drift {
+  from {
+    transform: translateX(calc(var(--ya-floral-sway-x, 4px) * -1)) rotate(calc(var(--ya-floral-tilt, 0deg) - var(--ya-floral-sway-deg, 1.5deg)));
+  }
+
+  to {
+    transform: translateX(var(--ya-floral-sway-x, 4px)) rotate(calc(var(--ya-floral-tilt, 0deg) + var(--ya-floral-sway-deg, 1.5deg)));
+  }
+}
+
+.amber-vow .ya-hero__arch {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(88%, 372px);
+  min-height: min(74svh, 560px);
+  padding: clamp(40px, 11cqw, 66px) clamp(16px, 5.4cqw, 30px) clamp(28px, 7cqw, 44px);
+  /* Tanpa `border`: tepi kartu digambar oleh `.ya-hero__arch-line` supaya
+     bisa dianimasikan seperti ditarik mengelilingi kartu. Nilai radius di
+     sini harus sama dengan bentuk path SVG-nya (persentase agar ikut skala
+     di semua ukuran layar). */
+  border-radius: 50% 50% 7% 7% / 40% 40% 4.6% 4.6%;
+  text-align: center;
+}
+
+/* Badan kartu kaca dipisah ke pseudo-element agar bisa memudar sendiri tanpa
+   mengikut sertakan garis tepi SVG yang harus tetap tegas saat "digambar". */
+.amber-vow .ya-hero__arch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(90% 58% at 50% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(250, 244, 236, 0) 72%),
+    rgba(250, 244, 236, 0.44);
+  box-shadow:
+    0 34px 64px -44px rgba(77, 44, 27, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+}
+
+/* Garis tepi kartu (menggantikan border). `pathLength="100"` di SVG membuat
+   panjang garis dinormalkan ke 100, jadi animasi dash tidak bergantung pada
+   ukuran kartu. */
+.amber-vow .ya-hero__arch-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* Sedikit lebih pekat dari border sebelumnya supaya proses "menggaris"
+     terbaca jelas di atas kartu kaca. */
+  color: rgba(196, 174, 134, 0.95);
+  pointer-events: none;
+}
+
+.amber-vow .ya-hero__arch-line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.amber-vow .ya-hero__crest {
+  display: block;
+  width: clamp(58px, 17cqw, 78px);
+  color: rgba(154, 101, 48, 0.42);
+}
+
+.amber-vow .ya-hero__crest svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.amber-vow .ya-hero__monogram {
+  margin-top: clamp(2px, 1cqw, 8px);
+  font-family: var(--ya-script);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 13.5cqw, 4rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .ya-hero__label {
+  margin-top: clamp(8px, 2.4cqw, 14px);
+  font-family: var(--az-font-body);
+  font-size: clamp(9px, 2.3cqw, 10.5px);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ya-forest);
+  opacity: 0.78;
+}
+
+.amber-vow .ya-hero__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.3em;
+  margin-top: clamp(6px, 2cqw, 12px);
+  font-family: var(--ya-script);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 9.4cqw, 2.75rem);
+  line-height: 1.22;
+  color: var(--ya-forest);
+}
+
+/* Great Vibes hanya punya satu gaya; miring sintetis membuat hurufnya pecah. */
+.amber-vow .ya-hero__names em {
+  display: inline-block;
+  font-size: 0.82em;
+  font-style: normal;
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .ya-hero__date {
+  margin-top: clamp(8px, 2.4cqw, 14px);
+  font-family: var(--az-font-display);
+  font-size: clamp(0.95rem, 4.2cqw, 1.15rem);
+  letter-spacing: 0.04em;
+  color: var(--ya-forest);
+  opacity: 0.84;
+}
+
+.amber-vow .ya-hero__intro {
+  padding-block: clamp(46px, 10cqw, 76px) clamp(40px, 9cqw, 64px);
+  text-align: center;
+}
+
+/* Sambutan, pembuka & ayat: fade in sambil zoom in saat masuk layar. */
+.amber-vow .ya-hero__intro [data-az-reveal] {
+  transform: scale(0.82);
+  transition-duration: 1100ms;
+  transition-delay: calc(var(--az-i, 0) * 160ms);
+}
+
+.amber-vow .ya-hero__intro [data-az-reveal].is-revealed {
+  transform: none;
+}
+
+/* Mobile portrait: hero dibuat lebih ringkas. Sebelumnya kartu lengkung
+   memenuhi hampir seluruh layar (tinggi 560px, lebar 88%), sehingga terasa
+   kebesaran dan bagian setelah hero tidak pernah terlihat. Di sini tinggi
+   hero dibatasi, kartu & tipografinya mengecil, sementara komposisi bunga
+   tetap rata di dasar hero. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .amber-vow .ya-hero__stage {
+    min-height: min(86svh, 780px);
+    padding-block: clamp(20px, 5.6cqw, 32px);
+  }
+
+  .amber-vow .ya-hero__arch {
+    width: min(82%, 336px);
+    min-height: min(58svh, 468px);
+    padding: clamp(32px, 9.4cqw, 50px) clamp(14px, 4.4cqw, 24px) clamp(22px, 5.4cqw, 34px);
+  }
+
+  .amber-vow .ya-hero__crest {
+    width: clamp(50px, 14.5cqw, 66px);
+  }
+
+  .amber-vow .ya-hero__monogram {
+    font-size: clamp(2.4rem, 12cqw, 3.4rem);
+  }
+
+  .amber-vow .ya-hero__names {
+    font-size: clamp(1.75rem, 8.8cqw, 2.5rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HERO — animasi masuk (dipicu class `.ya-hero--entering`, lihat template).
+   Latar muncul lebih dulu (fade in), lalu kartu "The Wedding Of", terakhir
+   bunga naik dari bawah sambil membesar.
+   Semua state dasar tetap terlihat supaya tanpa animasi (prerender, JS mati,
+   prefers-reduced-motion) hero tidak pernah kosong.
+   -------------------------------------------------------------------------- */
+
+.amber-vow .ya-hero--entering .ya-hero__photo {
+  animation: ya-hero-fade-in 2400ms ease-out both;
+}
+
+.amber-vow .ya-hero--entering .ya-hero__wash {
+  animation: ya-hero-fade-in 2000ms ease-out 200ms both;
+}
+
+/* Bunga menyusul setelah kartu selesai digaris, jadi tidak berebut perhatian
+   dengan proses "menggaris" tepi kartu. */
+/* Merak di kiri bawah, di belakang bunga. Wadah sengaja tanpa z-index. */
+.amber-vow .ya-hero__birds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.amber-vow .ya-hero__peacock {
+  position: absolute;
+  bottom: 0;
+  z-index: 3;
+  left: -14%;
+  width: 34%;
+  height: auto;
+}
+
+.amber-vow .ya-hero__peacock img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.amber-vow .ya-hero__peacock-head {
+  position: absolute;
+  inset: 0;
+  transform-origin: 86.9% 20.6%;
+  animation: ya-peacock-head 5s ease-in-out infinite;
+}
+
+.amber-vow .ya-hero__peacock-body {
+  transform-origin: 85% 40%;
+  animation: ya-peacock-sway 5s ease-in-out infinite alternate;
+}
+
+.amber-vow .ya-hero--entering .ya-hero__peacock {
+  animation: ya-peacock-in 2200ms cubic-bezier(0.22, 1, 0.36, 1) 3000ms both;
+}
+
+@keyframes ya-peacock-in {
+  from { opacity: 0; translate: -45% 8%; }
+}
+
+/* Menoleh, diam sebentar, lalu mengangguk kecil. */
+@keyframes ya-peacock-head {
+  0%, 12%, 100% { rotate: 0deg; }
+  30%, 46% { rotate: -11deg; }
+  64% { rotate: 7deg; }
+  74% { rotate: 1deg; }
+  82% { rotate: 6deg; }
+}
+
+@keyframes ya-peacock-sway {
+  from { rotate: -1.2deg; }
+  to { rotate: 1.6deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amber-vow .ya-hero__birds *,
+  .amber-vow .ya-hero--entering .ya-hero__birds * {
+    animation: none !important;
+  }
+}
+
+.amber-vow .ya-hero--entering .ya-hero__florals {
+  transform-origin: 50% 100%;
+  animation: ya-hero-florals-rise 2400ms cubic-bezier(0.22, 1, 0.36, 1) 3400ms both;
+}
+
+@keyframes ya-hero-florals-rise {
+  from {
+    opacity: 0;
+    translate: 0 28%;
+    scale: 0.55;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Kartu: badan kartu (kaca) memudar masuk, sementara garis tepinya
+   "digambar" mengelilingi kartu (stroke-dashoffset 100 → 0). Karena garis
+   tepi tidak ikut memudar, proses menggarisnya terlihat tegas. */
+.amber-vow .ya-hero--entering .ya-hero__arch::before {
+  animation: ya-hero-fade-in 1900ms ease-out 1700ms both;
+}
+
+.amber-vow .ya-hero--entering .ya-hero__arch-line path {
+  animation: ya-hero-arch-draw 1900ms cubic-bezier(0.65, 0, 0.35, 1) 1700ms both;
+}
+
+@keyframes ya-hero-arch-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Isi kartu muncul satu per satu SETELAH garis tepi selesai digambar.
+   `:where()` dipakai agar spesifisitasnya tetap 0,3,0 — kalau memakai
+   `:not(.ya-hero__arch-line)` langsung, aturan ini akan menimpa
+   `animation-delay` per elemen di bawah (spesifisitas lebih tinggi). */
+.amber-vow .ya-hero--entering .ya-hero__arch > :where(:not(.ya-hero__arch-line)) {
+  animation: ya-hero-fade-in 1100ms ease-out both;
+}
+
+/* Label & tanggal punya opacity dasar < 1; animasi harus berhenti di nilai
+   itu, bukan di 1, supaya tampilannya sama seperti sebelum ada animasi. */
+.amber-vow .ya-hero__label {
+  --ya-fade-end-opacity: 0.78;
+}
+
+.amber-vow .ya-hero__date {
+  --ya-fade-end-opacity: 0.84;
+}
+
+.amber-vow .ya-hero--entering .ya-hero__crest {
+  animation-delay: 3600ms;
+}
+
+.amber-vow .ya-hero--entering .ya-hero__monogram {
+  animation-delay: 3750ms;
+}
+
+.amber-vow .ya-hero--entering .ya-hero__label {
+  animation-delay: 3900ms;
+}
+
+.amber-vow .ya-hero--entering .ya-hero__names {
+  animation-delay: 4050ms;
+}
+
+.amber-vow .ya-hero--entering .ya-hero__date {
+  animation-delay: 4200ms;
+}
+
+@keyframes ya-hero-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: var(--ya-fade-end-opacity, 1);
+  }
+}
+
+/* Reduced motion: matikan animasi SEKALIGUS delay-nya, karena aturan global
+   hanya mengecilkan durasi sehingga `animation-fill-mode: both` masih akan
+   menyembunyikan elemen selama masa delay. */
+@media (prefers-reduced-motion: reduce) {
+  .amber-vow .ya-hero--entering .ya-hero__photo,
+  .amber-vow .ya-hero--entering .ya-hero__wash,
+  .amber-vow .ya-hero--entering .ya-hero__florals,
+  .amber-vow .ya-hero--entering .ya-hero__arch::before,
+  .amber-vow .ya-hero--entering .ya-hero__arch-line path,
+  .amber-vow .ya-hero--entering .ya-hero__arch > :where(:not(.ya-hero__arch-line)) {
+    animation: none !important;
+  }
+
+  /* Goyangan bunga juga dimatikan total (bukan hanya dipercepat), supaya
+     tidak ada lompatan ke sudut miring saat animasi dipaksa selesai. */
+  .amber-vow .ya-hero__floral {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TIPOGRAFI & AKSEN
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-heading {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-heading em {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-section--deep .az-heading {
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-section--deep .az-heading em {
+  color: var(--ya-sage);
+}
+
+.amber-vow .az-section--deep .az-lede {
+  color: rgba(250, 244, 236, 0.8);
+}
+
+.amber-vow .az-section--deep .az-rail__label {
+  color: rgba(250, 244, 236, 0.72);
+}
+
+.amber-vow .az-section--deep .az-rail__index {
+  color: var(--ya-sage);
+}
+
+.amber-vow .az-rail__index {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-rail__line {
+  background: linear-gradient(90deg, rgba(217, 188, 140, 0.95), rgba(217, 188, 140, 0));
+}
+
+.amber-vow .az-rule {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-rule span {
+  background: linear-gradient(90deg, rgba(217, 188, 140, 0.95), rgba(217, 188, 140, 0.2));
+}
+
+.amber-vow .az-opening__label {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-opening__greeting {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-opening__verse {
+  border-top-color: rgba(217, 188, 140, 0.85);
+  border-bottom-color: rgba(217, 188, 140, 0.85);
+}
+
+.amber-vow .az-opening__verse cite {
+  color: var(--ya-sage-ink);
+}
+
+/* --------------------------------------------------------------------------
+   MEMPELAI
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-person__portrait {
+  border-color: rgba(217, 188, 140, 0.9);
+  background: linear-gradient(180deg, rgba(217, 188, 140, 0.4), rgba(250, 244, 236, 0.95));
+}
+
+.amber-vow .az-person__initial {
+  background:
+    radial-gradient(60% 50% at 50% 18%, rgba(217, 188, 140, 0.9) 0%, rgba(217, 188, 140, 0) 70%),
+    linear-gradient(160deg, #faf4ec 0%, #d9bc8c 100%);
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-person__name {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-person__nickname {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-person__ig {
+  border-color: rgba(107, 64, 40, 0.24);
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-person__ig:hover,
+.amber-vow .az-person__ig:focus-visible {
+  background: var(--ya-forest);
+  border-color: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-couple__amp {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-couple__amp i {
+  background: linear-gradient(180deg, rgba(217, 188, 140, 0.9), rgba(217, 188, 140, 0));
+}
+
+/* --------------------------------------------------------------------------
+   COUNTDOWN
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-countdown__date {
+  color: rgba(250, 244, 236, 0.9);
+}
+
+.amber-vow .az-countdown__cell {
+  border-color: rgba(217, 188, 140, 0.3);
+  background: rgba(250, 244, 236, 0.06);
+}
+
+.amber-vow .az-countdown__value {
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-countdown__unit {
+  color: rgba(217, 188, 140, 0.75);
+}
+
+.amber-vow .az-countdown__passed {
+  color: var(--ya-sage);
+}
+
+/* --------------------------------------------------------------------------
+   ACARA
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-event {
+  border-color: rgba(107, 64, 40, 0.16);
+  background: rgba(250, 244, 236, 0.86);
+  box-shadow: 0 18px 40px -34px rgba(107, 64, 40, 0.5);
+}
+
+.amber-vow .az-event::before {
+  background: var(--ya-sage);
+}
+
+.amber-vow .az-event__title {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-event__date {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-event__time {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-event__maps {
+  border-bottom-color: rgba(217, 188, 140, 0.9);
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-event__maps:hover,
+.amber-vow .az-event__maps:focus-visible {
+  color: var(--ya-sage-ink);
+  border-color: var(--ya-sage-ink);
+}
+
+/* --------------------------------------------------------------------------
+   CERITA
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-story::before {
+  background: linear-gradient(180deg, rgba(217, 188, 140, 0.95), rgba(217, 188, 140, 0.12));
+}
+
+.amber-vow .az-story__dot {
+  border-color: var(--ya-sage-ink);
+  background: var(--ya-cream);
+}
+
+.amber-vow .az-story__dot::after {
+  background: var(--ya-sage);
+}
+
+.amber-vow .az-story__year {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-story__title {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-story__photo {
+  border-color: rgba(217, 188, 140, 0.8);
+  box-shadow: 0 26px 50px -42px rgba(107, 64, 40, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   GALERI
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-gallery__figure {
+  background: #f1e4d6;
+}
+
+.amber-vow .az-gallery__zoom {
+  background: rgba(250, 244, 236, 0.92);
+  color: var(--ya-forest);
+}
+
+.amber-vow-lightbox {
+  --az-deep: #6b4028;
+  --az-ink: #43291c;
+  --az-ink-soft: #76594a;
+  --az-gold: #d9a95c;
+  /* Lightbox di-teleport ke <body>, jadi token tema harus didefinisikan ulang di sini. */
+  --ya-forest: #6b4028;
+  --ya-forest-deep: #4d2c1b;
+  --ya-sage: #d9a95c;
+  --ya-cream: #faf4ec;
+  --ya-beige: #d9bc8c;
+  --ya-sage-ink: #9a6530;
+  background: rgba(52, 29, 17, 0.95);
+  color: var(--ya-cream);
+}
+
+.amber-vow-lightbox .az-lightbox__counter {
+  color: var(--ya-cream);
+}
+
+.amber-vow-lightbox .az-lightbox__counter span {
+  color: rgba(217, 188, 140, 0.6);
+}
+
+.amber-vow-lightbox .az-lightbox__close,
+.amber-vow-lightbox .az-lightbox__nav {
+  border-color: rgba(217, 188, 140, 0.35);
+  background: rgba(250, 244, 236, 0.08);
+  color: var(--ya-cream);
+}
+
+.amber-vow-lightbox .az-lightbox__close:hover,
+.amber-vow-lightbox .az-lightbox__nav:hover,
+.amber-vow-lightbox .az-lightbox__close:focus-visible,
+.amber-vow-lightbox .az-lightbox__nav:focus-visible {
+  background: var(--ya-cream);
+  border-color: var(--ya-cream);
+  color: var(--ya-forest);
+}
+
+.amber-vow-lightbox .az-lightbox__caption {
+  color: rgba(250, 244, 236, 0.78);
+}
+
+.amber-vow-lightbox .az-lightbox__hint {
+  color: rgba(217, 188, 140, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   VIDEO
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-video__frame {
+  border-color: rgba(217, 188, 140, 0.6);
+  background: var(--ya-forest-deep);
+  box-shadow: 0 30px 60px -42px rgba(107, 64, 40, 0.55);
+}
+
+.amber-vow .az-video__media,
+.amber-vow .az-video__loading {
+  background: var(--ya-forest-deep);
+}
+
+.amber-vow .az-video__loading {
+  color: rgba(217, 188, 140, 0.78);
+}
+
+.amber-vow .az-video__spinner {
+  border-color: rgba(217, 188, 140, 0.3);
+  border-top-color: var(--ya-sage);
+}
+
+.amber-vow .az-video__error {
+  color: rgba(250, 244, 236, 0.88);
+}
+
+.amber-vow .az-video__error a {
+  color: var(--ya-sage);
+}
+
+.amber-vow .az-video__title {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-video__link {
+  border-bottom-color: rgba(107, 64, 40, 0.28);
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-video__link:hover {
+  color: var(--ya-forest);
+}
+
+/* --------------------------------------------------------------------------
+   WEDDING GIFT
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-gift__card {
+  border-color: rgba(107, 64, 40, 0.16);
+  background: rgba(250, 244, 236, 0.92);
+}
+
+.amber-vow .az-gift__card:hover,
+.amber-vow .az-gift__card:focus-visible {
+  border-color: rgba(217, 169, 92, 0.9);
+  box-shadow: 0 22px 44px -34px rgba(107, 64, 40, 0.55);
+}
+
+.amber-vow .az-gift__bank {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-gift__number {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-gift__copy {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-gift__copy.is-copied {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-gift__address {
+  border-color: rgba(107, 64, 40, 0.28);
+  background: rgba(217, 188, 140, 0.24);
+}
+
+.amber-vow .az-gift__address-label {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-gift__address-name {
+  color: var(--ya-forest);
+}
+
+/* --------------------------------------------------------------------------
+   RSVP / BUKU TAMU
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-rsvp {
+  border-color: rgba(107, 64, 40, 0.16);
+  background:
+    repeating-linear-gradient(90deg, rgba(107, 64, 40, 0.04) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #fdfcf8 0%, #f6eee3 100%);
+  box-shadow: 0 26px 50px -42px rgba(107, 64, 40, 0.55);
+}
+
+.amber-vow .az-rsvp::before {
+  background: linear-gradient(
+    180deg,
+    rgba(107, 64, 40, 0) 0%,
+    rgba(107, 64, 40, 0.16) 12%,
+    rgba(107, 64, 40, 0.16) 88%,
+    rgba(107, 64, 40, 0) 100%
+  );
+}
+
+.amber-vow .az-rsvp__page--write,
+.amber-vow .az-rsvp__head,
+.amber-vow .az-rsvp__tally {
+  border-color: rgba(107, 64, 40, 0.13);
+}
+
+.amber-vow .az-rsvp__count--no,
+.amber-vow .az-rsvp__count--maybe {
+  border-left-color: rgba(107, 64, 40, 0.13);
+}
+
+.amber-vow .az-rsvp__count--yes .az-rsvp__count-value {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-rsvp__count--yes .az-rsvp__count-label i {
+  background: var(--ya-sage);
+}
+
+.amber-vow .az-field__input,
+.amber-vow .az-choice__option {
+  border-color: rgba(107, 64, 40, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.amber-vow .az-field__input:hover,
+.amber-vow .az-choice__option:hover {
+  border-color: rgba(107, 64, 40, 0.34);
+}
+
+.amber-vow .az-field__input:focus {
+  border-color: var(--ya-sage-ink);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(217, 169, 92, 0.28);
+}
+
+.amber-vow .az-choice__option--yes.is-checked {
+  border-color: var(--ya-forest);
+  background: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-rsvp__submit {
+  background: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-rsvp__submit:hover:not(:disabled) {
+  background: var(--ya-forest-deep);
+}
+
+.amber-vow .az-rsvp__success {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-wish {
+  border-bottom-color: rgba(107, 64, 40, 0.1);
+}
+
+.amber-vow .az-wish__avatar {
+  background: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-wish__name {
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-wish__badge--yes {
+  color: var(--ya-sage-ink);
+}
+
+.amber-vow .az-rsvp__more {
+  border-color: rgba(107, 64, 40, 0.18);
+}
+
+.amber-vow .az-rsvp__more:hover:not(:disabled) {
+  background: rgba(107, 64, 40, 0.06);
+  color: var(--ya-forest);
+}
+
+.amber-vow .az-rsvp__skeleton-avatar,
+.amber-vow .az-rsvp__skeleton-lines span {
+  background: rgba(107, 64, 40, 0.09);
+}
+
+.amber-vow .az-choice__option:focus-within {
+  outline-color: var(--ya-sage-ink);
+}
+
+/* --------------------------------------------------------------------------
+   PENUTUP & FOOTER
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-closing {
+  color: var(--ya-cream);
+  background:
+    radial-gradient(70% 60% at 50% 100%, rgba(217, 169, 92, 0.22) 0%, rgba(107, 64, 40, 0) 65%),
+    linear-gradient(170deg, var(--ya-forest-soft) 0%, var(--ya-forest) 52%, var(--ya-forest) 100%);
+}
+
+.amber-vow .az-closing__photo {
+  opacity: 0.28;
+}
+
+.amber-vow .az-closing::after {
+  background: linear-gradient(
+    180deg,
+    rgba(107, 64, 40, 0) 0%,
+    rgba(107, 64, 40, 0.16) 20%,
+    rgba(107, 64, 40, 0.4) 42%,
+    rgba(107, 64, 40, 0.66) 62%,
+    rgba(107, 64, 40, 0.86) 80%,
+    rgba(107, 64, 40, 0.96) 92%,
+    #6b4028 100%
+  );
+}
+
+.amber-vow .az-closing__lines p {
+  color: rgba(250, 244, 236, 0.9);
+}
+
+.amber-vow .az-closing__names {
+  color: var(--ya-cream);
+}
+
+.amber-vow .az-closing__names em {
+  color: var(--ya-sage);
+}
+
+.amber-vow .az-closing__date {
+  color: rgba(217, 188, 140, 0.78);
+}
+
+.amber-vow .az-footer {
+  --az-footer-deep: #4d2c1b;
+  --az-footer-teal: #3a2114;
+  background: linear-gradient(
+    180deg,
+    #6b4028 0%,
+    #6b4028 16%,
+    var(--az-footer-deep) 64%,
+    var(--az-footer-teal) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   KONTROL MELAYANG
+   -------------------------------------------------------------------------- */
+
+.amber-vow .az-backtop {
+  border-color: rgba(217, 188, 140, 0.85);
+  background: rgba(250, 244, 236, 0.94);
+  color: var(--ya-forest);
+  box-shadow: 0 12px 28px -20px rgba(107, 64, 40, 0.6);
+}
+
+.amber-vow .az-backtop:hover,
+.amber-vow .az-backtop:focus-visible {
+  background: var(--ya-forest);
+  color: var(--ya-cream);
+}
+
+.amber-vow :focus-visible {
+  outline-color: var(--ya-sage-ink);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIF: pertahankan aksen beige pada rail & garis saat lebar berubah
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 900px) {
+  .amber-vow .az-rail__line {
+    background: linear-gradient(180deg, rgba(217, 188, 140, 0.95), rgba(217, 188, 140, 0));
+  }
+}
+
+@media (orientation: landscape) {
+  .amber-vow .az-aria-col .az-rsvp__page--write {
+    border-bottom-color: rgba(107, 64, 40, 0.13);
+  }
+}
+
+/* Hero video: tanpa kartu lengkung, teks di area langit yang terang. */
+.amber-vow .ya-hero__stage {
+  align-items: flex-start;
+  height: 100svh;
+  padding-top: 9svh;
+  background: #f3ebe3;
+}
+
+.amber-vow .ya-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.amber-vow .ya-hero__wash {
+  background: radial-gradient(70% 30% at 50% 24%, rgba(250, 244, 236, 0.86) 0%, rgba(250, 244, 236, 0) 100%);
+}
+
+.amber-vow .ya-hero__arch {
+  min-height: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.amber-vow .ya-hero__arch::before,
+.amber-vow .ya-hero__arch-line,
+.amber-vow .ya-hero__crest {
+  display: none;
+}
+
+/* Kunci scroll selama cover tampil, berlaku sejak HTML pertama. */
+html:has(.amber-vow.is-locked) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Nama & tanggal baru masuk di detik ke-6 video (kelas dipasang komponen). */
+.amber-vow .ya-hero__arch,
+.amber-vow .ya-hero__arch * {
+  animation: none;
+}
+
+.amber-vow .ya-hero__arch {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition: opacity 1200ms ease, transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.amber-vow .ya-hero--text .ya-hero__arch {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amber-vow .ya-hero__arch {
+    transition: none;
+  }
+}

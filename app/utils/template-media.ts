@@ -58,6 +58,8 @@ const CAPABILITIES: Record<TemplateComponentName, TemplateMediaCapabilities> = {
   'vintage-jawa': { leftCoverImage: true, heroBackground: true, closingImage: true, storyPhotos: true, gallery: true },
   // Sinema: video latar (poster heroImage), story, galeri, panel kiri; tanpa foto penutup.
   sinema: { leftCoverImage: true, heroBackground: true, closingImage: false, storyPhotos: true, gallery: true, backgroundVideo: true },
+  // Amber Vow: hero video (bisa diganti), tanpa foto hero.
+  'amber-vow': { leftCoverImage: true, heroBackground: false, closingImage: true, storyPhotos: true, gallery: true, backgroundVideo: true },
   // Harum & Ganny: sampul, slide hero dari galeri, latar ayat (heroImage), closing.
   'harum-ganny': { leftCoverImage: false, heroBackground: true, closingImage: true, storyPhotos: false, gallery: true },
   // Riyo & Lukma: hero memakai video bawaan, tanpa galeri; cerita berupa teks.

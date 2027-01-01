@@ -15,6 +15,7 @@ export const SUPPORTED_TEMPLATE_COMPONENTS = [
   'ciela',
   'vintage-jawa',
   'sinema',
+  'amber-vow',
   'harum-ganny',
   'rio-lukma',
   'amalia-fajar',

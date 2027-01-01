@@ -615,6 +615,25 @@ invitations['sinema'] = {
   },
 }
 
+// ── DEMO katalog Amber Vow (URL demo: /amber-vow). Data fiktif.
+invitations['amber-vow'] = {
+  template: 'amber-vow',
+  get data() {
+    const base = invitations['yusuf-anggi']!.data
+    return {
+      ...base,
+      couple: {
+        person1: { ...base.couple.person1, name: 'Damar Prasetyo', shortName: 'Damar' },
+        person2: { ...base.couple.person2, name: 'Laras Widyaningrum', shortName: 'Laras' },
+      },
+      gallery: base.gallery.map((item, index) => ({ src: item.src, alt: `Foto Damar & Laras ${index + 1}` })),
+      gifts: [{ bank: 'Bank BCA', number: '123 456 7890', name: 'Damar' }],
+      giftAddress: { name: 'Damar & Laras', phone: '0812-0000-0000', address: 'Jl. Diponegoro No. 21, Bandung, Jawa Barat' },
+      wishes: [{ name: 'Keluarga Besar', message: 'Selamat menempuh hidup baru, Damar dan Laras!' }],
+    }
+  },
+}
+
 // ── DEMO katalog Yusuf & Anggi (URL demo: /yusuf-anggi).
 // Layout split kiri-kanan seperti Azure Garden Aria; tema visual menyusul.
 // Data fiktif dengan aset dummy /images/gallery.

@@ -54,6 +54,7 @@ export const templateFontKeys: Record<string, FontKey | null> = {
   ciela: 'ciela',
   'vintage-jawa': 'vintage',
   sinema: 'sinema',
+  'amber-vow': 'azure',
   amalia: null,
   'harum-ganny': 'harum',
   'rio-lukma': 'rio',

@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import { getInvitation } from '~/data/invitations'
 import { isDemoInvitationSlug } from '~/data/demo'
-import { templates, getTemplateBySlug } from '~/data/templates'
+import { templates, getTemplateBySlug, demoPath, resolveDemoSlug } from '~/data/templates'
 import { resolveTemplateComponent } from '~/components/invitation/templates/registry'
 import { contentToInvitationData } from '~/utils/invitation-mapping'
 import { applyTemplateDemoPhotos } from '~/utils/template-demo'
@@ -54,7 +54,15 @@ interface PublicTemplateDemoPayload {
 }
 
 const route = useRoute()
-const slug = String(route.params.slug ?? '')
+const urlSlug = String(route.params.slug ?? '')
+// Alamat demo memakai nama template; data & API tetap memakai slug internal.
+const slug = resolveDemoSlug(urlSlug)
+
+// Alamat lama (mis. `/yusuf-anggi`) dialihkan ke nama template.
+if (slug === urlSlug && demoPath(slug) !== `/${urlSlug}`) {
+  await navigateTo({ path: demoPath(slug), query: route.query, hash: route.hash }, { redirectCode: 301 })
+}
+
 const staticInvitation = getInvitation(slug)
 const staticTemplate = getTemplateBySlug(slug)
 
@@ -214,7 +222,7 @@ useHead({
       ...templateFontUrls(templateComponentName),
       ...(isThemeable(templateComponentName) ? themeFontUrls(theme.value) : []),
     ]),
-    { rel: 'canonical', href: `${siteConfig.url}/${slug}` },
+    { rel: 'canonical', href: `${siteConfig.url}/${urlSlug}` },
   ],
   htmlAttrs: { class: 'template-route' },
 })
@@ -225,7 +233,7 @@ useSeoMeta({
   ogDescription: staticTemplate?.description ?? description,
   ogImage,
   ogImageAlt: `Undangan ${coupleTitle}`,
-  ogUrl: `${siteConfig.url}/${slug}`,
+  ogUrl: `${siteConfig.url}/${urlSlug}`,
   twitterCard: 'summary_large_image',
   twitterTitle: `${title} | ${siteConfig.brand}`,
   twitterDescription: staticTemplate?.description ?? description,

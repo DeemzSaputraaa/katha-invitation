@@ -13,6 +13,7 @@ export const ADMIN_TEMPLATE_COMPONENTS = [
   { value: 'rio-lukma', label: 'Midnight Butterfly - bunga, video hero, biru tua' },
   { value: 'amalia-fajar', label: 'Blossom Gate - pintu floral, pink biru' },
   { value: 'sinema', label: 'Velvet Cinema - latar video penuh layar' },
+  { value: 'amber-vow', label: 'Amber Vow - layout Emerald Vow, cokelat keemasan, video hero' },
 ] as const
 
 export const ADMIN_TEMPLATE_CATEGORIES = [

@@ -1,11 +1,27 @@
 import { describe, expect, it } from 'vitest'
 import { isDemoInvitationSlug } from '../../app/data/demo'
-import { templates } from '../../app/data/templates'
+import { catalogTemplates, demoPath, resolveDemoSlug, templates } from '../../app/data/templates'
+import { RESERVED_INVITATION_SLUGS } from '../../server/utils/slug'
 
 describe('isDemoInvitationSlug', () => {
   it('menganggap semua slug template katalog sebagai demo', () => {
     for (const template of templates) {
       expect(isDemoInvitationSlug(template.slug)).toBe(true)
+    }
+  })
+
+  it('memberi alamat demo sesuai nama template', () => {
+    expect(demoPath('yusuf-anggi')).toBe('/emerald-vow')
+    expect(demoPath('rosalia')).toBe('/rose-royale')
+    expect(resolveDemoSlug('emerald-vow')).toBe('yusuf-anggi')
+    expect(demoPath('tema-admin')).toBe('/tema-admin')
+  })
+
+  it('mencadangkan semua alamat demo dan menganggapnya demo', () => {
+    for (const template of catalogTemplates) {
+      const urlSlug = demoPath(template.slug).slice(1)
+      expect(isDemoInvitationSlug(urlSlug)).toBe(true)
+      expect(RESERVED_INVITATION_SLUGS.has(urlSlug)).toBe(true)
     }
   })
 

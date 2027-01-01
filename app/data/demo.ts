@@ -1,4 +1,4 @@
-import { templates } from './templates'
+import { demoUrlSlugs, templates } from './templates'
 
 /**
  * Slug yang URL-nya adalah DEMO katalog, bukan undangan di database.
@@ -13,6 +13,7 @@ import { templates } from './templates'
 const demoTemplateSlugs = new Set<string>([
   ...templates.map(template => template.slug),
   'amalia',
+  ...Object.keys(demoUrlSlugs),
 ])
 
 export function isDemoInvitationSlug(slug: string): boolean {

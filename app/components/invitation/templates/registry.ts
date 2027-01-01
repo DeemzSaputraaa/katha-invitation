@@ -11,6 +11,7 @@ import NoirGoldTemplate from './NoirGoldTemplate.vue'
 import CielaTemplate from './CielaTemplate.vue'
 import VintageJawaTemplate from './VintageJawaTemplate.vue'
 import SinemaTemplate from './SinemaTemplate.vue'
+import AmberVowTemplate from './AmberVowTemplate.vue'
 import HarumGannyTemplate from './HarumGannyTemplate.vue'
 import RioLukmaTemplate from './RioLukmaTemplate.vue'
 import AmaliaFajarTemplate from './AmaliaFajarTemplate.vue'
@@ -34,6 +35,7 @@ export const templateRegistry: Record<TemplateComponentName, Component> = {
   ciela: CielaTemplate,
   'vintage-jawa': VintageJawaTemplate,
   sinema: SinemaTemplate,
+  'amber-vow': AmberVowTemplate,
   'harum-ganny': HarumGannyTemplate,
   'rio-lukma': RioLukmaTemplate,
   'amalia-fajar': AmaliaFajarTemplate,

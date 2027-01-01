@@ -179,6 +179,15 @@ const templateSeeds = [
     previewImage: '/images/templates/preview/amalia-fajar.webp',
     sortOrder: 130,
   },
+  {
+    slug: 'amber-vow',
+    component: 'amber-vow',
+    name: 'Amber Vow',
+    category: 'Floral',
+    description: 'Layout split seperti Emerald Vow dalam warna cokelat keemasan, dengan video hero bernuansa Jawa: air terjun, gunungan, wayang, dan joglo.',
+    previewImage: '/images/templates/preview/amber-vow.webp',
+    sortOrder: 66,
+  },
 ]
 
 async function main() {

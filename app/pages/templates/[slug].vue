@@ -3,14 +3,14 @@
 </template>
 
 <script setup lang="ts">
-import { getTemplateBySlug } from '~/data/templates'
+import { demoPath, getTemplateBySlug, resolveDemoSlug } from '~/data/templates'
 
 const route = useRoute()
-const slug = String(route.params.slug ?? '')
+const slug = resolveDemoSlug(String(route.params.slug ?? ''))
 
 if (!getTemplateBySlug(slug)) {
   throw createError({ statusCode: 404, statusMessage: 'Template tidak ditemukan' })
 }
 
-await navigateTo({ path: `/${slug}`, query: route.query, hash: route.hash }, { redirectCode: 301 })
+await navigateTo({ path: demoPath(slug), query: route.query, hash: route.hash }, { redirectCode: 301 })
 </script>

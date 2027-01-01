@@ -29,7 +29,7 @@
       <div class="mt-5 flex gap-2.5 pt-1">
         <NuxtLink
           v-if="!template.portfolioOnly"
-          :to="`/${template.slug}`"
+          :to="demoPath(template.slug)"
           target="_blank"
           rel="noopener"
           class="inline-flex flex-1 items-center justify-center rounded-full border border-brand/30 px-4 py-2.5 text-sm font-bold text-brand-ink transition hover:border-brand hover:bg-brand-soft/50"
@@ -49,7 +49,7 @@
         </a>
         <a
           v-else
-          :href="template.externalUrl ?? `/${template.slug}`"
+          :href="template.externalUrl ?? demoPath(template.slug)"
           target="_blank"
           rel="noopener"
           class="inline-flex flex-1 items-center justify-center rounded-full border border-brand/30 px-4 py-2.5 text-sm font-bold text-brand-ink transition hover:border-brand hover:bg-brand-soft/50"
@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import type { CatalogTemplate } from '~/data/templates'
+import { demoPath, type CatalogTemplate } from '~/data/templates'
 import { useWhatsApp } from '~/composables/useWhatsApp'
 
 const props = defineProps<{

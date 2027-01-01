@@ -184,6 +184,7 @@ export type TemplateComponentName =
   | 'ciela'
   | 'vintage-jawa'
   | 'sinema'
+  | 'amber-vow'
   | 'harum-ganny'
   | 'rio-lukma'
   | 'amalia-fajar'

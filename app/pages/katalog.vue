@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 import { siteConfig } from '~/data/site'
-import { catalogTemplates as templates } from '~/data/templates'
+import { demoPath, catalogTemplates as templates } from '~/data/templates'
 
 const pageUrl = `${siteConfig.url}/katalog`
 const description = 'Jelajahi desain undangan digital Katha dan buka demo setiap template sebelum memilih.'
@@ -28,7 +28,7 @@ const structuredData = {
     itemListElement: templates.map((template, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: `${siteConfig.url}/${template.slug}`,
+      url: `${siteConfig.url}${demoPath(template.slug)}`,
       name: `Undangan digital ${template.name}`,
       description: template.description,
     })),
