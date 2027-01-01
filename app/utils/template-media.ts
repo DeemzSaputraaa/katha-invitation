@@ -52,6 +52,14 @@ const CAPABILITIES: Record<TemplateComponentName, TemplateMediaCapabilities> = {
   'noir-gold': { leftCoverImage: false, heroBackground: true, closingImage: true, storyPhotos: true, gallery: true },
   // Ciela: hero foto (heroSlides), story foto, galeri, closing.
   ciela: { leftCoverImage: false, heroBackground: true, closingImage: true, storyPhotos: true, gallery: true },
+  // Vintage Jawa: foto ayat (heroImage), story, galeri, panel kiri, closing.
+  'vintage-jawa': { leftCoverImage: true, heroBackground: true, closingImage: true, storyPhotos: true, gallery: true },
+  // Harum & Ganny: sampul, slide hero dari galeri, latar ayat (heroImage), closing.
+  'harum-ganny': { leftCoverImage: false, heroBackground: true, closingImage: true, storyPhotos: false, gallery: true },
+  // Riyo & Lukma: hero memakai video bawaan, tanpa galeri; cerita berupa teks.
+  'rio-lukma': { leftCoverImage: false, heroBackground: false, closingImage: true, storyPhotos: false, gallery: false },
+  // Amalia & Fajar: foto cutout pada hero (cover) dan penutup, tanpa galeri/cerita.
+  'amalia-fajar': { leftCoverImage: false, heroBackground: false, closingImage: true, storyPhotos: false, gallery: false },
 }
 
 export function getTemplateMediaCapabilities(component?: string | null): TemplateMediaCapabilities {

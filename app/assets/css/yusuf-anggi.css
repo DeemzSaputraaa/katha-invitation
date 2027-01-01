@@ -522,50 +522,20 @@
   opacity: 0.84;
 }
 
-.yusuf-anggi .ya-hero__cue {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 54px;
-  margin-top: clamp(20px, 5.4cqw, 36px);
-  border: 1.4px solid rgba(47, 79, 47, 0.42);
-  border-radius: 999px;
-  background: rgba(248, 248, 245, 0.34);
-  color: var(--ya-forest);
-  transition:
-    background 240ms ease,
-    border-color 240ms ease,
-    color 240ms ease;
-}
-
-.yusuf-anggi .ya-hero__cue svg {
-  width: 16px;
-  height: 16px;
-  animation: ya-hero-cue 2.4s ease-in-out infinite;
-}
-
-.yusuf-anggi .ya-hero__cue:hover,
-.yusuf-anggi .ya-hero__cue:focus-visible {
-  border-color: var(--ya-forest);
-  background: var(--ya-forest);
-  color: var(--ya-cream);
-}
-
-@keyframes ya-hero-cue {
-  0%,
-  100% {
-    transform: translateY(-2px);
-  }
-
-  50% {
-    transform: translateY(3px);
-  }
-}
-
 .yusuf-anggi .ya-hero__intro {
   padding-block: clamp(46px, 10cqw, 76px) clamp(40px, 9cqw, 64px);
   text-align: center;
+}
+
+/* Sambutan, pembuka & ayat: fade in sambil zoom in saat masuk layar. */
+.yusuf-anggi .ya-hero__intro [data-az-reveal] {
+  transform: scale(0.82);
+  transition-duration: 1100ms;
+  transition-delay: calc(var(--az-i, 0) * 160ms);
+}
+
+.yusuf-anggi .ya-hero__intro [data-az-reveal].is-revealed {
+  transform: none;
 }
 
 /* Mobile portrait: hero dibuat lebih ringkas. Sebelumnya kartu lengkung
@@ -596,18 +566,12 @@
   .yusuf-anggi .ya-hero__names {
     font-size: clamp(1.75rem, 8.8cqw, 2.5rem);
   }
-
-  .yusuf-anggi .ya-hero__cue {
-    width: 30px;
-    height: 50px;
-    margin-top: clamp(16px, 4.4cqw, 28px);
-  }
 }
 
 /* --------------------------------------------------------------------------
    HERO — animasi masuk (dipicu class `.ya-hero--entering`, lihat template).
-   Murni fade in (tanpa zoom/geser): latar muncul lebih dulu, baru kartu
-   "The Wedding Of" menyusul dengan tempo yang lebih pelan.
+   Latar muncul lebih dulu (fade in), lalu kartu "The Wedding Of", terakhir
+   bunga naik dari bawah sambil membesar.
    Semua state dasar tetap terlihat supaya tanpa animasi (prerender, JS mati,
    prefers-reduced-motion) hero tidak pernah kosong.
    -------------------------------------------------------------------------- */
@@ -623,7 +587,22 @@
 /* Bunga menyusul setelah kartu selesai digaris, jadi tidak berebut perhatian
    dengan proses "menggaris" tepi kartu. */
 .yusuf-anggi .ya-hero--entering .ya-hero__florals {
-  animation: ya-hero-fade-in 2400ms ease-out 3400ms both;
+  transform-origin: 50% 100%;
+  animation: ya-hero-florals-rise 2400ms cubic-bezier(0.22, 1, 0.36, 1) 3400ms both;
+}
+
+@keyframes ya-hero-florals-rise {
+  from {
+    opacity: 0;
+    translate: 0 28%;
+    scale: 0.55;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
 }
 
 /* Kartu: badan kartu (kaca) memudar masuk, sementara garis tepinya
@@ -683,10 +662,6 @@
 
 .yusuf-anggi .ya-hero--entering .ya-hero__date {
   animation-delay: 4200ms;
-}
-
-.yusuf-anggi .ya-hero--entering .ya-hero__cue {
-  animation-delay: 4350ms;
 }
 
 @keyframes ya-hero-fade-in {

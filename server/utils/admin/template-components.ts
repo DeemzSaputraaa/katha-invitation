@@ -13,6 +13,10 @@ export const SUPPORTED_TEMPLATE_COMPONENTS = [
   'yusuf-anggi',
   'noir-gold',
   'ciela',
+  'vintage-jawa',
+  'harum-ganny',
+  'rio-lukma',
+  'amalia-fajar',
 ] as const
 
 export type SupportedTemplateComponent = (typeof SUPPORTED_TEMPLATE_COMPONENTS)[number]

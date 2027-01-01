@@ -556,6 +556,37 @@ if (azureGardenDemo) {
   }
 }
 
+// ── DEMO katalog Vintage Jawa (URL demo: /vintage-jawa). Data fiktif.
+invitations['vintage-jawa'] = {
+  template: 'vintage-jawa',
+  get data() {
+    const base = invitations['yusuf-anggi']!.data
+    return {
+      ...base,
+      couple: {
+        person1: { ...base.couple.person1, name: 'Raden Bagas Pratama', shortName: 'Bagas' },
+        person2: { ...base.couple.person2, name: 'Sekar Ayu Lestari', shortName: 'Sekar' },
+      },
+      heroImage: '/images/gallery/berdua3.jpg',
+      verse: {
+        source: 'Q.S. Ar-Rum : 21',
+        text: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
+      },
+      liveStream: { url: 'https://instagram.com', label: 'Tonton di Instagram' },
+      gallery: base.gallery.map((item, index) => ({ src: item.src, alt: `Foto Bagas & Sekar ${index + 1}` })),
+      gifts: [
+        { bank: 'Bank BCA', number: '123 456 7890', name: 'Bagas' },
+        { bank: 'Bank Mandiri', number: '098 765 4321', name: 'Sekar' },
+      ],
+      giftAddress: { name: 'Bagas & Sekar', phone: '0812-0000-0000', address: 'Jl. Diponegoro No. 21, Bandung, Jawa Barat' },
+      wishes: [
+        { name: 'Keluarga Wiryo', message: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' },
+        { name: 'Sasha & Dimas', message: 'Selamat menempuh hidup baru, Bagas dan Sekar!' },
+      ],
+    }
+  },
+}
+
 // ── DEMO katalog Yusuf & Anggi (URL demo: /yusuf-anggi).
 // Layout split kiri-kanan seperti Azure Garden Aria; tema visual menyusul.
 // Data fiktif dengan aset dummy /images/gallery.
@@ -770,6 +801,299 @@ invitations['noir-gold'] = {
       'Keluarga Besar Bpk. Hendra Saputra & Ibu Ratna Wulandari',
       'Turut mengundang: Segenap keluarga besar.',
     ],
+  },
+}
+
+// ── DEMO katalog /harum-ganny (data fiktif). Jangan diedit per undangan.
+invitations['harum-ganny'] = {
+  template: 'harum-ganny',
+  data: {
+    greeting: "Assalamu’alaikum warahmatullahi wabarakatuh",
+    invitationLabel: "The Wedding Of",
+    couple: {
+      person1: {
+        name: "Nadia Ayu",
+        shortName: "Nadia",
+        gender: "wanita",
+        parents: "Putri Pertama dari Bapak Hendra & Ibu Ratna",
+        photo: "/images/gallery/mempelaiwanita.jpg"
+      },
+      person2: {
+        name: "Bima Arya",
+        shortName: "Bima",
+        gender: "pria",
+        parents: "Putra Terakhir dari Bapak Agus & Ibu Siti",
+        photo: "/images/gallery/mempelaipria.jpg"
+      }
+    },
+    dateLabel: "Sabtu, 19 Juni 2027",
+    shortDateLabel: "19 . 06 . 2027",
+    countdownTo: "2027-06-19T08:00:00+07:00",
+    coverImage: "/images/gallery/berdua1.jpg",
+    closingImage: "/images/gallery/berdua6.jpg",
+    heroImage: "/images/gallery/berdua5.jpg",
+    heroSlides: [
+      {
+        src: "/images/gallery/berdua2.jpg",
+        alt: "Foto pasangan"
+      },
+      {
+        src: "/images/gallery/berdua3.jpg",
+        alt: "Foto pasangan"
+      },
+      {
+        src: "/images/gallery/berdua4.jpg",
+        alt: "Foto pasangan"
+      },
+      {
+        src: "/images/gallery/berdua1.jpg",
+        alt: "Foto pasangan"
+      }
+    ],
+    musicUrl: "/audio/harum-ganny.mp3",
+    venue: {
+      name: "Kediaman Mempelai Wanita",
+      address: "Jl. Kenanga No. 8, Desa Sukamaju, Kec. Ciawi, Kab. Bogor, Jawa Barat",
+      mapsUrl: "https://maps.google.com/?q=Ciawi+Bogor"
+    },
+    events: [
+      {
+        title: "Akad Nikah",
+        date: "Sabtu, 19 Juni 2027",
+        time: "08.00 – 09.00 WIB",
+        venue: "Kediaman Mempelai Wanita",
+        address: "Ciawi, Bogor"
+      },
+      {
+        title: "Resepsi",
+        date: "Sabtu, 19 Juni 2027",
+        time: "10.00 – 11.00 WIB",
+        venue: "Kediaman Mempelai Wanita",
+        address: "Ciawi, Bogor"
+      }
+    ],
+    story: [],
+    gallery: [
+      {
+        src: "/images/gallery/berdua1.jpg",
+        alt: "Momen Nadia & Bima 1"
+      },
+      {
+        src: "/images/gallery/berdua2.jpg",
+        alt: "Momen Nadia & Bima 2"
+      },
+      {
+        src: "/images/gallery/berdua3.jpg",
+        alt: "Momen Nadia & Bima 3"
+      },
+      {
+        src: "/images/gallery/berdua4.jpg",
+        alt: "Momen Nadia & Bima 4"
+      },
+      {
+        src: "/images/gallery/berdua5.jpg",
+        alt: "Momen Nadia & Bima 5"
+      },
+      {
+        src: "/images/gallery/berdua6.jpg",
+        alt: "Momen Nadia & Bima 6"
+      }
+    ],
+    gifts: [
+      {
+        bank: "Bank BRI",
+        number: "0000 0000 0000 000",
+        name: "Nadia Ayu"
+      }
+    ],
+    giftAddress: {
+      name: "Nadia Ayu",
+      phone: "0812-0000-0000",
+      address: "Jl. Kenanga No. 8, Ciawi, Bogor"
+    },
+    verse: {
+      source: "Q.S. Ar-Rum : 21",
+      text: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."
+    },
+    wishes: [
+      {
+        name: "Keluarga Pratama",
+        message: "Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah."
+      }
+    ],
+    opening: [
+      "Teriring rasa syukur dan mengharap ridho Allah SWT, dengan segala kerendahan hati kami bermaksud mengundang Bapak/Ibu/Sahabat untuk hadir pada acara pernikahan kami."
+    ],
+    closing: [
+      "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai."
+    ]
+  },
+}
+
+// ── DEMO katalog /rio-lukma (data fiktif). Jangan diedit per undangan.
+invitations['rio-lukma'] = {
+  template: 'rio-lukma',
+  data: {
+    greeting: "Assalamu’alaikum warahmatullahi wabarakatuh",
+    invitationLabel: "The Wedding Of",
+    couple: {
+      person1: {
+        name: "Bima Arya",
+        shortName: "Bima",
+        gender: "pria",
+        parents: "Putra Pertama dari Bapak Agus & Ibu Siti",
+        photo: "/images/gallery/mempelaipria.jpg"
+      },
+      person2: {
+        name: "Nadia Ayu",
+        shortName: "Nadia",
+        gender: "wanita",
+        parents: "Putri Ketiga dari Bapak Hendra & Ibu Ratna",
+        photo: "/images/gallery/mempelaiwanita.jpg"
+      }
+    },
+    dateLabel: "Sabtu, 19 Juni 2027",
+    shortDateLabel: "19 . 06 . 2027",
+    countdownTo: "2027-06-19T08:00:00+07:00",
+    coverImage: "/images/gallery/berdua1.jpg",
+    closingImage: "/images/gallery/berdua6.jpg",
+    musicUrl: "/audio/amalia-kasih-putih.mp3",
+    venue: {
+      name: "Kediaman Mempelai Wanita",
+      address: "Jl. Kenanga No. 8, Desa Sukamaju, Kec. Ciawi, Kab. Bogor, Jawa Barat",
+      mapsUrl: "https://maps.google.com/?q=Ciawi+Bogor"
+    },
+    events: [
+      {
+        title: "Akad Nikah",
+        date: "Sabtu, 19 Juni 2027",
+        time: "08.00 – 09.00 WIB",
+        venue: "Kediaman Mempelai Wanita",
+        address: "Ciawi, Bogor"
+      },
+      {
+        title: "Resepsi",
+        date: "Sabtu, 19 Juni 2027",
+        time: "10.00 – 11.00 WIB",
+        venue: "Kediaman Mempelai Wanita",
+        address: "Ciawi, Bogor"
+      }
+    ],
+    story: [
+      {
+        year: "2026",
+        title: "Cerita kami",
+        text: "Pertemuan sederhana yang tak pernah kami rencanakan menjadi awal dari cerita yang panjang. Kini, kami siap memulai babak baru bersama-sama dan selamanya."
+      }
+    ],
+    gallery: [],
+    gifts: [
+      {
+        bank: "Bank BRI",
+        number: "0000 0000 0000 000",
+        name: "Nadia Ayu"
+      }
+    ],
+    giftAddress: {
+      name: "Nadia Ayu",
+      phone: "0812-0000-0000",
+      address: "Jl. Kenanga No. 8, Ciawi, Bogor"
+    },
+    verse: {
+      source: "Q.S. Ar-Rum : 21",
+      text: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."
+    },
+    wishes: [
+      {
+        name: "Keluarga Pratama",
+        message: "Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah."
+      }
+    ],
+    opening: [
+      "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:"
+    ],
+    closing: [
+      "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restunya untuk pernikahan kami."
+    ]
+  },
+}
+
+// ── DEMO katalog /amalia-fajar (data fiktif). Jangan diedit per undangan.
+invitations['amalia-fajar'] = {
+  template: 'amalia-fajar',
+  data: {
+    greeting: "Assalamu’alaikum warahmatullahi wabarakatuh",
+    invitationLabel: "The Wedding Of",
+    couple: {
+      person1: {
+        name: "Nadia Ayu Lestari",
+        shortName: "Nadia",
+        gender: "wanita",
+        parents: "Putri dari Bapak Hendra & Ibu Ratna",
+        photo: "/images/gallery/mempelaiwanita.jpg"
+      },
+      person2: {
+        name: "Bima Arya Saputra",
+        shortName: "Bima",
+        gender: "pria",
+        parents: "Putra dari Bapak Agus & Ibu Siti",
+        photo: "/images/gallery/mempelaipria.jpg"
+      }
+    },
+    dateLabel: "Sabtu, 19 Juni 2027",
+    shortDateLabel: "19 . 06 . 2027",
+    countdownTo: "2027-06-19T08:00:00+07:00",
+    coverImage: "/images/templates/amalia/couple.webp",
+    closingImage: "/images/templates/amalia/closing.webp",
+    musicUrl: "/audio/amalia-kasih-putih.mp3",
+    musicTracks: [
+      {
+        title: "Kasih Putih",
+        artist: "Glenn Fredly",
+        src: "/audio/amalia-kasih-putih.mp3"
+      },
+      {
+        title: "Yang Terbaik Bagimu",
+        artist: "Ada Band",
+        src: "/audio/amalia-yang-terbaik-bagimu.mp3"
+      }
+    ],
+    venue: {
+      name: "Kediaman Mempelai Wanita",
+      address: "Jl. Kenanga No. 8, Desa Sukamaju, Kec. Ciawi, Kab. Bogor, Jawa Barat",
+      mapsUrl: "https://maps.google.com/?q=Ciawi+Bogor"
+    },
+    events: [
+      {
+        title: "Akad Nikah",
+        date: "Sabtu, 19 Juni 2027",
+        time: "08.00 – 09.00 WIB",
+        venue: "Kediaman Mempelai Wanita",
+        address: "Ciawi, Bogor"
+      },
+      {
+        title: "Walimatul Ursy",
+        date: "Sabtu, 19 Juni 2027",
+        time: "10.00 – 11.00 WIB",
+        venue: "Kediaman Mempelai Wanita",
+        address: "Ciawi, Bogor"
+      }
+    ],
+    story: [],
+    gallery: [],
+    gifts: [],
+    wishes: [
+      {
+        name: "Keluarga Pratama",
+        message: "Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah."
+      }
+    ],
+    opening: [
+      "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami."
+    ],
+    closing: [
+      "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai."
+    ]
   },
 }
 

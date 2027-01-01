@@ -200,7 +200,7 @@ import InvitationFooter from '../sections/InvitationFooter.vue'
 import InvitationMusic from '../sections/InvitationMusic.vue'
 
 withDefaults(defineProps<{ data: InvitationData; templateName?: string }>(), {
-  templateName: 'Rosalia',
+  templateName: 'Rosé Royale',
 })
 
 /** Heading khas Rosalia: serif tegak, huruf besar, ber-tracking. */

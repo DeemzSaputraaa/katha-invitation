@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { siteConfig } from '~/data/site'
 import { faqs } from '~/data/faq'
-import { templates } from '~/data/templates'
+import { catalogTemplates as templates } from '~/data/templates'
 
 const pageUrl = `${siteConfig.url}/`
 

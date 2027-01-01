@@ -9,6 +9,10 @@ import AzureGardenAriaTemplate from './AzureGardenAriaTemplate.vue'
 import YusufAnggiTemplate from './YusufAnggiTemplate.vue'
 import NoirGoldTemplate from './NoirGoldTemplate.vue'
 import CielaTemplate from './CielaTemplate.vue'
+import VintageJawaTemplate from './VintageJawaTemplate.vue'
+import HarumGannyTemplate from './HarumGannyTemplate.vue'
+import RioLukmaTemplate from './RioLukmaTemplate.vue'
+import AmaliaFajarTemplate from './AmaliaFajarTemplate.vue'
 
 /**
  * Registry template — static import (bukan dynamic import) agar
@@ -27,6 +31,10 @@ export const templateRegistry: Record<TemplateComponentName, Component> = {
   'yusuf-anggi': YusufAnggiTemplate,
   'noir-gold': NoirGoldTemplate,
   ciela: CielaTemplate,
+  'vintage-jawa': VintageJawaTemplate,
+  'harum-ganny': HarumGannyTemplate,
+  'rio-lukma': RioLukmaTemplate,
+  'amalia-fajar': AmaliaFajarTemplate,
 }
 
 export function resolveTemplateComponent(name: string): Component | undefined {

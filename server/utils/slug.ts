@@ -42,6 +42,10 @@ export const RESERVED_INVITATION_SLUGS = new Set([
   'yusuf-anggi',
   'noir-gold',
   'ciela',
+  'vintage-jawa',
+  'harum-ganny',
+  'rio-lukma',
+  'amalia-fajar',
   // Undangan demo statis.
   'amalia',
   'budi-sinta',

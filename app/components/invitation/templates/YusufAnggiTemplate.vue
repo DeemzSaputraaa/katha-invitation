@@ -139,12 +139,6 @@
                 </h1>
 
                 <p v-if="data.dateLabel" class="ya-hero__date">{{ data.dateLabel }}</p>
-
-                <a :href="cueHref" class="ya-hero__cue" aria-label="Gulir ke bagian berikutnya">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </a>
               </div>
             </div>
 
@@ -562,7 +556,7 @@ import AzureRsvp from './azure/AzureRsvp.vue'
 import AzureVideo from './azure/AzureVideo.vue'
 
 const props = withDefaults(defineProps<{ data: InvitationData, templateName?: string }>(), {
-  templateName: 'Yusuf & Anggi',
+  templateName: 'Emerald Vow',
 })
 
 type Phase = 'initial' | 'opening' | 'opened'
@@ -662,11 +656,6 @@ const heroIntroVisible = computed(() => Boolean(
   || props.data.verse?.text,
 ))
 
-/**
- * Panah di dasar hero menggulir ke sambutan; bila sambutan kosong, langsung
- * ke section mempelai agar panah tidak pernah menjadi tautan mati.
- */
-const cueHref = computed(() => (heroIntroVisible.value ? '#az-hero-intro' : '#az-couple'))
 const countdown = useCountdown(props.data.countdownTo || '')
 const { days, hours, minutes, seconds, passed, ready } = countdown
 const reduceMotion = ref(false)

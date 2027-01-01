@@ -86,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { templateCategories, templates, type TemplateFilter } from '~/data/templates'
+import { templateCategories, catalogTemplates, type TemplateFilter } from '~/data/templates'
 import { useWhatsApp } from '~/composables/useWhatsApp'
 
 const props = defineProps<{
@@ -97,11 +97,11 @@ const props = defineProps<{
 const activeFilter = ref<TemplateFilter>('Semua')
 
 const filtered = computed(() => {
-  if (activeFilter.value === 'Semua') return templates
-  return templates.filter((t) => t.category === activeFilter.value)
+  if (activeFilter.value === 'Semua') return catalogTemplates
+  return catalogTemplates.filter((t) => t.category === activeFilter.value)
 })
 
-const visibleTemplates = computed(() => props.preview ? templates.slice(0, 3) : filtered.value)
+const visibleTemplates = computed(() => props.preview ? catalogTemplates.slice(0, 3) : filtered.value)
 
 const { general } = useWhatsApp()
 const waGeneral = general('Halo Katha, saya ingin konsultasi memilih template undangan digital.')

@@ -120,7 +120,7 @@ import InvitationClosing from '../sections/InvitationClosing.vue'
 import InvitationFooter from '../sections/InvitationFooter.vue'
 import InvitationMusic from '../sections/InvitationMusic.vue'
 
-withDefaults(defineProps<{ data: InvitationData; templateName?: string }>(), { templateName: 'Florena' })
+withDefaults(defineProps<{ data: InvitationData; templateName?: string }>(), { templateName: 'Evergreen' })
 
 const heading = 'font-serif text-4xl font-normal leading-tight'
 const route = useRoute()

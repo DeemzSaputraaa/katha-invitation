@@ -1,13 +1,17 @@
 export const ADMIN_TEMPLATE_COMPONENTS = [
-  { value: 'aurelia', label: 'Aurelia - editorial mewah' },
-  { value: 'florena', label: 'Florena - botanical romantis' },
-  { value: 'rosalia', label: 'Rosalia - blush & wine rose' },
+  { value: 'aurelia', label: 'Celestine - editorial mewah' },
+  { value: 'florena', label: 'Evergreen - botanical romantis' },
+  { value: 'rosalia', label: 'Rosé Royale - blush & wine rose' },
   { value: 'amalia', label: 'Amalia - kaligrafi floral' },
-  { value: 'azure-garden', label: 'Azure Garden - botanical biru premium' },
-  { value: 'azure-garden-aria', label: 'Azure Garden Aria - Azure Garden layout split' },
-  { value: 'yusuf-anggi', label: 'Yusuf & Anggi - layout split Azure Garden Aria' },
-  { value: 'noir-gold', label: 'Noir Gold - hitam putih gold, editorial tanpa bunga' },
-  { value: 'ciela', label: 'Ciela - pink biru, layout kanan-kiri, tanpa bunga' },
+  { value: 'azure-garden', label: 'Sapphire Bloom - botanical biru premium' },
+  { value: 'azure-garden-aria', label: 'Sapphire Serenade - Sapphire Bloom layout split' },
+  { value: 'yusuf-anggi', label: 'Emerald Vow - layout split Sapphire Serenade' },
+  { value: 'noir-gold', label: 'Onyx Imperial - hitam putih gold, editorial tanpa bunga' },
+  { value: 'ciela', label: 'Lumière - pink biru, layout kanan-kiri, tanpa bunga' },
+  { value: 'vintage-jawa', label: 'Kraton Heritage - marun, krem & emas bernuansa Jawa' },
+  { value: 'harum-ganny', label: 'Ivory Memoir - coklat ivory, hero slideshow' },
+  { value: 'rio-lukma', label: 'Midnight Butterfly - bunga, video hero, biru tua' },
+  { value: 'amalia-fajar', label: 'Blossom Gate - pintu floral, pink biru' },
 ] as const
 
 export const ADMIN_TEMPLATE_CATEGORIES = [
@@ -23,4 +27,5 @@ export const ADMIN_MUSIC_PRESETS = [
   { label: 'Dvořák — Romantic Pieces I', value: '/audio/romantic-pieces-1.mp3' },
   { label: 'Amalia — Kasih Putih', value: '/audio/amalia-kasih-putih.mp3' },
   { label: 'Amalia — Yang Terbaik Bagimu', value: '/audio/amalia-yang-terbaik-bagimu.mp3' },
+  { label: 'Satu Shaf di Belakangku (Harum & Ganny)', value: '/audio/harum-ganny.mp3' },
 ] as const

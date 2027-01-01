@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 import { siteConfig } from '~/data/site'
-import { templates } from '~/data/templates'
+import { catalogTemplates as templates } from '~/data/templates'
 
 const pageUrl = `${siteConfig.url}/katalog`
 const description = 'Jelajahi desain undangan digital Katha dan buka demo setiap template sebelum memilih.'

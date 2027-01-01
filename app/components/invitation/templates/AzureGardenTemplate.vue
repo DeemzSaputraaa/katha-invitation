@@ -571,7 +571,7 @@ import AzureVideo from './azure/AzureVideo.vue'
 import FloralDecoration from './azure/FloralDecoration.vue'
 
 const props = withDefaults(defineProps<{ data: InvitationData, templateName?: string }>(), {
-  templateName: 'Azure Garden',
+  templateName: 'Sapphire Bloom',
 })
 
 type Phase = 'initial' | 'opening' | 'opened'

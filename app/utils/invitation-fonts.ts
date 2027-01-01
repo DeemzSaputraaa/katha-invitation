@@ -30,6 +30,12 @@ export const fontLinks = {
     'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap',
   ciela:
     'https://fonts.googleapis.com/css2?family=Prata&family=Outfit:wght@300;400;500;600&display=swap',
+  harum:
+    'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap',
+  rio:
+    'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap',
+  vintage:
+    'https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap',
 } as const
 
 export type FontKey = keyof typeof fontLinks
@@ -44,7 +50,11 @@ export const templateFontKeys: Record<string, FontKey | null> = {
   'yusuf-anggi': 'azure',
   'noir-gold': 'noir',
   ciela: 'ciela',
+  'vintage-jawa': 'vintage',
   amalia: null,
+  'harum-ganny': 'harum',
+  'rio-lukma': 'rio',
+  'amalia-fajar': null,
 }
 
 /**

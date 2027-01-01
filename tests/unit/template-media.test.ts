@@ -29,11 +29,20 @@ describe('kapabilitas media template', () => {
       'yusuf-anggi',
       'noir-gold',
       'ciela',
+      'vintage-jawa',
     ]) {
       const caps = getTemplateMediaCapabilities(component)
       expect(caps.closingImage).toBe(true)
       expect(caps.storyPhotos).toBe(true)
       expect(caps.gallery).toBe(true)
+    }
+  })
+
+  it('template hasil port hanya membuka media yang dirender', () => {
+    expect(getTemplateMediaCapabilities('harum-ganny').gallery).toBe(true)
+    for (const component of ['rio-lukma', 'amalia-fajar']) {
+      expect(getTemplateMediaCapabilities(component).gallery).toBe(false)
+      expect(getTemplateMediaCapabilities(component).storyPhotos).toBe(false)
     }
   })
 

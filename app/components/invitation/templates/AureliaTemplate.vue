@@ -193,7 +193,7 @@ import InvitationFooter from '../sections/InvitationFooter.vue'
 import InvitationMusic from '../sections/InvitationMusic.vue'
 
 withDefaults(defineProps<{ data: InvitationData; templateName?: string }>(), {
-  templateName: 'Aurelia',
+  templateName: 'Celestine',
 })
 
 const route = useRoute()

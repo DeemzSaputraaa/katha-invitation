@@ -31,7 +31,7 @@ function entry(
   name: string,
   category: TemplateCategory,
   description: string,
-  opts?: Partial<Pick<CatalogTemplate, 'portfolioOnly' | 'externalUrl' | 'previewImage'>>,
+  opts?: Partial<Pick<CatalogTemplate, 'portfolioOnly' | 'externalUrl' | 'previewImage' | 'hidden'>>,
 ): CatalogTemplate {
   return {
     id,
@@ -39,7 +39,7 @@ function entry(
     name,
     category,
     description,
-    previewImage: `/images/templates/${slug}.svg`,
+    previewImage: `/images/templates/preview/${slug}.webp`,
     component: slug,
     ...opts,
   }
@@ -49,62 +49,65 @@ export const templates: CatalogTemplate[] = [
   entry(
     'tpl-aurelia',
     'aurelia',
-    'Aurelia',
+    'Celestine',
     'Elegant',
     'Editorial mewah dengan serif italic anggun di atas soft blue. Untuk pernikahan gedung yang sophisticated.',
   ),
   entry(
     'tpl-florena',
     'florena',
-    'Florena',
+    'Evergreen',
     'Floral',
     'Romantis dan hangat dengan dedaunan botanical, hijau sage, krem, serta aksen terracotta. Untuk perayaan bernuansa taman.',
   ),
   entry(
     'tpl-rosalia',
     'rosalia',
-    'Rosalia',
+    'Rosé Royale',
     'Elegant',
     'Blush pink romantis dengan panel wine rose dan segel monogram, kartu tanggal menumpuk di bawah foto, dan galeri berbingkai kartu putih. Untuk pernikahan yang hangat dan personal.',
   ),
   entry(
     'tpl-azure-garden',
     'azure-garden',
-    'Azure Garden',
+    'Sapphire Bloom',
     'Floral',
     'Botanical biru premium dengan ilustrasi watercolor, bingkai tipis keemasan, dan komposisi editorial. Untuk pernikahan taman yang tenang dan berkelas.',
   ),
   entry(
     'tpl-azure-garden-aria',
     'azure-garden-aria',
-    'Azure Garden Aria',
+    'Sapphire Serenade',
     'Floral',
-    'Azure Garden dalam layout split Aurelia: panel nama yang tenang di kiri dan alur undangan botanical biru di kolom kanan. Untuk pernikahan taman yang intim dan berkelas.',
-    { previewImage: '/images/templates/azure-garden-aria.svg' },
+    'Sapphire Bloom dalam layout split Celestine: panel nama yang tenang di kiri dan alur undangan botanical biru di kolom kanan. Untuk pernikahan taman yang intim dan berkelas.',
   ),
   entry(
     'tpl-noir-gold',
     'noir-gold',
-    'Noir Gold',
+    'Onyx Imperial',
     'Elegant',
     'Editorial monokrom: foto pasangan full-bleed, tipografi Cinzel yang tegas, dan aksen gold di atas kanvas hitam-putih. Tanpa ornamen bunga, untuk pernikahan modern yang berkelas.',
-    { previewImage: '/images/templates/noir-gold.svg' },
   ),
   entry(
     'tpl-ciela',
     'ciela',
-    'Ciela',
+    'Lumière',
     'Elegant',
     'Kolom editorial terpusat tanpa ornamen bunga: tipografi Prata, lockup nama bertingkat, permukaan blush dan biru senja yang bersih, plus animasi masuk berlapis. Untuk pernikahan yang tenang dan personal.',
-    { previewImage: '/images/templates/ciela.svg' },
+  ),
+  entry(
+    'tpl-vintage-jawa',
+    'vintage-jawa',
+    'Kraton Heritage',
+    'Floral',
+    'Nuansa Jawa klasik: marun, krem, dan emas dengan bingkai lengkung dan oval, bunga sudut yang naik dan bergoyang, serta siluet candi. Untuk pernikahan adat yang hangat.',
   ),
   entry(
     'tpl-yusuf-anggi',
     'yusuf-anggi',
-    'Yusuf & Anggi',
+    'Emerald Vow',
     'Floral',
-    'Layout split kiri-kanan seperti Azure Garden Aria: panel nama yang tenang di kiri dan alur undangan di kolom kanan. Contoh pasangan Yusuf & Anggi, dengan tema visual yang dapat disesuaikan.',
-    { previewImage: '/images/templates/yusuf-anggi.svg' },
+    'Layout split kiri-kanan seperti Sapphire Serenade: panel nama yang tenang di kiri dan alur undangan di kolom kanan. Dengan tema visual yang dapat disesuaikan.',
   ),
   entry(
     'tpl-amalia',
@@ -113,10 +116,32 @@ export const templates: CatalogTemplate[] = [
     'Floral',
     'Portofolio hasil nyata Amalia & Fajar: kaligrafi romantis, pink lembut, dan bingkai floral klasik. Hanya katalog, tidak dijual/dipakai ulang.',
     {
+      hidden: true,
       portfolioOnly: true,
       externalUrl: 'https://pernikahan-amalia-fajar.vercel.app/',
       previewImage: '/images/templates/amalia.webp',
     },
+  ),
+  entry(
+    'tpl-harum-ganny-reuse',
+    'harum-ganny',
+    'Ivory Memoir',
+    'Floral',
+    'Sampul foto penuh, hero slideshow, kartu coklat-ivory, galeri, dan amplop digital.',
+  ),
+  entry(
+    'tpl-rio-lukma-reuse',
+    'rio-lukma',
+    'Midnight Butterfly',
+    'Elegant',
+    'Sampul penuh bunga, hero video dengan kupu-kupu, countdown, dan ucapan berlatar biru tua.',
+  ),
+  entry(
+    'tpl-amalia-fajar-reuse',
+    'amalia-fajar',
+    'Blossom Gate',
+    'Floral',
+    'Pintu floral pembuka, kaligrafi pink-biru, partikel emas, dan bingkai kertas bunga.',
   ),
   // entry(
   //   'tpl-khitanan',
@@ -137,6 +162,7 @@ export const templates: CatalogTemplate[] = [
     'Floral',
     'Undangan pernikahan Harum & Ganny dengan suasana romantis, foto pasangan yang manis, dan detail acara yang tertata apik.',
     {
+      hidden: true,
       portfolioOnly: true,
       externalUrl: 'https://harum-ganny.katha.web.id/',
       previewImage: 'https://harum-ganny.katha.web.id/images/foto1.png',
@@ -149,12 +175,16 @@ export const templates: CatalogTemplate[] = [
     'Elegant',
     'Undangan pernikahan Rio & Lukma dengan tampilan elegan dan nuansa hangat untuk membagikan momen bahagia bersama keluarga dan sahabat.',
     {
+      hidden: true,
       portfolioOnly: true,
       externalUrl: 'https://rio-lukma.vercel.app/',
       previewImage: 'https://riyo-lukma.vercel.app/images/berdua.jpeg',
     },
   ),
 ]
+
+/** Entri yang tampil di katalog; `templates` tetap lengkap untuk routing dan demo. */
+export const catalogTemplates = templates.filter(t => !t.hidden)
 
 export function getTemplateBySlug(slug: string): CatalogTemplate | undefined {
   return templates.find((t) => t.slug === slug)

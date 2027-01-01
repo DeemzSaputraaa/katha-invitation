@@ -1,0 +1,492 @@
+/* VINTAGE JAWA — marun, krem & emas. Layout split dari Azure Garden Aria. */
+
+.vintage-jawa,
+.vintage-jawa-lightbox {
+  --vj-maroon: #7a2a30;
+  --vj-maroon-deep: #5c1e24;
+  --vj-cream: #f7ecdf;
+  --vj-gold: #c4a062;
+  --vj-ink: #6d3a37;
+  --vj-batik: url('/images/templates/vintage-jawa/batik.svg');
+  --az-deep: #7a2a30;
+  --az-deep-ink: #5c1e24;
+  --az-dusty: #a35a5f;
+  --az-pale: #f1dfd3;
+  --az-ivory: #f7ecdf;
+  --az-green: #8f9a7c;
+  --az-gold: #c4a062;
+  --az-ink: #4f2a28;
+  --az-ink-soft: #7d5a54;
+  --az-font-display: 'Viaoda Libre', ui-serif, Georgia, serif;
+  --az-font-body: 'EB Garamond', ui-serif, Georgia, serif;
+}
+
+.vintage-jawa {
+  background: var(--vj-cream);
+  color: var(--vj-ink);
+  font-family: var(--az-font-body);
+}
+
+/* Panel kiri & cover */
+.vintage-jawa .az-aria-panel {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  text-align: center;
+  color: var(--vj-cream);
+  background:
+    linear-gradient(rgba(92, 30, 36, 0.72), rgba(92, 30, 36, 0.82)),
+    var(--ya-panel-image, none) center / cover,
+    var(--vj-maroon-deep);
+}
+
+.vintage-jawa .az-aria-opening-panel,
+.vintage-jawa .vj-cover-backdrop {
+  background: var(--vj-maroon-deep);
+}
+
+.vintage-jawa .vj-cover-art {
+  background:
+    url('/images/templates/vintage-jawa/floral.svg') left bottom / 56% no-repeat,
+    var(--vj-batik) 0 0 / 90px,
+    var(--vj-cream);
+}
+
+.vintage-jawa .vj-cover-art::after,
+.vintage-jawa .vj-cover-art::before {
+  content: '';
+  position: absolute;
+  width: 56%;
+  aspect-ratio: 360 / 420;
+  background: url('/images/templates/vintage-jawa/floral.svg') center / contain no-repeat;
+}
+
+.vintage-jawa .vj-cover-art::after {
+  right: 0;
+  bottom: 0;
+  transform: scaleX(-1);
+}
+
+.vintage-jawa .vj-cover-art::before {
+  top: 0;
+  left: 0;
+  width: 40%;
+  transform: scaleY(-1);
+}
+
+.vintage-jawa .vj-cover-content {
+  align-items: center;
+  text-align: center;
+  color: var(--vj-maroon);
+}
+
+.vintage-jawa .vj-cover-label,
+.vintage-jawa .vj-label {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.vintage-jawa .vj-cover-names {
+  font-family: var(--az-font-display);
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.vintage-jawa .vj-cover-guest {
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.vintage-jawa .vj-cover-guest strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 19px;
+}
+
+/* Tombol */
+.vintage-jawa .vj-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 11px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vj-maroon);
+  color: var(--vj-cream);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.vintage-jawa .vj-button--gold {
+  background: var(--vj-gold);
+  color: #fff;
+}
+
+.vintage-jawa .vj-button--small {
+  margin-top: 10px;
+  padding: 7px 18px;
+  font-size: 11px;
+}
+
+/* Hero */
+.vintage-jawa .vj-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: min(100svh, 820px);
+  overflow: hidden;
+  text-align: center;
+  color: var(--vj-maroon);
+  background: var(--vj-batik) 0 0 / 90px, var(--vj-cream);
+}
+
+.vintage-jawa .vj-hero__text {
+  padding: 12svh 20px 0;
+}
+
+.vintage-jawa .vj-monogram {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.vintage-jawa .vj-hero__names {
+  margin-block: 10px;
+  font-family: var(--az-font-display);
+  font-size: 2.5rem;
+}
+
+.vintage-jawa .vj-hero__candi {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Bunga sudut: anak pertama di kiri, anak kedua dicerminkan di kanan. */
+.vintage-jawa .vj-florals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vintage-jawa .vj-florals img {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 55%;
+  height: auto;
+  transform-origin: 0 100%;
+  animation: vj-sway 6s ease-in-out infinite alternate;
+}
+
+.vintage-jawa .vj-florals img:last-child {
+  right: 0;
+  left: auto;
+  scale: -1 1;
+  transform-origin: 50% 100%;
+  animation-delay: -3s;
+}
+
+.vintage-jawa .vj-florals--inside img {
+  width: 44%;
+  opacity: 0.85;
+}
+
+@keyframes vj-sway {
+  from { rotate: -1.4deg; }
+  to { rotate: 1.4deg; }
+}
+
+/* Masuk: latar fade in, bunga naik dari bawah sambil membesar. */
+.vintage-jawa .vj-hero--entering .vj-hero__text,
+.vintage-jawa .vj-hero--entering .vj-hero__candi {
+  animation: vj-fade 1800ms ease-out 500ms both;
+}
+
+.vintage-jawa .vj-hero--entering .vj-florals--bottom {
+  transform-origin: 50% 100%;
+  animation: vj-rise 2200ms cubic-bezier(0.22, 1, 0.36, 1) 1200ms both;
+}
+
+@keyframes vj-fade {
+  from { opacity: 0; }
+}
+
+@keyframes vj-rise {
+  from {
+    opacity: 0;
+    translate: 0 28%;
+    scale: 0.55;
+  }
+}
+
+/* Section & tipografi */
+.vintage-jawa .vj-section {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.vintage-jawa .vj-section > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vintage-jawa .vj-section--paper,
+.vintage-jawa #az-rsvp {
+  background: var(--vj-batik) 0 0 / 90px, var(--vj-cream);
+}
+
+.vintage-jawa .vj-section--maroon {
+  background: var(--vj-batik) 0 0 / 90px, var(--vj-maroon);
+}
+
+.vintage-jawa .vj-title {
+  font-family: var(--az-font-display);
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--vj-maroon);
+  text-transform: uppercase;
+}
+
+.vintage-jawa .vj-greeting {
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.vintage-jawa .vj-text {
+  max-width: 44ch;
+  margin-inline: auto;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.vintage-jawa .vj-cite {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.vintage-jawa .vj-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 4px solid var(--vj-maroon);
+}
+
+/* Bingkai, oval, lengkung */
+.vintage-jawa .vj-frame,
+.vintage-jawa .vj-arch {
+  width: 100%;
+  background: var(--vj-batik) 0 0 / 90px, var(--vj-cream);
+}
+
+.vintage-jawa .vj-frame {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 34px 18px;
+  border: 3px solid var(--vj-maroon);
+  border-radius: 18px;
+  outline: 6px solid var(--vj-cream);
+}
+
+.vintage-jawa .vj-frame--gold {
+  border-color: var(--vj-gold);
+}
+
+.vintage-jawa .vj-person {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.vintage-jawa .vj-oval {
+  display: grid;
+  place-items: center;
+  width: 190px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 3px solid var(--vj-maroon);
+  border-radius: 50%;
+  font-size: 4rem;
+  color: var(--vj-maroon);
+}
+
+.vintage-jawa .vj-oval--arch {
+  border-radius: 999px 999px 0 0;
+}
+
+.vintage-jawa .vj-oval img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vintage-jawa .vj-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--vj-maroon);
+}
+
+.vintage-jawa .vj-amp {
+  font-family: var(--az-font-display);
+  font-size: 3.4rem;
+  color: var(--vj-maroon);
+}
+
+.vintage-jawa .vj-person__name,
+.vintage-jawa .vj-story__title {
+  font-family: var(--az-font-display);
+  font-size: 1.3rem;
+  color: var(--vj-maroon);
+  text-transform: uppercase;
+}
+
+.vintage-jawa .vj-arch {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 22px 170px;
+  border: 3px solid var(--vj-gold);
+  border-radius: 999px;
+}
+
+.vintage-jawa .vj-arch__date {
+  margin-block: 14px 6px;
+  font-family: var(--az-font-display);
+  font-size: 1.7rem;
+  color: var(--vj-maroon);
+}
+
+.vintage-jawa .vj-rule {
+  width: 60%;
+  margin: 18px auto;
+  border: 0;
+  border-top: 1px solid var(--vj-gold);
+}
+
+/* Hitung mundur */
+.vintage-jawa .vj-countdown {
+  position: relative;
+  display: grid;
+  min-height: 300px;
+  text-align: center;
+  background: var(--vj-maroon-deep);
+}
+
+.vintage-jawa .vj-countdown > * {
+  grid-area: 1 / 1;
+}
+
+.vintage-jawa .vj-countdown > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+}
+
+.vintage-jawa .vj-countdown__inner {
+  position: relative;
+  align-self: center;
+  padding: 40px 16px;
+  color: var(--vj-cream);
+}
+
+.vintage-jawa .vj-countdown .vj-title {
+  color: var(--vj-cream);
+}
+
+.vintage-jawa .vj-countdown__grid {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 22px;
+  font-size: 13px;
+}
+
+.vintage-jawa .vj-countdown__grid strong {
+  display: block;
+  font-family: var(--az-font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+}
+
+.vintage-jawa .vj-story {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.vintage-jawa .vj-gift {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--vj-gold);
+}
+
+.vintage-jawa .vj-gift__number {
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+}
+
+.vintage-jawa .vj-closing {
+  padding-bottom: 210px;
+}
+
+/* Animasi scroll: fade in + zoom in. */
+.vintage-jawa [data-az-reveal='scale'] {
+  transform: scale(0.84);
+  transition-duration: 1100ms;
+}
+
+.vintage-jawa [data-az-reveal='scale'].is-revealed {
+  transform: none;
+}
+
+/* Komponen Azure yang dipakai ulang */
+.vintage-jawa #az-rsvp .az-layout {
+  display: block;
+}
+
+.vintage-jawa #az-rsvp .az-layout__rail {
+  display: none;
+}
+
+.vintage-jawa .az-footer {
+  background: var(--vj-maroon-deep);
+}
+
+.vintage-jawa .az-rsvp__submit {
+  background: var(--vj-maroon);
+  color: var(--vj-cream);
+}
+
+.vintage-jawa .az-wish__avatar {
+  background: var(--vj-maroon);
+  color: var(--vj-cream);
+}
+
+.vintage-jawa-lightbox {
+  background: rgba(62, 18, 23, 0.95);
+  color: var(--vj-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vintage-jawa .vj-florals img,
+  .vintage-jawa .vj-florals,
+  .vintage-jawa .vj-hero--entering > * {
+    animation: none !important;
+  }
+}

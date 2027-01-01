@@ -554,7 +554,7 @@ import AzureRsvp from './azure/AzureRsvp.vue'
 import AzureVideo from './azure/AzureVideo.vue'
 
 const props = withDefaults(defineProps<{ data: InvitationData, templateName?: string }>(), {
-  templateName: 'Ciela',
+  templateName: 'Lumière',
 })
 
 type Phase = 'initial' | 'opening' | 'opened'

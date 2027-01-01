@@ -124,6 +124,8 @@ export interface InvitationData {
     source: string
     text: string
   }
+  /** Siaran langsung acara (opsional). */
+  liveStream?: { url: string, label?: string }
   /** Alamat kirim hadiah fisik (opsional). */
   giftAddress?: {
     name: string
@@ -178,6 +180,10 @@ export type TemplateComponentName =
   | 'yusuf-anggi'
   | 'noir-gold'
   | 'ciela'
+  | 'vintage-jawa'
+  | 'harum-ganny'
+  | 'rio-lukma'
+  | 'amalia-fajar'
 
 /**
  * Satu undangan = TEMPLATE (desain) + DATA (konten).
@@ -207,6 +213,8 @@ export interface CatalogTemplate {
   component: TemplateComponentName
   /** true = hanya portofolio/katalog, tidak bisa dipesan/dipakai ulang. */
   portfolioOnly?: boolean
+  /** true = tidak ditampilkan di katalog, tetapi datanya tetap ada. */
+  hidden?: boolean
   /** Link website asli untuk portofolio (opsional). */
   externalUrl?: string
 }

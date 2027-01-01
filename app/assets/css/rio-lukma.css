@@ -1,0 +1,2325 @@
+/* Disalin dari source asli, di-scope ke .tpl-rio-lukma. */
+.tpl-rio-lukma {
+  --ink: #f5f1ea; /* teks utama/btn */
+  --ink-soft: #ebe6dc; /* teks sekunder agar lebih terbaca */
+  --paper: #f5f1ea; /* cream terang */
+  --cream: #ebe6dc; /* cream kalem */
+  --gold: #f7f4ee; /* cream aksen dekoratif/judul */
+  --sage: #ebe6dc; /* cream label */
+  --blush: rgba(245, 241, 234, 0.18); /* white glass */
+  --deep: #1e2027; /* charcoal gelap — tombol utama */
+  --accent: #f7f4ee; /* highlight di bg gelap */
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --wine-bg: #2c2f38; /* background utama — charcoal solid */
+  --glass: rgba(245, 241, 234, 0.08);
+  --glass-border: rgba(245, 241, 234, 0.2);
+}
+
+/* Utility to hide standard scrollbars but keep scrolling functionality */
+.tpl-rio-lukma .hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.tpl-rio-lukma .hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+.tpl-rio-lukma, .tpl-rio-lukma *,
+.tpl-rio-lukma *::before,
+.tpl-rio-lukma *::after {
+  box-sizing: border-box;
+}
+
+.tpl-rio-lukma {
+  scroll-behavior: smooth;
+}
+
+.tpl-rio-lukma {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--wine-bg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tpl-rio-lukma a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tpl-rio-lukma img {
+  max-width: 100%;
+  display: block;
+}
+
+.tpl-rio-lukma .page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+}
+
+.tpl-rio-lukma .container {
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.tpl-rio-lukma .section {
+  padding: 96px 0;
+}
+
+.tpl-rio-lukma .opening {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  position: relative;
+  padding: 70px 0;
+  background: #2c2f38;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.tpl-rio-lukma .opening-full {
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.tpl-rio-lukma .opening-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 30, 36, 0.15) 0%,
+    rgba(24, 26, 31, 0.3) 50%,
+    rgba(18, 20, 24, 0.45) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tpl-rio-lukma .opening-content {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* === Animasi Angin Sepoi-Sepoi === */
+@keyframes rl-swayLeft {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  50% { transform: rotate(1deg); }
+  75% { transform: rotate(-1.5deg); }
+}
+
+@keyframes rl-swayRight {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-1deg); }
+  75% { transform: rotate(1.5deg); }
+}
+
+@keyframes rl-swayCenter {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  25% { transform: translateX(-50%) rotate(-1.5deg); }
+  50% { transform: translateX(-50%) rotate(1deg); }
+  75% { transform: translateX(-50%) rotate(-1deg); }
+}
+
+@keyframes rl-swayMirror {
+  0%, 100% { transform: scaleX(-1) rotate(0deg); }
+  25% { transform: scaleX(-1) rotate(2deg); }
+  50% { transform: scaleX(-1) rotate(-1deg); }
+  75% { transform: scaleX(-1) rotate(1.5deg); }
+}
+
+@keyframes rl-swayTopLeft {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1.5deg); }
+  50% { transform: rotate(-1deg); }
+  75% { transform: rotate(1deg); }
+}
+
+@keyframes rl-swayTopRight {
+  0%, 100% { transform: scaleX(-1) rotate(0deg); }
+  25% { transform: scaleX(-1) rotate(1.5deg); }
+  50% { transform: scaleX(-1) rotate(-1deg); }
+  75% { transform: scaleX(-1) rotate(1deg); }
+}
+
+/* === Bunga Atas === */
+.tpl-rio-lukma .opening-flower-atas {
+  position: absolute;
+  top: -20px; /* Diturunkan sedikit ke bawah */
+  width: clamp(120px, 16vw, 250px); /* Dipersempit agar lebih mungil */
+  height: auto;
+  opacity: 0.9;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tpl-rio-lukma .opening-flower-atas1-kiri {
+  left: clamp(-65px, -10vw, -20px); /* Digeser lebih ke KANAN (ke arah tengah) */
+  transform-origin: left top;
+  animation: rl-swayTopLeft 7s ease-in-out infinite;
+}
+
+.tpl-rio-lukma .opening-flower-atas2-kiri {
+  top: -50px; /* Diangkat lebih ke atas secara spesifik */
+  left: 20px; /* Digeser leih ke KANAN */
+  transform-origin: left top;
+  animation: rl-swayTopLeft 7.5s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+.tpl-rio-lukma .opening-flower-atas1-kanan {
+  right: clamp(-65px, -10vw, -20px); /* Digeser simetris (ke arah tengah) */
+  transform-origin: center top; /* Center agar bila di cermin scaleX(-1) tetap dalam layar! */
+  animation: rl-swayTopRight 7s ease-in-out infinite;
+}
+
+.tpl-rio-lukma .opening-flower-atas2-kanan {
+  top: -50px; /* Diangkat lebih ke atas secara spesifik menyamakan kiri */
+  right: 20px; /* Digeser simetris (ke arah tengah / kiri) */
+  transform-origin: center top; /* Center agar tetap dalam layar */
+  animation: rl-swayTopRight 7.5s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+.tpl-rio-lukma .opening-flower-sudut {
+  position: absolute;
+  bottom: -15px;
+  width: clamp(160px, 22vw, 320px);
+  height: auto;
+  opacity: 0.9;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tpl-rio-lukma .opening-flower-sudut-kiri {
+  left: 0;
+  transform-origin: left bottom;
+  animation: rl-swayLeft 6s ease-in-out infinite;
+}
+
+.tpl-rio-lukma .opening-flower-sudut-kanan {
+  right: 0;
+  transform-origin: right bottom;
+  animation: rl-swayRight 7s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.tpl-rio-lukma .opening-flower-bottom {
+  position: absolute;
+  bottom: -15px; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(180px, 22vw, 320px);
+  height: auto;
+  opacity: 0.9;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: center bottom;
+  animation: rl-swayCenter 8s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.tpl-rio-lukma .opening-flower-bawah {
+  position: absolute;
+  bottom: -15px;
+  width: clamp(180px, 20vw, 300px);
+  height: auto;
+  opacity: 0.9;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tpl-rio-lukma .opening-flower-bawah-left {
+  right: 50%;
+  margin-right: clamp(50px, 8vw, 120px);
+  transform-origin: center bottom;
+  animation: rl-swayLeft 7s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.tpl-rio-lukma .opening-flower-bawah-right {
+  left: 50%;
+  margin-left: clamp(50px, 8vw, 120px);
+  transform: scaleX(-1);
+  transform-origin: center bottom;
+  animation: rl-swayMirror 6.5s ease-in-out infinite;
+  animation-delay: 0.8s;
+}
+
+.tpl-rio-lukma .opening-flower-bawah2 {
+  position: absolute;
+  bottom: -15px;
+  width: clamp(160px, 18vw, 280px);
+  height: auto;
+  opacity: 0.9;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tpl-rio-lukma .opening-flower-bawah2-left {
+  right: 50%;
+  margin-right: clamp(180px, 24vw, 360px);
+  transform-origin: center bottom;
+  animation: rl-swayRight 7.5s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+.tpl-rio-lukma .opening-flower-bawah2-right {
+  left: 50%;
+  margin-left: clamp(180px, 24vw, 360px);
+  transform: scaleX(-1);
+  transform-origin: center bottom;
+  animation: rl-swayMirror 6s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+/* Tablet / iPad */
+@media (max-width: 1024px) {
+  .tpl-rio-lukma .opening-flower-sudut {
+    width: clamp(180px, 28vw, 340px); /* Sudut BESAR */
+  }
+  .tpl-rio-lukma .opening-flower-bottom {
+    width: clamp(220px, 34vw, 400px); /* Bunga4 lebih BESAR */
+  }
+  .tpl-rio-lukma .opening-flower-bawah {
+    width: clamp(200px, 28vw, 360px); /* Bawah lebih besar */
+  }
+  .tpl-rio-lukma .opening-flower-bawah-left {
+    margin-right: clamp(60px, 10vw, 140px);
+  }
+  .tpl-rio-lukma .opening-flower-bawah-right {
+    margin-left: clamp(60px, 10vw, 140px);
+  }
+  .tpl-rio-lukma .opening-flower-bawah2 {
+    width: clamp(180px, 24vw, 320px); /* Bawah2 lebih besar */
+  }
+  .tpl-rio-lukma .opening-flower-bawah2-left {
+    margin-right: clamp(160px, 22vw, 320px);
+  }
+  .tpl-rio-lukma .opening-flower-bawah2-right {
+    margin-left: clamp(160px, 22vw, 320px);
+  }
+  .tpl-rio-lukma .opening-flower-atas {
+    width: clamp(100px, 24vw, 200px); /* Makin kecil di tablet */
+  }
+
+  /* Penyesuaian offset bunga atas untuk tablet & mobile */
+  .tpl-rio-lukma .opening-flower-atas1-kiri {
+    left: -40px; /* Digeser lebih jauh ke luar/kiri lagi */
+    top: -20px;
+  }
+  .tpl-rio-lukma .opening-flower-atas2-kiri {
+    left: 35px; /* Lebih ke kanan lagi untuk tablet/iPad */
+    top: -30px;
+  }
+
+  .tpl-rio-lukma .opening-flower-atas1-kanan {
+    right: -40px; /* Simetris mundur lebih ke tepi kanan layar */
+    top: -20px;
+  }
+  .tpl-rio-lukma .opening-flower-atas2-kanan {
+    right: 35px; /* Lebih ke kiri lagi untuk tablet/iPad */
+    top: -30px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .tpl-rio-lukma .opening-flower-sudut {
+    width: clamp(140px, 42vw, 200px); /* Sudut BESAR di mobile */
+  }
+  .tpl-rio-lukma .opening-flower-bottom {
+    width: clamp(180px, 52vw, 260px); /* Bunga4 lebih BESAR di mobile */
+  }
+  .tpl-rio-lukma .opening-flower-bawah {
+    width: clamp(140px, 44vw, 220px); /* Bawah lebih besar di mobile */
+  }
+  .tpl-rio-lukma .opening-flower-bawah-left {
+    margin-right: clamp(40px, 12vw, 80px);
+  }
+  .tpl-rio-lukma .opening-flower-bawah-right {
+    margin-left: clamp(40px, 12vw, 80px);
+  }
+  .tpl-rio-lukma .opening-flower-bawah2 {
+    width: clamp(120px, 38vw, 200px); /* Bawah2 lebih besar di mobile */
+  }
+  .tpl-rio-lukma .opening-flower-bawah2-left {
+    margin-right: clamp(110px, 32vw, 170px);
+  }
+  .tpl-rio-lukma .opening-flower-bawah2-right {
+    margin-left: clamp(110px, 32vw, 170px);
+  }
+  .tpl-rio-lukma .opening-flower-atas {
+    width: clamp(80px, 30vw, 140px); /* Makin kecil di mobile */
+  }
+
+  /* Kembalikan pergeseran atas2 agar tidak terlalu terpisah di layar keci HP */
+  .tpl-rio-lukma .opening-flower-atas2-kiri {
+    left: 10px;
+  }
+  .tpl-rio-lukma .opening-flower-atas2-kanan {
+    right: 10px;
+  }
+}
+
+.tpl-rio-lukma .opening-meta {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #f3ead9;
+  align-items: center;
+}
+
+.tpl-rio-lukma .opening-card {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  background: rgba(255, 252, 252, 0.92);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: clamp(14px, 3.6vw, 30px);
+  border: 1px solid rgba(155, 32, 64, 0.2);
+  width: min(400px, 88vw);
+}
+
+.tpl-rio-lukma .opening-photo {
+  width: min(300px, 70vw);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(16, 24, 32, 0.18);
+  position: relative;
+}
+
+.tpl-rio-lukma .opening-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tpl-rio-lukma .opening-photo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 22px;
+  background:
+    radial-gradient(circle at 10% 40%, #fff 0 16px, transparent 18px),
+    radial-gradient(circle at 30% 60%, #fff 0 18px, transparent 20px),
+    radial-gradient(circle at 55% 50%, #fff 0 16px, transparent 18px),
+    radial-gradient(circle at 75% 60%, #fff 0 18px, transparent 20px),
+    radial-gradient(circle at 92% 40%, #fff 0 16px, transparent 18px);
+  background-repeat: no-repeat;
+  background-size: 20% 100%;
+  background-position:
+    0 0,
+    20% 0,
+    45% 0,
+    70% 0,
+    92% 0;
+  filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.2));
+  pointer-events: none;
+}
+
+.tpl-rio-lukma .opening-names {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(1.35rem, 3vw, 2.05rem);
+  margin: 0;
+  color: var(--ink);
+}
+
+.tpl-rio-lukma .opening-dear {
+  font-family: var(--font-heading), serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+.tpl-rio-lukma .opening-quote {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(0.92rem, 2vw, 1.08rem);
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 680px;
+}
+
+/* ── COVER LAYOUT (Home Page) ── */
+.tpl-rio-lukma .cover-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 56px clamp(24px, 6vw, 72px) 56px;
+  color: #f5f1ea;
+}
+
+.tpl-rio-lukma .cover-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tpl-rio-lukma .cover-script {
+  font-family: var(--font-heading), serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  color: rgba(235, 230, 220, 0.9);
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+
+.tpl-rio-lukma .cover-names {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(2rem, 5.5vw, 3.8rem);
+  font-weight: 700;
+  color: #f7f4ee;
+  margin: 0;
+  line-height: 1.08;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.tpl-rio-lukma .cover-ornament {
+  width: clamp(150px, 34vw, 320px);
+  height: auto;
+  margin: 18px auto 0;
+  display: block;
+  opacity: 0.9;
+}
+
+.tpl-rio-lukma .cover-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+@media (max-width: 900px) {
+  .tpl-rio-lukma .cover-ornament {
+    width: clamp(180px, 60vw, 380px);
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 700px) {
+  .tpl-rio-lukma .cover-ornament {
+    width: clamp(220px, 52vw, 420px);
+  }
+}
+
+
+.tpl-rio-lukma .cover-guest-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+  animation: rl-fadeUpGuest 1s ease-out 0.5s both;
+}
+
+@keyframes rl-fadeUpGuest {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tpl-rio-lukma .cover-dear {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(220, 210, 200, 0.8);
+  margin: 0;
+}
+
+.tpl-rio-lukma .cover-guest {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-style: italic;
+  font-weight: 500;
+  color: #f7f4ee;
+  margin: 0 0 18px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
+}
+
+.tpl-rio-lukma .cover-btn {
+  background: rgba(245, 241, 234, 0.12) !important;
+  color: #f5f1ea !important;
+  border: 1px solid rgba(245, 241, 234, 0.45) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  font-size: 0.9rem;
+  padding: 11px 26px;
+  letter-spacing: 0.04em;
+}
+
+.tpl-rio-lukma .cover-btn:hover {
+  background: rgba(245, 241, 234, 0.22) !important;
+}
+
+@media (max-width: 1024px) and (min-width: 700px) {
+  .tpl-rio-lukma .cover-content {
+    justify-content: center;
+    gap: 64px;
+    padding: 72px 6vw 80px;
+  }
+
+  .tpl-rio-lukma .cover-bottom {
+    margin-top: 22px;
+  }
+
+  .tpl-rio-lukma .cover-btn {
+    margin-top: 16px;
+  }
+}
+
+/* ══════════════════════════════════════
+   HERO SLIDER  (halaman /undangan)
+══════════════════════════════════════ */
+.tpl-rio-lukma .hero-slider {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--wine-bg);
+}
+
+/* — Background video — */
+.tpl-rio-lukma .hs-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  z-index: 1;
+}
+
+/* — Wine color overlay — */
+.tpl-rio-lukma .hs-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 30, 36, 0.2) 0%,
+    rgba(34, 36, 43, 0.1) 40%,
+    rgba(34, 36, 43, 0.15) 60%,
+    rgba(25, 27, 33, 0.4) 100%
+  );
+  pointer-events: none;
+}
+
+/* — Center text content — */
+.tpl-rio-lukma .hs-content {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 24px;
+  gap: 10px;
+}
+
+.tpl-rio-lukma .hs-label {
+  font-size: clamp(0.78rem, 2vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--deep);
+  margin: 0;
+  text-shadow: none;
+}
+
+.tpl-rio-lukma .hs-names {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+  text-shadow: none;
+  color: var(--deep);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .tpl-rio-lukma .hs-names {
+    flex-direction: column;
+    gap: 6px; /* Memberikan jarak antar baris */
+  }
+}
+
+.tpl-rio-lukma .hs-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.tpl-rio-lukma .hs-line {
+  display: block;
+  width: 56px;
+  height: 1px;
+  background: rgba(30, 32, 39, 0.35);
+}
+
+.tpl-rio-lukma .hs-date {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--deep);
+  margin: 0;
+  text-shadow: none;
+}
+
+/* — Bunga Bawah Hero — */
+.tpl-rio-lukma .hs-flowers-bottom {
+  position: absolute;
+  bottom: -5px; /* Menempel persis dengan batas bawah hero */
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center; /* Dipaskan ke tengah agar bersebelahan rapat */
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.tpl-rio-lukma .hs-flower {
+  width: clamp(250px, 55vw, 700px); /* Ukuran besar (masing-masing 55% dari lebar layar) */
+  object-fit: contain;
+  opacity: 0.95;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+  will-change: transform;
+}
+
+.tpl-rio-lukma .hs-flower-left {
+  margin-right: -4vw; /* Menumpuk sedikit di tengah agar terlihat menyatu tanpa celah */
+  transform-origin: bottom center;
+  animation: rl-swayLeft 5s ease-in-out infinite alternate;
+}
+
+.tpl-rio-lukma .hs-flower-right {
+  margin-left: -4vw; /* Menumpuk sedikit di tengah */
+  transform-origin: bottom center;
+  animation: rl-swayRight 6s ease-in-out infinite alternate;
+}
+
+@keyframes rl-swayLeft {
+  0% { transform: rotate(-3deg) scale(1); }
+  100% { transform: rotate(4deg) scale(1.02); }
+}
+
+@keyframes rl-swayRight {
+  0% { transform: rotate(4deg) scale(1.01); }
+  100% { transform: rotate(-3deg) scale(1); }
+}
+
+/* Khusus Desktop: dibuat agak kecil dan lebih dirapatkan lagi di tengah */
+@media (min-width: 900px) {
+  .tpl-rio-lukma .hs-flower {
+    width: clamp(350px, 42vw, 550px); /* Mengecilkan sedikit dari versi asli */
+  }
+  .tpl-rio-lukma .hs-flower-left {
+    margin-right: -8vw; /* Lebih tertarik kencang ke tengah */
+  }
+  .tpl-rio-lukma .hs-flower-right {
+    margin-left: -8vw; /* Lebih tertarik kencang ke tengah */
+  }
+}
+
+/* — Dots navigation — */
+.tpl-rio-lukma .hs-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+}
+
+.tpl-rio-lukma .hs-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    width 0.35s ease,
+    background 0.35s ease;
+}
+
+.tpl-rio-lukma .hs-dot--active {
+  width: 26px;
+  background: #fff;
+}
+
+/* — Countdown (Horizontal on Mobile, Vertical on Desktop) — */
+.tpl-rio-lukma .hs-countdown-vertical {
+  position: absolute;
+  bottom: clamp(30px, 8vw, 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 12px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 220, 228, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.tpl-rio-lukma .hs-countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.tpl-rio-lukma .hs-countdown-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 220, 228, 0.2);
+}
+
+@media (min-width: 800px) {
+  .tpl-rio-lukma .hs-countdown-vertical {
+    bottom: auto;
+    top: 50%;
+    left: clamp(20px, 4vw, 45px);
+    transform: translateY(-50%);
+    flex-direction: column;
+    background: transparent;
+    padding: 0;
+    border: none;
+    backdrop-filter: none;
+  }
+
+  .tpl-rio-lukma .hs-countdown-item:not(:last-child)::after {
+    right: auto;
+    bottom: -16px;
+    top: auto;
+    transform: none;
+    width: 24px;
+    height: 1px;
+  }
+}
+
+.tpl-rio-lukma .hs-cd-val {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.tpl-rio-lukma .hs-cd-lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tpl-rio-lukma .section-title {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.tpl-rio-lukma .section-lead {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  max-width: 720px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+.tpl-rio-lukma .hero {
+  padding: 110px 0 80px;
+}
+
+.tpl-rio-lukma .hero-card {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: clamp(28px, 6vw, 56px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 220, 228, 0.18);
+  position: relative;
+  overflow: hidden;
+  animation: rl-fadeInUp 0.9s ease both;
+}
+
+.tpl-rio-lukma .hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: calc(var(--radius-xl) - 12px);
+  border: 1px dashed rgba(255, 200, 215, 0.25);
+  pointer-events: none;
+  animation: rl-shimmer 7s linear infinite;
+  z-index: 0;
+}
+
+.tpl-rio-lukma .mempelai-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(30px, 4vw, 40px);
+}
+
+.tpl-rio-lukma .mempelai-grid > .card,
+.tpl-rio-lukma .mempelai-wrapper {
+  width: 100%;
+  max-width: 480px;
+}
+
+@media (min-width: 800px) {
+  .tpl-rio-lukma .mempelai-grid {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+  }
+
+  .tpl-rio-lukma .mempelai-grid > .card,
+  .tpl-rio-lukma .mempelai-wrapper {
+    flex: 1 1 300px;
+    max-width: none;
+  }
+}
+
+.tpl-rio-lukma .mempelai-ampersand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  align-self: center;
+  margin-top: -20px;
+}
+
+@media (min-width: 800px) {
+  .tpl-rio-lukma .mempelai-ampersand {
+    margin-top: -80px;
+  }
+}
+
+/* ══════════════════════════════════════
+   ACARA / EVENT CARDS
+══════════════════════════════════════ */
+.tpl-rio-lukma .acara-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 700px) {
+  .tpl-rio-lukma .acara-grid {
+    grid-template-columns: 0.7fr 1.4fr;
+    gap: 32px;
+  }
+}
+
+.tpl-rio-lukma .acara-card {
+  background: linear-gradient(
+    160deg,
+    rgba(245, 225, 210, 0.15) 0%,
+    rgba(200, 160, 130, 0.12) 100%
+  );
+  border: 1px solid rgba(255, 220, 228, 0.18);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.tpl-rio-lukma .acara-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.tpl-rio-lukma .acara-card-inner {
+  position: relative;
+  z-index: 1;
+  padding: clamp(36px, 6vw, 56px) clamp(24px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.tpl-rio-lukma .acara-title {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fff;
+  margin: 0 0 12px 0;
+  text-shadow: 0 2px 8px rgba(80, 31, 48, 0.15);
+}
+
+.tpl-rio-lukma .acara-day {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.tpl-rio-lukma .acara-date {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(4.5rem, 10vw, 7rem);
+  font-weight: 300;
+  color: var(--gold);
+  margin: -8px 0 -4px;
+  line-height: 1;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.tpl-rio-lukma .acara-month {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+
+.tpl-rio-lukma .acara-time {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 16px;
+  letter-spacing: 0.05em;
+}
+
+.tpl-rio-lukma .acara-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 16px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.tpl-rio-lukma .acara-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(232, 184, 122, 0.5),
+    transparent
+  );
+}
+
+.tpl-rio-lukma .acara-icon {
+  font-size: 1.5rem;
+  color: var(--deep);
+  opacity: 0.7;
+}
+
+.tpl-rio-lukma .acara-location {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.tpl-rio-lukma .acara-location strong {
+  color: var(--ink);
+  font-style: italic;
+}
+
+.tpl-rio-lukma .acara-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 28px;
+  border-radius: 8px; /* Dibuat sedikit rounded (tidak sepenuhnya oval) seperti gambar Kirim */
+  background: rgba(255, 255, 255, 0.15); /* Warna grey agak transparan menyatu dengan background */
+  border: 1px solid rgba(255, 255, 255, 0.6); /* Garis batas (border) tipis keputihan */
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em; /* Mengurangi sedikit letter-spacing agar lebih modern */
+  text-transform: capitalize; /* Karena tombol 'Kirim' kapitalnya normal, bukan full caps */
+  text-decoration: none;
+  box-shadow: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tpl-rio-lukma .acara-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.tpl-rio-lukma .hero-grid {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: center;
+}
+
+.tpl-rio-lukma .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.72rem;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
+
+.tpl-rio-lukma .hero-title {
+  font-family: var(--font-heading), serif;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1.05;
+  margin: 0 0 18px;
+}
+
+.tpl-rio-lukma .hero-subtitle {
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+.tpl-rio-lukma .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tpl-rio-lukma .button {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+  font-family: inherit;
+  position: relative;
+  z-index: 2;
+  touch-action: manipulation;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.tpl-rio-lukma .button.primary {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 220, 228, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.tpl-rio-lukma .button.secondary {
+  background: transparent;
+  color: rgba(255, 230, 235, 0.9);
+  border: 1px solid rgba(255, 220, 228, 0.35);
+}
+
+.tpl-rio-lukma .button:hover {
+  transform: translateY(-2px);
+}
+
+.tpl-rio-lukma .button:active {
+  transform: translateY(0);
+}
+
+.tpl-rio-lukma .info-stack {
+  display: grid;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  border: 1px solid rgba(255, 220, 228, 0.12);
+  animation: rl-fadeInUp 0.9s ease both;
+  animation-delay: 0.2s;
+}
+
+.tpl-rio-lukma .info-item {
+  display: flex;
+  gap: 12px;
+}
+
+.tpl-rio-lukma .info-item span {
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════
+   SAVE THE DATE / COUNTDOWN SECTION
+══════════════════════════════════════ */
+.tpl-rio-lukma .save-the-date-section {
+  position: relative;
+}
+
+/* 
+  OVERRIDE WARNA UNTUK BACKGROUND TERANG 
+  (Karena bagian ini memakai background image terang, font disesuaikan ke gelap/burgundy) 
+*/
+.tpl-rio-lukma .save-the-date-section .section-title,
+.tpl-rio-lukma .save-the-date-section .section-lead {
+  color: var(--deep);
+}
+
+.tpl-rio-lukma .save-the-date-section .pill {
+  color: var(--deep);
+  border-color: rgba(80, 31, 48, 0.3);
+  background: rgba(80, 31, 48, 0.05);
+}
+
+.tpl-rio-lukma .save-the-date-section .save-the-date-date {
+  color: var(--deep);
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(80, 31, 48, 0.2);
+}
+
+.tpl-rio-lukma .save-the-date-section .save-the-date-bullet {
+  color: var(--deep);
+  opacity: 0.5;
+}
+
+.tpl-rio-lukma .save-the-date-section .countdown-card {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(80, 31, 48, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.tpl-rio-lukma .save-the-date-section .countdown-card::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(80, 31, 48, 0.25),
+    transparent
+  );
+}
+
+.tpl-rio-lukma .save-the-date-section .countdown-card h4 {
+  color: var(--deep);
+  text-shadow: none;
+}
+
+.tpl-rio-lukma .save-the-date-section .countdown-card p {
+  color: var(--deep);
+  opacity: 0.8;
+}
+
+.tpl-rio-lukma .save-the-date-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-heading), serif;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 36px;
+  padding: 10px 28px;
+  border: 1px solid rgba(232, 184, 122, 0.35);
+  border-radius: 999px;
+  background: rgba(232, 184, 122, 0.07);
+}
+
+.tpl-rio-lukma .save-the-date-bullet {
+  color: var(--gold);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.tpl-rio-lukma .countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 3vw, 24px);
+  margin-top: 8px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tpl-rio-lukma .countdown-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 184, 122, 0.2);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 4vw, 28px) clamp(10px, 3vw, 20px);
+  text-align: center;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 220, 228, 0.08);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tpl-rio-lukma .countdown-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(232, 184, 122, 0.6),
+    transparent
+  );
+}
+
+.tpl-rio-lukma .countdown-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.18);
+}
+
+.tpl-rio-lukma .countdown-card h4 {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  margin: 0;
+  font-family: var(--font-heading), serif;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(200, 150, 60, 0.25);
+}
+
+.tpl-rio-lukma .countdown-card p {
+  margin: 8px 0 0;
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+.tpl-rio-lukma .split {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: center;
+}
+
+.tpl-rio-lukma .card {
+  background: rgba(45, 15, 25, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 220, 228, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tpl-rio-lukma .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 70px rgba(16, 24, 32, 0.18);
+}
+
+.tpl-rio-lukma .timeline {
+  display: grid;
+  gap: 18px;
+}
+
+.tpl-rio-lukma .timeline-item {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid rgba(255, 170, 187, 0.5);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.tpl-rio-lukma .timeline-item:hover {
+  transform: translateX(4px);
+  border-color: var(--accent);
+}
+
+.tpl-rio-lukma .timeline-item h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.tpl-rio-lukma .timeline-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.tpl-rio-lukma .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.tpl-rio-lukma .gallery-item {
+  background: linear-gradient(
+    140deg,
+    rgba(155, 32, 64, 0.12),
+    rgba(232, 196, 204, 0.3)
+  );
+  border-radius: 18px;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  color: var(--deep);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tpl-rio-lukma .gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 45%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.tpl-rio-lukma .gallery-item:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 18px 40px rgba(16, 24, 32, 0.16);
+}
+
+.tpl-rio-lukma .gallery-item:hover::after {
+  transform: translateX(120%);
+}
+
+.tpl-rio-lukma .rsvp-form {
+  display: grid;
+  gap: 14px;
+}
+
+.tpl-rio-lukma .input-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.tpl-rio-lukma input,
+.tpl-rio-lukma select,
+.tpl-rio-lukma textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 220, 228, 0.15);
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tpl-rio-lukma input:focus,
+.tpl-rio-lukma select:focus,
+.tpl-rio-lukma textarea:focus {
+  outline: none;
+  border-color: rgba(255, 170, 187, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 170, 187, 0.15);
+}
+
+.tpl-rio-lukma textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.tpl-rio-lukma .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 170, 187, 0.15);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tpl-rio-lukma .footer {
+  padding: 48px 0 64px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.tpl-rio-lukma .fade-in {
+  animation: rl-fadeInUp 0.9s ease both;
+}
+
+.tpl-rio-lukma .stagger > * {
+  animation: rl-fadeInUp 0.9s ease both;
+}
+
+.tpl-rio-lukma .stagger > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.tpl-rio-lukma .stagger > *:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.tpl-rio-lukma .stagger > *:nth-child(3) {
+  animation-delay: 0.25s;
+}
+
+.tpl-rio-lukma .stagger > *:nth-child(4) {
+  animation-delay: 0.35s;
+}
+
+@keyframes rl-fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rl-shimmer {
+  0% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 768px) {
+  .tpl-rio-lukma .section {
+    padding: 72px 0;
+  }
+
+  .tpl-rio-lukma .hero {
+    padding: 90px 0 60px;
+  }
+
+  .tpl-rio-lukma .hero-card::after {
+    inset: 8px;
+  }
+
+  .tpl-rio-lukma .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tpl-rio-lukma .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .tpl-rio-lukma .countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tpl-rio-lukma .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tpl-rio-lukma .info-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tpl-rio-lukma .opening {
+    padding: 60px 0;
+  }
+
+  .tpl-rio-lukma .opening-meta {
+    grid-auto-flow: row;
+    gap: 8px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* — Music Player Floating Button — */
+.tpl-rio-lukma .music-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: transform 0.3s ease;
+}
+
+.tpl-rio-lukma .music-btn:hover {
+  transform: scale(1.1);
+}
+
+.tpl-rio-lukma .vinyl {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #111;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 0 0 2px #2a2a2a,
+    inset 0 0 0 8px #181818,
+    inset 0 0 0 11px #333;
+}
+
+.tpl-rio-lukma .vinyl-inner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--deep); /* Warna tengah burgundy */
+  border: 4px solid #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.tpl-rio-lukma .music-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes rl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tpl-rio-lukma .music-btn.playing .vinyl {
+  animation: rl-spin 3s linear infinite;
+}
+
+/* ══════════════════════════════════════
+   OUR GALLERY (ZIGZAG / MASONRY)
+══════════════════════════════════════ */
+.tpl-rio-lukma .gallery-zigzag {
+  column-count: 2;
+  column-gap: 14px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tpl-rio-lukma .gallery-item-zigzag {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transform: translateZ(0); /* Fix for Safari border-radius bug */
+}
+
+.tpl-rio-lukma .gallery-img-bg {
+  width: 100%;
+  background-size: cover;
+  background-position: center 30%; /* Diganti dari 'center' supaya gambar lebih terpusat ke atas (jadi subjek turun) */
+  background-repeat: no-repeat;
+  transition: transform 0.5s ease;
+}
+
+/* Base (Mobile & Tablet) - 2 Columns Zigzag */
+/* Col 1: items 1, 2, 3, 4 | Col 2: items 5, 6, 7, 8 */
+.tpl-rio-lukma .gallery-item-zigzag:nth-child(1) .gallery-img-bg,
+.tpl-rio-lukma .gallery-item-zigzag:nth-child(3) .gallery-img-bg,
+.tpl-rio-lukma .gallery-item-zigzag:nth-child(6) .gallery-img-bg,
+.tpl-rio-lukma .gallery-item-zigzag:nth-child(8) .gallery-img-bg {
+  height: 280px;
+}
+
+.tpl-rio-lukma .gallery-item-zigzag:nth-child(2) .gallery-img-bg,
+.tpl-rio-lukma .gallery-item-zigzag:nth-child(4) .gallery-img-bg,
+.tpl-rio-lukma .gallery-item-zigzag:nth-child(5) .gallery-img-bg,
+.tpl-rio-lukma .gallery-item-zigzag:nth-child(7) .gallery-img-bg {
+  height: 180px;
+  background-position: center 15%; /* Kotak kecil fokusnya digeser lebih atas agar kepala tidak terpotong (gambar turun) */
+}
+
+.tpl-rio-lukma .gallery-item-zigzag:hover .gallery-img-bg {
+  transform: scale(1.05);
+}
+
+@media (min-width: 768px) {
+  .tpl-rio-lukma .gallery-zigzag {
+    column-count: 4; /* 4 columns for desktop (4 top, 4 bottom) */
+    column-gap: 24px;
+    max-width: 1200px;
+  }
+
+  .tpl-rio-lukma .gallery-item-zigzag {
+    margin-bottom: 24px;
+  }
+
+  /* Desktop - 4 Columns Zigzag */
+  /* Col1: 1, 2 | Col2: 3, 4 | Col3: 5, 6 | Col4: 7, 8 */
+  .tpl-rio-lukma .gallery-item-zigzag:nth-child(1) .gallery-img-bg,
+  .tpl-rio-lukma .gallery-item-zigzag:nth-child(4) .gallery-img-bg,
+  .tpl-rio-lukma .gallery-item-zigzag:nth-child(5) .gallery-img-bg,
+  .tpl-rio-lukma .gallery-item-zigzag:nth-child(8) .gallery-img-bg {
+    height: 380px;
+  }
+
+  .tpl-rio-lukma .gallery-item-zigzag:nth-child(2) .gallery-img-bg,
+  .tpl-rio-lukma .gallery-item-zigzag:nth-child(3) .gallery-img-bg,
+  .tpl-rio-lukma .gallery-item-zigzag:nth-child(6) .gallery-img-bg,
+  .tpl-rio-lukma .gallery-item-zigzag:nth-child(7) .gallery-img-bg {
+    height: 240px;
+    background-position: center 15%; /* Fokus gambar lebih ke atas, subjek turun */
+  }
+}
+
+@media (max-width: 520px) {
+  .tpl-rio-lukma .section {
+    padding: 60px 0;
+  }
+
+  .tpl-rio-lukma .hero-title {
+    font-size: clamp(2.1rem, 9vw, 3rem);
+  }
+
+  .tpl-rio-lukma .section-title {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+
+  .tpl-rio-lukma .section-lead {
+    font-size: 1rem;
+  }
+
+  .tpl-rio-lukma .hero-card {
+    padding: 22px;
+  }
+
+  .tpl-rio-lukma .card {
+    padding: 20px;
+  }
+
+  .tpl-rio-lukma .countdown-card {
+    padding: 12px;
+  }
+
+  .tpl-rio-lukma .gallery-zigzag {
+    column-gap: 10px;
+  }
+  .tpl-rio-lukma .gallery-item-zigzag {
+    margin-bottom: 10px;
+  }
+
+  .tpl-rio-lukma .opening-card {
+    padding: 14px;
+    width: min(360px, 92vw);
+  }
+
+  .tpl-rio-lukma .opening-photo {
+    width: min(260px, 84vw);
+  }
+}
+
+/* ══════════════════════════════════════
+   BUTTERFLY — 1 kupu-kupu dengan kepak sayap
+══════════════════════════════════════ */
+
+/* Jalur terbang 8-dimensi: WRAPPER menangani posisi (X,Y), rotasi orientasi, dan opacity */
+@keyframes rl-bf-fly {
+  /* Muncul dari kiri atas, menghadap Serong Kanan Bawah */
+  0% {
+    transform: translate(-10vw, 30vh) rotate(120deg);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+
+  /* Menukik ke tengah bawah */
+  10% {
+    transform: translate(20vw, 50vh) rotate(130deg);
+  }
+  20% {
+    transform: translate(50vw, 80vh) rotate(110deg);
+  }
+
+  /* Berbelok ke kiri perlahan (menghadap Serong Kanan Atas) */
+  25% {
+    transform: translate(70vw, 80vh) rotate(70deg);
+  }
+  30% {
+    transform: translate(85vw, 60vh) rotate(30deg);
+  }
+
+  /* Memuncak (menghadap Atas tegak lurus) */
+  40% {
+    transform: translate(90vw, 20vh) rotate(0deg);
+  }
+
+  /* Berbelok tajam ke kiri (menghadap Serong Kiri Atas -> Kiri) */
+  45% {
+    transform: translate(80vw, 5vh) rotate(-50deg);
+  }
+  50% {
+    transform: translate(50vw, 10vh) rotate(-90deg);
+  }
+
+  /* Menukik turun kembali (menghadap Serong Kiri Bawah) */
+  60% {
+    transform: translate(10vw, 20vh) rotate(-110deg);
+  }
+  65% {
+    transform: translate(-5vw, 40vh) rotate(-150deg);
+  }
+
+  /* Tajam ke bawah lalu berputar kanan (menghadap Bawah) */
+  70% {
+    transform: translate(0vw, 70vh) rotate(-180deg);
+  }
+  75% {
+    transform: translate(20vw, 90vh) rotate(-220deg);
+  }
+
+  /* Menyapu bawah menuju kanan (menghadap Kanan tegak lurus) */
+  80% {
+    transform: translate(50vw, 90vh) rotate(-260deg);
+  }
+
+  /* Terbang serong Kanan Atas keluar layar (melibatkan sudut total -360) */
+  90% {
+    transform: translate(85vw, 70vh) rotate(-300deg);
+  }
+  95% {
+    transform: translate(110vw, 40vh) rotate(-280deg);
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+
+  /* Reset tidak terlihat */
+  100% {
+    transform: translate(120vw, 40vh) rotate(-280deg);
+    opacity: 0;
+  }
+}
+
+/* Kepak sayap: IMG menangani flap → scaleX 1 ↔ 0 ↔ 1
+   Durasi 0.45s = ~2–3 flap per detik */
+@keyframes rl-bf-wings {
+  0% {
+    transform: scaleX(1) scaleY(1.02);
+  }
+  20% {
+    transform: scaleX(0.55) scaleY(0.96);
+  }
+  40% {
+    transform: scaleX(0.08) scaleY(0.9);
+  }
+  60% {
+    transform: scaleX(0.55) scaleY(0.96);
+  }
+  80% {
+    transform: scaleX(1) scaleY(1.02);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1.02);
+  }
+}
+
+/* WRAPPER — lintasan terbang */
+.tpl-rio-lukma .hs-butterfly-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  pointer-events: none;
+  animation: rl-bf-fly 26s linear infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+/* IMG — kepak sayap */
+.tpl-rio-lukma .hs-butterfly-wings {
+  display: block;
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
+  animation: rl-bf-wings 0.42s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ══════════════════════════════════════
+   KUPU-KUPU 2 (Kecil) — Terbang Bebas & Jarang Hinggap
+══════════════════════════════════════ */
+
+/* Jalur Terbang untuk Kupu-Kupu 2 (Siklus 45 detik) */
+/* Kecepatan lebih pelan, pergerakan lembut elegan setara kupu-kupu besar */
+/* Orientasi berdasarkan asumsi: 0deg = menghadap atas, 90deg = menghadap kanan */
+@keyframes rl-bf-fly-2 {
+  /* Berawal dari Kanan Atas, di luar layar */
+  0% {
+    transform: translate(120vw, 10vh) rotate(-140deg);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+
+  /* Meluncur perlahan dan elegan ke arah Kiri Bawah */
+  10% {
+    transform: translate(70vw, 25vh) rotate(-130deg);
+  }
+
+  /* Melengkung membelok ke kiri (menikung) */
+  20% {
+    transform: translate(35vw, 30vh) rotate(-100deg);
+  }
+
+  /* Menukik perlahan memutar ke bawah menuju area tengah */
+  30% {
+    transform: translate(25vw, 60vh) rotate(-160deg);
+  }
+
+  /* Bermain memutar arah ke Atas Kanan (menjelang teks) */
+  35% {
+    transform: translate(45vw, 65vh) rotate(110deg);
+  }
+
+  /* Mulai mendarat halus dari arah bawah diagonal ke tulisan "ati" (~66vw, 42vh) */
+  40% {
+    transform: translate(66vw, 42vh) rotate(35deg);
+  }
+  41% {
+    transform: translate(66vw, 42vh) rotate(15deg);
+  } /* Selesai landing, posisinya tegak pelan */
+
+  /* HINGGAP di "ati" (selama ~6 detik, 41% - 55%) 
+     Bergeser pelan / bernapas agar terasa hidup */
+  45% {
+    transform: translate(66.2vw, 42.1vh) rotate(12deg);
+  }
+  50% {
+    transform: translate(65.8vw, 41.9vh) rotate(18deg);
+  }
+  55% {
+    transform: translate(66vw, 42vh) rotate(15deg);
+  }
+
+  /* Bersiap lepas landas perlahan */
+  56% {
+    transform: translate(65vw, 40vh) rotate(-45deg);
+  }
+
+  /* Terbang perlahan menanjak ke Atas-Kiri */
+  65% {
+    transform: translate(40vw, 15vh) rotate(-55deg);
+  }
+
+  /* Keluar layar sangat mulus di pojok Kiri Atas */
+  75% {
+    transform: translate(-10vw, -10vh) rotate(-45deg);
+    opacity: 1;
+  }
+  77% {
+    opacity: 0;
+  }
+
+  /* Siklus hilang (istirahat di luar layar) sebelum mengulangi atraksi dari Kanan Atas */
+  100% {
+    transform: translate(-10vw, -10vh) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+/* Sinkronisasi Kepak Sayap dengan waktu Terbang dan Hinggap (dalam siklus 45s) */
+/* Karena 45s, 1% = 0.45 detik. Ini sama persis dengan ritme mengepak Kupu-Kupu 1 Besar! */
+@keyframes rl-bf-wings-landing {
+  /* FASE TERBANG MASUK & LIAR (0 - 41%) 
+     Animasi sayap melambat, 1 kepak lambay per 1% siklus = 0.45s 
+     (Menyerupai kupu-kupu besar) */
+  0%,
+  1%,
+  2%,
+  3%,
+  4%,
+  5%,
+  6%,
+  7%,
+  8%,
+  9%,
+  10%,
+  11%,
+  12%,
+  13%,
+  14%,
+  15%,
+  16%,
+  17%,
+  18%,
+  19%,
+  20%,
+  21%,
+  22%,
+  23%,
+  24%,
+  25%,
+  26%,
+  27%,
+  28%,
+  29%,
+  30%,
+  31%,
+  32%,
+  33%,
+  34%,
+  35%,
+  36%,
+  37%,
+  38%,
+  39%,
+  40%,
+  41% {
+    transform: scaleX(1) scaleY(1.02);
+  }
+
+  0.5%,
+  1.5%,
+  2.5%,
+  3.5%,
+  4.5%,
+  5.5%,
+  6.5%,
+  7.5%,
+  8.5%,
+  9.5%,
+  10.5%,
+  11.5%,
+  12.5%,
+  13.5%,
+  14.5%,
+  15.5%,
+  16.5%,
+  17.5%,
+  18.5%,
+  19.5%,
+  20.5%,
+  21.5%,
+  22.5%,
+  23.5%,
+  24.5%,
+  25.5%,
+  26.5%,
+  27.5%,
+  28.5%,
+  29.5%,
+  30.5%,
+  31.5%,
+  32.5%,
+  33.5%,
+  34.5%,
+  35.5%,
+  36.5%,
+  37.5%,
+  38.5%,
+  39.5%,
+  40.5% {
+    transform: scaleX(0.1) scaleY(0.9);
+  }
+
+  /* FASE HINGGAP DI TEKS "ati" (41% - 55% = ~6.3 detik) 
+     Kupu-kupu menutup sayap saat mendarat, lalu terdiam santai */
+  41.5% {
+    transform: scaleX(0.1) scaleY(0.9);
+  } /* Menutup penuh saat mendarat */
+  44% {
+    transform: scaleX(0.1) scaleY(0.9);
+  }
+  46% {
+    transform: scaleX(0.85) scaleY(1);
+  } /* Bernafas, buka sayap pelan */
+  48% {
+    transform: scaleX(0.85) scaleY(1);
+  }
+  49% {
+    transform: scaleX(0.1) scaleY(0.9);
+  } /* Tutup kembali perlahan */
+
+  52% {
+    transform: scaleX(0.1) scaleY(0.9);
+  }
+  53% {
+    transform: scaleX(0.4) scaleY(0.95);
+  } /* Getar sayap setengah ragu-ragu */
+  54% {
+    transform: scaleX(0.1) scaleY(0.9);
+  }
+
+  /* FASE TERBANG PERGI (55% - 100%) 
+     Kembali terbang kepakan lambay keluar layar */
+  55%,
+  56%,
+  57%,
+  58%,
+  59%,
+  60%,
+  61%,
+  62%,
+  63%,
+  64%,
+  65%,
+  66%,
+  67%,
+  68%,
+  69%,
+  70%,
+  71%,
+  72%,
+  73%,
+  74%,
+  75%,
+  76%,
+  77%,
+  78%,
+  79%,
+  80%,
+  81%,
+  82%,
+  83%,
+  84%,
+  85%,
+  86%,
+  87%,
+  88%,
+  89%,
+  90%,
+  91%,
+  92%,
+  93%,
+  94%,
+  95%,
+  96%,
+  97%,
+  98%,
+  99%,
+  100% {
+    transform: scaleX(1) scaleY(1.02);
+  }
+
+  55.5%,
+  56.5%,
+  57.5%,
+  58.5%,
+  59.5%,
+  60.5%,
+  61.5%,
+  62.5%,
+  63.5%,
+  64.5%,
+  65.5%,
+  66.5%,
+  67.5%,
+  68.5%,
+  69.5%,
+  70.5%,
+  71.5%,
+  72.5%,
+  73.5%,
+  74.5%,
+  75.5%,
+  76.5%,
+  77.5%,
+  78.5%,
+  79.5%,
+  80.5%,
+  81.5%,
+  82.5%,
+  83.5%,
+  84.5%,
+  85.5%,
+  86.5%,
+  87.5%,
+  88.5%,
+  89.5%,
+  90.5%,
+  91.5%,
+  92.5%,
+  93.5%,
+  94.5%,
+  95.5%,
+  96.5%,
+  97.5%,
+  98.5%,
+  99.5% {
+    transform: scaleX(0.1) scaleY(0.9);
+  }
+}
+
+/* WRAPPER — lintasan terbang Kupu-kupu 2 */
+.tpl-rio-lukma .hs-butterfly-wrap-2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  pointer-events: none;
+  /* Durasi diperpanjang mjd 45 detik untuk memperlambat laju (setara kupu 1) */
+  animation: rl-bf-fly-2 45s linear infinite;
+  animation-delay: 2s; /* Muncul telat di awal */
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+/* IMG — Kupu-kupu 2 mengepak sinkron dengan lintasan (siklus 45s) */
+.tpl-rio-lukma .hs-butterfly-wings-2 {
+  display: block;
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+  /* Sinkron mendarat dgn durasi 45 detik wrapper! */
+  animation: rl-bf-wings-landing 45s linear infinite;
+  animation-delay: 2s;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE SCALING UNTUK KUPU-KUPU
+══════════════════════════════════════ */
+/* iPad & Tablet: Perkecil sedikit */
+@media screen and (max-width: 1024px) {
+  .tpl-rio-lukma .hs-butterfly-wings {
+    width: 45px;
+    height: 45px;
+  }
+  .tpl-rio-lukma .hs-butterfly-wings-2 {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Mobile Devices: Perkecil maksimal agar terlihat seukuran kupu-kupu nyata di HP */
+@media screen and (max-width: 768px) {
+  .tpl-rio-lukma .hs-butterfly-wings {
+    width: 32px;
+    height: 32px;
+  }
+  .tpl-rio-lukma .hs-butterfly-wings-2 {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tpl-rio-lukma, .tpl-rio-lukma * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
