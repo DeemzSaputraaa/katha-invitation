@@ -142,7 +142,10 @@ describe('RSVP publik (integration)', () => {
     expect(feed.items).toHaveLength(3)
     expect(feed.items.find(item => item.guestName === 'Rina')?.guestCount).toBe(2)
 
-    await setRsvpVisibility(hadir.id, false)
+    const stranger = { userId: '00000000-0000-0000-0000-000000000001', role: 'admin' as const }
+    await expect(setRsvpVisibility(hadir.id, false, stranger)).rejects.toMatchObject({ statusCode: 404 })
+
+    await setRsvpVisibility(hadir.id, false, { userId: stranger.userId, role: 'super_admin' })
 
     const afterHide = await listPublicRsvps(invitationId, { limit: 30 })
     expect(afterHide.summary).toEqual({ hadir: 0, tidakHadir: 1, ragu: 1, total: 2 })
@@ -163,7 +166,7 @@ describe('RSVP publik (integration)', () => {
       guestCount: 1,
     }, META)
 
-    const feed = await listAdminRsvpFeed({ limit: 30, visibility: 'all' })
+    const feed = await listAdminRsvpFeed({ limit: 30, visibility: 'all' }, { userId: '00000000-0000-0000-0000-000000000001', role: 'super_admin' })
 
     expect(feed.totals).toMatchObject({
       total: 2,

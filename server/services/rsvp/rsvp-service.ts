@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto'
-import { and, asc, desc, eq, isNull, lt, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNull, lt, sql } from 'drizzle-orm'
 import type { RsvpAttendance } from '../../database/schema'
 import { invitationRsvps, invitations } from '../../database/schema'
 import { getDb } from '../../utils/db'
 import { createApiError } from '../../utils/api-response'
+import { ownedByActor, type ActorScope } from '../../utils/admin/ownership'
 import type { CreateRsvpBody, ListRsvpQuery } from '../../utils/rsvp/validation'
 
 /** Satu baris ucapan seperti yang dikirim ke klien (tanpa kolom internal). */
@@ -283,8 +284,14 @@ export async function listAdminRsvps(
  */
 export async function listAdminRsvpFeed(
   query: AdminRsvpGlobalQuery,
+  actor: ActorScope,
 ): Promise<AdminRsvpGlobalResult> {
   const conditions = [isNull(invitationRsvps.deletedAt)]
+  const ownership = ownedByActor(actor)
+
+  if (ownership) {
+    conditions.push(ownership)
+  }
 
   if (query.invitationId) {
     conditions.push(eq(invitationRsvps.invitationId, query.invitationId))
@@ -333,6 +340,10 @@ export async function listAdminRsvpFeed(
   // tetap menjadi konteks yang utuh.
   const totalsConditions = [isNull(invitationRsvps.deletedAt)]
 
+  if (ownership) {
+    totalsConditions.push(ownership)
+  }
+
   if (query.invitationId) {
     totalsConditions.push(eq(invitationRsvps.invitationId, query.invitationId))
   }
@@ -376,11 +387,23 @@ export async function listAdminRsvpFeed(
   }
 }
 
-export async function setRsvpVisibility(id: string, isVisible: boolean): Promise<void> {
+/** Membatasi moderasi `admin` pada ucapan di undangan miliknya. */
+function rsvpOwnedByActor(actor: ActorScope) {
+  const ownership = ownedByActor(actor)
+
+  return ownership
+    ? inArray(
+        invitationRsvps.invitationId,
+        getDb().select({ id: invitations.id }).from(invitations).where(ownership),
+      )
+    : undefined
+}
+
+export async function setRsvpVisibility(id: string, isVisible: boolean, actor: ActorScope): Promise<void> {
   const [updated] = await getDb()
     .update(invitationRsvps)
     .set({ isVisible })
-    .where(and(eq(invitationRsvps.id, id), isNull(invitationRsvps.deletedAt)))
+    .where(and(eq(invitationRsvps.id, id), isNull(invitationRsvps.deletedAt), rsvpOwnedByActor(actor)))
     .returning({ id: invitationRsvps.id })
 
   if (!updated) {
@@ -388,11 +411,11 @@ export async function setRsvpVisibility(id: string, isVisible: boolean): Promise
   }
 }
 
-export async function deleteRsvp(id: string): Promise<void> {
+export async function deleteRsvp(id: string, actor: ActorScope): Promise<void> {
   const [deleted] = await getDb()
     .update(invitationRsvps)
     .set({ deletedAt: new Date(), isVisible: false })
-    .where(and(eq(invitationRsvps.id, id), isNull(invitationRsvps.deletedAt)))
+    .where(and(eq(invitationRsvps.id, id), isNull(invitationRsvps.deletedAt), rsvpOwnedByActor(actor)))
     .returning({ id: invitationRsvps.id })
 
   if (!deleted) {

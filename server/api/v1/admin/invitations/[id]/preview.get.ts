@@ -5,12 +5,12 @@ import { getInvitationPreviewData } from '../../../../../services/admin/invitati
 
 /** GET /api/v1/admin/invitations/:id/preview — draft terbaru, bukan snapshot publik. */
 export default defineEventHandler(async (event) => {
-  requireStaffAccess(event)
+  const actor = requireStaffAccess(event)
   const id = getRouterParam(event, 'id')
 
   if (!id) {
     throw createApiError(400, 'INVALID_ID', 'ID undangan tidak valid.')
   }
 
-  return okResponse(await getInvitationPreviewData(id))
+  return okResponse(await getInvitationPreviewData(id, actor))
 })

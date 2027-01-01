@@ -5,6 +5,8 @@ import type { InvitationContent } from '../../server/database/schema'
 import {
   createInvitation,
   deleteInvitation,
+  getInvitationDetail,
+  listInvitations,
   getPublishedInvitationBySlug,
   publishInvitation,
   unpublishInvitation,
@@ -65,6 +67,10 @@ async function createFixture(): Promise<TestFixture> {
   }
 
   return { userId: user.id, templateId: template.id }
+}
+
+function adminScope(userId: string) {
+  return { userId, role: 'admin' as const }
 }
 
 function buildValidContent(): InvitationContent {
@@ -149,7 +155,7 @@ describe('admin invitation draft & publish', () => {
       slug: 'budi-sinta',
     }, userId, auditFor(userId))
 
-    await updateInvitation(created.id, { draftContent: buildValidContent() })
+    await updateInvitation(created.id, { draftContent: buildValidContent() }, adminScope(userId))
     await expect(getPublishedInvitationBySlug('budi-sinta')).resolves.toBeNull()
 
     const published = await publishInvitation(created.id, auditFor(userId))
@@ -161,7 +167,7 @@ describe('admin invitation draft & publish', () => {
 
     const edited = buildValidContent()
     edited.couple.person1.name = 'Budi Santoso'
-    await updateInvitation(created.id, { draftContent: edited })
+    await updateInvitation(created.id, { draftContent: edited }, adminScope(userId))
 
     // Draft baru belum boleh mengubah snapshot publik.
     const publicAfterDraft = await getPublishedInvitationBySlug('budi-sinta')
@@ -194,7 +200,7 @@ describe('admin invitation draft & publish', () => {
       slug: 'budi-sinta',
     }, userId, auditFor(userId))
 
-    await updateInvitation(created.id, { draftContent: buildValidContent() })
+    await updateInvitation(created.id, { draftContent: buildValidContent() }, adminScope(userId))
     await publishInvitation(created.id, auditFor(userId))
     await unpublishInvitation(created.id, auditFor(userId))
 
@@ -220,7 +226,7 @@ describe('admin invitation draft & publish', () => {
     await updateInvitation(created.id, {
       draftContent: buildValidContent(),
       expiresAt: '2020-01-01',
-    })
+    }, adminScope(userId))
     await publishInvitation(created.id, auditFor(userId))
 
     await expect(getPublishedInvitationBySlug('budi-sinta')).resolves.toBeNull()
@@ -234,7 +240,7 @@ describe('admin invitation draft & publish', () => {
       slug: 'budi-sinta',
     }, userId, auditFor(userId))
 
-    await updateInvitation(created.id, { draftContent: buildValidContent() })
+    await updateInvitation(created.id, { draftContent: buildValidContent() }, adminScope(userId))
     await publishInvitation(created.id, auditFor(userId))
     await deleteInvitation(created.id, auditFor(userId))
 
@@ -246,6 +252,28 @@ describe('admin invitation draft & publish', () => {
       slug: 'budi-sinta',
     }, userId, auditFor(userId))
     expect(recreated.status).toBe('draft')
+  })
+})
+
+describe('isolasi undangan antar admin', () => {
+  it('admin lain tidak bisa melihat, mengubah, atau menghapus; super_admin bisa', async () => {
+    const { userId, templateId } = await createFixture()
+    const created = await createInvitation({
+      templateId,
+      title: 'Budi & Sinta',
+      slug: 'budi-sinta',
+    }, userId, auditFor(userId))
+
+    const stranger = '00000000-0000-0000-0000-000000000001'
+    const notFound = { statusCode: 404, data: { error: { code: 'INVITATION_NOT_FOUND' } } }
+
+    await expect(listInvitations({}, adminScope(stranger))).resolves.toMatchObject({ total: 0 })
+    await expect(getInvitationDetail(created.id, adminScope(stranger))).rejects.toMatchObject(notFound)
+    await expect(updateInvitation(created.id, { title: 'Dibajak' }, adminScope(stranger))).rejects.toMatchObject(notFound)
+    await expect(deleteInvitation(created.id, auditFor(stranger))).rejects.toMatchObject(notFound)
+
+    await expect(listInvitations({}, adminScope(userId))).resolves.toMatchObject({ total: 1 })
+    await expect(listInvitations({}, { userId: stranger, role: 'super_admin' })).resolves.toMatchObject({ total: 1 })
   })
 })
 

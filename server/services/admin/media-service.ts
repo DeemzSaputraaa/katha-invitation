@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto'
-import { and, count, desc, eq, inArray, isNull, sql } from 'drizzle-orm'
+import { and, count, desc, eq, inArray, isNull, or, sql } from 'drizzle-orm'
 import type { H3Event } from 'h3'
 import type { MediaAssetRecord, MediaStorageDriverName } from '../../database/schema'
 import { invitations, mediaAssets } from '../../database/schema'
 import { createApiError } from '../../utils/api-response'
+import { assertInvitationOwnership, ownedByActor, type ActorScope } from '../../utils/admin/ownership'
 import type { AuthenticatedActor } from '../../utils/auth-context'
 import { getDb } from '../../utils/db'
 import { verifyMagicBytes } from '../../utils/media/magic-bytes'
@@ -58,35 +59,59 @@ function toDto(record: MediaAssetRecord): MediaAssetDto {
 /**
  * Pemeriksaan akses media.
  *
- * Seluruh pengguna terautentikasi adalah staff (`admin` / `super_admin`)
- * sehingga memiliki akses penuh ke semua media. Fungsi ini tetap memvalidasi
- * bahwa undangan yang ditautkan benar-benar ada dan belum dihapus.
+ * `super_admin` boleh mengakses semua media; `admin` hanya media undangan
+ * miliknya. Undangan yang ditautkan juga harus ada dan belum dihapus.
+ * Upload tanpa undangan (gambar template) tetap diizinkan untuk semua staff.
  */
 export async function assertInvitationMediaAccess(
-  _actor: AuthenticatedActor,
+  actor: AuthenticatedActor,
   invitationId: string | null,
 ): Promise<void> {
   if (!invitationId) {
     return
   }
 
-  const [row] = await getDb()
-    .select({ id: invitations.id })
-    .from(invitations)
-    .where(and(eq(invitations.id, invitationId), isNull(invitations.deletedAt)))
-    .limit(1)
+  await assertInvitationOwnership(actor, invitationId)
+}
 
-  if (!row) {
-    throw createApiError(404, 'INVITATION_NOT_FOUND', 'Undangan tidak ditemukan.')
+/** Untuk aset yang sudah ada: tanpa undangan berarti milik pengunggahnya. */
+async function assertAssetAccess(actor: AuthenticatedActor, asset: MediaAssetRecord): Promise<void> {
+  if (!asset.invitationId && actor.role !== 'super_admin' && asset.uploadedBy !== actor.userId) {
+    throw createApiError(404, 'MEDIA_NOT_FOUND', 'Media tidak ditemukan.')
   }
+
+  await assertInvitationMediaAccess(actor, asset.invitationId)
+}
+
+/**
+ * Media yang boleh dilihat `admin`: milik undangannya, ditambah unggahannya
+ * sendiri yang belum ditautkan ke undangan. `super_admin` tanpa batasan.
+ */
+function mediaOwnedByActor(actor: ActorScope) {
+  const ownership = ownedByActor(actor)
+
+  return ownership
+    ? or(
+        inArray(
+          mediaAssets.invitationId,
+          getDb().select({ id: invitations.id }).from(invitations).where(ownership),
+        ),
+        and(isNull(mediaAssets.invitationId), eq(mediaAssets.uploadedBy, actor.userId)),
+      )
+    : undefined
 }
 
 export async function listMedia(options: {
   kind?: string
   invitationId?: string
   includePending?: boolean
-} = {}): Promise<MediaAssetDto[]> {
+}, actor: ActorScope): Promise<MediaAssetDto[]> {
   const conditions = [isNull(mediaAssets.deletedAt)]
+  const ownership = mediaOwnedByActor(actor)
+
+  if (ownership) {
+    conditions.push(ownership)
+  }
 
   if (options.kind && ['image', 'video', 'audio'].includes(options.kind)) {
     conditions.push(eq(mediaAssets.kind, options.kind))
@@ -346,7 +371,7 @@ export async function commitMediaUpload(input: {
   // `failUpload` di bawah.
   const asset = record
 
-  await assertInvitationMediaAccess(input.actor, asset.invitationId)
+  await assertAssetAccess(input.actor, asset)
 
   if (asset.status === 'committed') {
     return toDto(asset)
@@ -531,7 +556,7 @@ export async function deleteMedia(
     throw createApiError(404, 'MEDIA_NOT_FOUND', 'Media tidak ditemukan.')
   }
 
-  await assertInvitationMediaAccess(actor, record.invitationId)
+  await assertAssetAccess(actor, record)
 
   const store = getMediaStoreForDriver(record.storageDriver as MediaStorageDriverName, event)
 
@@ -545,7 +570,7 @@ export async function deleteMedia(
     .where(eq(mediaAssets.id, id))
 }
 
-export async function getMediaSettingsSummary(event?: H3Event | null): Promise<{
+export async function getMediaSettingsSummary(actor: ActorScope, event?: H3Event | null): Promise<{
   assets: number
   files: number
   bytes: number
@@ -555,12 +580,12 @@ export async function getMediaSettingsSummary(event?: H3Event | null): Promise<{
   const [row] = await getDb()
     .select({ total: count() })
     .from(mediaAssets)
-    .where(and(isNull(mediaAssets.deletedAt), eq(mediaAssets.status, 'committed')))
+    .where(and(isNull(mediaAssets.deletedAt), eq(mediaAssets.status, 'committed'), mediaOwnedByActor(actor)))
 
   const [sizeRow] = await getDb()
     .select({ bytes: sql<number>`coalesce(sum(${mediaAssets.sizeBytes}), 0)::bigint` })
     .from(mediaAssets)
-    .where(and(isNull(mediaAssets.deletedAt), eq(mediaAssets.status, 'committed')))
+    .where(and(isNull(mediaAssets.deletedAt), eq(mediaAssets.status, 'committed'), mediaOwnedByActor(actor)))
 
   const store = getMediaStore(event)
   const total = Number(row?.total ?? 0)

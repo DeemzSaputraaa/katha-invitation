@@ -123,6 +123,12 @@ const navItems: NavItem[] = [
     icon: 'M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5Zm2 12 4.5-5 3 3.2L17 12l3 5M9 9.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
   },
   {
+    label: 'Kelola Admin',
+    to: '/admin/staff',
+    superOnly: true,
+    icon: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-5-6.7',
+  },
+  {
     label: 'Audit Log',
     to: '/admin/audit-logs',
     icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2M4 5l1.5-1.5M20 5l-1.5-1.5',

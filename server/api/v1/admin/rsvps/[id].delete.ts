@@ -5,7 +5,7 @@ import { deleteRsvp } from '../../../../services/rsvp/rsvp-service'
 
 /** DELETE /api/v1/admin/rsvps/:id — soft delete ucapan yang melanggar. */
 export default defineEventHandler(async (event) => {
-  requireStaffAccess(event)
+  const actor = requireStaffAccess(event)
 
   const id = getRouterParam(event, 'id')
 
@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
     throw createApiError(400, 'INVALID_ID', 'ID ucapan tidak valid.')
   }
 
-  await deleteRsvp(id)
+  await deleteRsvp(id, actor)
 
   return okResponse({ id, deleted: true })
 })

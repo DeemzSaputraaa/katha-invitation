@@ -5,12 +5,12 @@ import { getInvitationDetail } from '../../../../services/admin/invitation-servi
 
 /** GET /api/v1/admin/invitations/:id */
 export default defineEventHandler(async (event) => {
-  requireStaffAccess(event)
+  const actor = requireStaffAccess(event)
   const id = getRouterParam(event, 'id')
 
   if (!id) {
     throw createApiError(400, 'INVALID_ID', 'ID undangan tidak valid.')
   }
 
-  return okResponse(await getInvitationDetail(id))
+  return okResponse(await getInvitationDetail(id, actor))
 })

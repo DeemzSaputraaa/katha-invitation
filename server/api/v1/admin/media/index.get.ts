@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
     await assertInvitationMediaAccess(actor, invitationId)
   }
 
-  const items = await listMedia({ kind, invitationId, includePending })
+  const items = await listMedia({ kind, invitationId, includePending }, actor)
 
   return okResponse({ items })
 })

@@ -7,7 +7,7 @@ import { updateInvitation } from '../../../../services/admin/invitation-service'
 
 /** PATCH /api/v1/admin/invitations/:id — menyimpan draft kerja. */
 export default defineEventHandler(async (event) => {
-  requireStaffAccess(event)
+  const actor = requireStaffAccess(event)
   const id = getRouterParam(event, 'id')
 
   if (!id) {
@@ -15,5 +15,5 @@ export default defineEventHandler(async (event) => {
   }
 
   const body = await readStrictJson(event, updateInvitationBodySchema)
-  return okResponse(await updateInvitation(id, body))
+  return okResponse(await updateInvitation(id, body, actor))
 })

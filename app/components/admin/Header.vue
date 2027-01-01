@@ -61,6 +61,7 @@ const pageTitle = computed(() => {
   if (path === '/admin/rsvps') return 'Ucapan Tamu'
   if (path === '/admin/templates') return 'Manajemen Template'
   if (path === '/admin/media') return 'Media Library'
+  if (path === '/admin/staff') return 'Kelola Admin'
   if (path === '/admin/audit-logs') return 'Audit Log'
   if (path === '/admin/settings') return 'Pengaturan'
   return 'Admin'

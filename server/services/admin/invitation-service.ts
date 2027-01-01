@@ -16,6 +16,7 @@ import {
   normalizeInvitationContent,
 } from '../../utils/admin/invitation-content'
 import { getTemplateById } from './template-service'
+import { ownedByActor, type ActorScope } from '../../utils/admin/ownership'
 import { isUniqueViolation } from '../../utils/db-errors'
 import { getDb } from '../../utils/db'
 import type { AuditActorContext } from './audit-service'
@@ -118,9 +119,14 @@ function parseDateInput(value: string | null | undefined, endOfDay = false): Dat
   return date
 }
 
-async function getJoinRowOrThrow(id: string): Promise<InvitationJoinRow> {
+function actorFromAudit(audit: AuditActorContext): ActorScope {
+  return { userId: audit.actorUserId, role: audit.actorRole } as ActorScope
+}
+
+/** Semua operasi satu undangan lewat sini, jadi kepemilikan dicek di satu tempat. */
+async function getJoinRowOrThrow(id: string, actor: ActorScope): Promise<InvitationJoinRow> {
   const [row] = await baseSelect()
-    .where(and(eq(invitations.id, id), isNull(invitations.deletedAt)))
+    .where(and(eq(invitations.id, id), isNull(invitations.deletedAt), ownedByActor(actor)))
     .limit(1)
 
   if (!row) {
@@ -133,8 +139,13 @@ async function getJoinRowOrThrow(id: string): Promise<InvitationJoinRow> {
 export async function listInvitations(options: {
   status?: string
   search?: string
-}): Promise<AdminInvitationListResult> {
+}, actor: ActorScope): Promise<AdminInvitationListResult> {
   const conditions = [isNull(invitations.deletedAt)]
+  const ownership = ownedByActor(actor)
+
+  if (ownership) {
+    conditions.push(ownership)
+  }
 
   if (options.status && ['draft', 'published', 'archived', 'expired'].includes(options.status)) {
     conditions.push(eq(invitations.status, options.status as InvitationRecord['status']))
@@ -166,8 +177,11 @@ export async function listInvitations(options: {
   }
 }
 
-export async function getInvitationDetail(id: string): Promise<AdminInvitationDetail> {
-  return toDetail(await getJoinRowOrThrow(id))
+export async function getInvitationDetail(
+  id: string,
+  actor: ActorScope,
+): Promise<AdminInvitationDetail> {
+  return toDetail(await getJoinRowOrThrow(id, actor))
 }
 
 export async function createInvitation(
@@ -218,7 +232,7 @@ export async function createInvitation(
       },
     })
 
-    return getInvitationDetail(row.id)
+    return getInvitationDetail(row.id, { userId, role: 'admin' })
   }
   catch (error) {
     if (isUniqueViolation(error)) {
@@ -232,8 +246,9 @@ export async function createInvitation(
 export async function updateInvitation(
   id: string,
   input: UpdateInvitationBody,
+  actor: ActorScope,
 ): Promise<AdminInvitationDetail> {
-  const existing = await getJoinRowOrThrow(id)
+  const existing = await getJoinRowOrThrow(id, actor)
   const patch: Partial<InvitationRecord> = {}
 
   if (input.templateId !== undefined) {
@@ -300,11 +315,11 @@ export async function updateInvitation(
     }
   }
 
-  return getInvitationDetail(id)
+  return getInvitationDetail(id, actor)
 }
 
 export async function deleteInvitation(id: string, audit: AuditActorContext): Promise<void> {
-  const existing = await getJoinRowOrThrow(id)
+  const existing = await getJoinRowOrThrow(id, actorFromAudit(audit))
   const db = getDb()
 
   const [updated] = await db
@@ -333,7 +348,7 @@ export async function publishInvitation(
   id: string,
   audit: AuditActorContext,
 ): Promise<AdminInvitationDetail> {
-  const row = await getJoinRowOrThrow(id)
+  const row = await getJoinRowOrThrow(id, actorFromAudit(audit))
 
   if (!row.template.isActive) {
     throw createApiError(409, 'TEMPLATE_INACTIVE', 'Aktifkan template terlebih dahulu sebelum mempublikasikan undangan.')
@@ -395,14 +410,14 @@ export async function publishInvitation(
     },
   })
 
-  return getInvitationDetail(id)
+  return getInvitationDetail(id, actorFromAudit(audit))
 }
 
 export async function unpublishInvitation(
   id: string,
   audit: AuditActorContext,
 ): Promise<AdminInvitationDetail> {
-  const existing = await getJoinRowOrThrow(id)
+  const existing = await getJoinRowOrThrow(id, actorFromAudit(audit))
   const db = getDb()
 
   const [updated] = await db
@@ -426,7 +441,7 @@ export async function unpublishInvitation(
     },
   })
 
-  return getInvitationDetail(id)
+  return getInvitationDetail(id, actorFromAudit(audit))
 }
 
 export interface PublicInvitationResult {
@@ -475,13 +490,13 @@ export async function getPublishedInvitationBySlug(slug: string): Promise<Public
 }
 
 /** Data preview admin: memakai draft terbaru tanpa mengubah snapshot publik. */
-export async function getInvitationPreviewData(id: string): Promise<{
+export async function getInvitationPreviewData(id: string, actor: ActorScope): Promise<{
   id: string
   title: string
   template: { slug: string; name: string; component: string; theme: Record<string, unknown> }
   content: InvitationContent
 }> {
-  const detail = await getInvitationDetail(id)
+  const detail = await getInvitationDetail(id, actor)
 
   return {
     id: detail.id,

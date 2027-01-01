@@ -1,6 +1,7 @@
 import { and, desc, eq, gte, isNotNull, isNull, lte, sql } from 'drizzle-orm'
 import { invitations, templates, users } from '../../database/schema'
 import { getDb } from '../../utils/db'
+import { ownedByActor, type ActorScope } from '../../utils/admin/ownership'
 
 export interface DashboardSummary {
   totalInvitations: number
@@ -28,11 +29,12 @@ async function scalarCount(query: Promise<Array<{ total: number }>>): Promise<nu
   return Number(row?.total ?? 0)
 }
 
-export async function getDashboardData(): Promise<{
+export async function getDashboardData(actor: ActorScope): Promise<{
   summary: DashboardSummary
   recentInvitations: DashboardRecentInvitation[]
 }> {
   const db = getDb()
+  const visible = and(isNull(invitations.deletedAt), ownedByActor(actor))
   const now = new Date()
   const inThirtyDays = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000)
 
@@ -47,19 +49,19 @@ export async function getDashboardData(): Promise<{
     recentRows,
   ] = await Promise.all([
     scalarCount(
-      db.select({ total: sql<number>`count(*)::int` }).from(invitations).where(isNull(invitations.deletedAt)),
+      db.select({ total: sql<number>`count(*)::int` }).from(invitations).where(visible),
     ),
     scalarCount(
       db
         .select({ total: sql<number>`count(*)::int` })
         .from(invitations)
-        .where(and(isNull(invitations.deletedAt), eq(invitations.status, 'published'))),
+        .where(and(visible, eq(invitations.status, 'published'))),
     ),
     scalarCount(
       db
         .select({ total: sql<number>`count(*)::int` })
         .from(invitations)
-        .where(and(isNull(invitations.deletedAt), eq(invitations.status, 'draft'))),
+        .where(and(visible, eq(invitations.status, 'draft'))),
     ),
     scalarCount(db.select({ total: sql<number>`count(*)::int` }).from(templates)),
     scalarCount(
@@ -79,7 +81,7 @@ export async function getDashboardData(): Promise<{
         .select({ total: sql<number>`count(*)::int` })
         .from(invitations)
         .where(and(
-          isNull(invitations.deletedAt),
+          visible,
           eq(invitations.status, 'published'),
           isNotNull(invitations.expiresAt),
           gte(invitations.expiresAt, now),
@@ -90,7 +92,7 @@ export async function getDashboardData(): Promise<{
       .select({ invitation: invitations, template: templates })
       .from(invitations)
       .innerJoin(templates, eq(invitations.templateId, templates.id))
-      .where(isNull(invitations.deletedAt))
+      .where(visible)
       .orderBy(desc(invitations.updatedAt))
       .limit(6),
   ])

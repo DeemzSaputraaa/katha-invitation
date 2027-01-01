@@ -28,10 +28,9 @@ import { closeTestDatabase, getTestSql, setupTestDatabase } from './helpers/data
  * Semua test memakai driver filesystem di direktori sementara: tidak ada
  * kredensial R2 dan tidak ada file di `.data/uploads` yang tersentuh.
  *
- * Di Katha seluruh pengguna terautentikasi adalah staff (`admin` /
- * `super_admin`), sehingga tidak ada isolasi media per pemilik: staff
- * memiliki akses penuh ke media seluruh undangan. Yang diuji di sini adalah
- * validasi berkas, integritas storage, dan siklus hidup metadata.
+ * `admin` hanya boleh menyentuh media undangan miliknya; `super_admin` boleh
+ * semuanya. Selain itu diuji validasi berkas, integritas storage, dan siklus
+ * hidup metadata.
  */
 
 let uploadRoot = ''
@@ -269,7 +268,7 @@ describe('media storage (integration)', () => {
     expect(video.kind).toBe('video')
     expect(audio.kind).toBe('audio')
 
-    const listed = await listMedia({ invitationId: invitationA })
+    const listed = await listMedia({ invitationId: invitationA }, staffActor)
     expect(listed.map(item => item.kind).sort()).toEqual(['audio', 'video'])
   })
 
@@ -290,20 +289,17 @@ describe('media storage (integration)', () => {
     expect(rows).toHaveLength(0)
   })
 
-  it('mengizinkan staff mengunggah ke undangan mana pun (tanpa isolasi per pemilik)', async () => {
-    const asset = await uploadMediaDirect({
+  it('menolak admin mengunggah ke undangan admin lain', async () => {
+    const error = await getErrorMessage(uploadMediaDirect({
       actor: otherActor,
       buffer: PNG_BYTES,
       mimeType: 'image/png',
       originalName: 'undangan-lain.png',
       invitationId: invitationA,
-    })
+    }))
 
-    expect(asset.status).toBe('committed')
-    expect(asset.invitationId).toBe(invitationA)
-
-    const listed = await listMedia({ invitationId: invitationA })
-    expect(listed.map(item => item.id)).toEqual([asset.id])
+    expect(error.statusCode).toBe(404)
+    expect(await listMedia({ invitationId: invitationA }, staffActor)).toHaveLength(0)
   })
 
   it('mengizinkan media tanpa invitation_id (media library staff)', async () => {
@@ -342,15 +338,19 @@ describe('media storage (integration)', () => {
     })
 
     // Media undangan A tidak muncul pada daftar undangan B.
-    const listB = await listMedia({ invitationId: invitationB })
+    const listB = await listMedia({ invitationId: invitationB }, staffActor)
     expect(listB).toHaveLength(0)
 
-    // Staff tetap bisa melihat dan menghapus lintas undangan.
-    const listStaff = await listMedia({ invitationId: invitationA })
-    expect(listStaff.map(item => item.id)).toEqual([assetA.id])
+    // Daftar global admin lain tidak memuat media undangan A.
+    expect(await listMedia({}, otherActor)).toHaveLength(0)
+    expect(await listMedia({}, ownerActor)).toHaveLength(1)
 
-    await deleteMedia(assetA.id, otherActor)
-    expect(await listMedia({ invitationId: invitationA })).toHaveLength(0)
+    // Admin lain ditolak; super_admin boleh menghapus lintas undangan.
+    const error = await getErrorMessage(deleteMedia(assetA.id, otherActor))
+    expect(error.statusCode).toBe(404)
+
+    await deleteMedia(assetA.id, staffActor)
+    expect(await listMedia({ invitationId: invitationA }, staffActor)).toHaveLength(0)
   })
 
   it('menghapus satu media tanpa menyentuh media lain', async () => {
@@ -372,7 +372,7 @@ describe('media storage (integration)', () => {
 
     await deleteMedia(remove.id, ownerActor)
 
-    const remaining = await listMedia({ invitationId: invitationA })
+    const remaining = await listMedia({ invitationId: invitationA }, staffActor)
     expect(remaining.map(item => item.id)).toEqual([keep.id])
 
     // Objek yang dihapus hilang dari storage; objek lain tetap ada.
@@ -674,7 +674,7 @@ describe('media storage (integration)', () => {
       invitationId: invitationA,
     })
 
-    const summary = await getMediaSettingsSummary()
+    const summary = await getMediaSettingsSummary(staffActor)
 
     expect(summary.assets).toBe(2)
     expect(summary.files).toBe(2)
@@ -683,7 +683,7 @@ describe('media storage (integration)', () => {
     expect(summary.presignedUploads).toBe(false)
   })
 
-  it('pemeriksaan akses media hanya memvalidasi keberadaan undangan', async () => {
+  it('pemeriksaan akses media memvalidasi keberadaan dan kepemilikan undangan', async () => {
     // Status verifikasi email bukan urusan service media: guard ada di
     // endpoint (requireStaffAccess/requireVerifiedActor).
     const unverified: AuthenticatedActor = { ...ownerActor, emailVerified: false }
@@ -692,6 +692,7 @@ describe('media storage (integration)', () => {
     await expect(assertInvitationMediaAccess(staffActor, invitationA)).resolves.toBeUndefined()
 
     await expect(assertInvitationMediaAccess(staffActor, null)).resolves.toBeUndefined()
+    await expect(assertInvitationMediaAccess(otherActor, invitationA)).rejects.toMatchObject({ statusCode: 404 })
 
     const error = await getErrorMessage(
       assertInvitationMediaAccess(staffActor, '00000000-0000-0000-0000-000000000000'),

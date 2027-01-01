@@ -5,10 +5,10 @@ import { listInvitations } from '../../../../services/admin/invitation-service'
 
 /** GET /api/v1/admin/invitations?status=&q= */
 export default defineEventHandler(async (event) => {
-  requireStaffAccess(event)
+  const actor = requireStaffAccess(event)
   const query = getQuery(event)
   const status = typeof query.status === 'string' ? query.status : undefined
   const search = typeof query.q === 'string' ? query.q : undefined
 
-  return okResponse(await listInvitations({ status, search }))
+  return okResponse(await listInvitations({ status, search }, actor))
 })

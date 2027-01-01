@@ -7,7 +7,7 @@ import { setRsvpVisibility } from '../../../../services/rsvp/rsvp-service'
 
 /** PATCH /api/v1/admin/rsvps/:id — sembunyikan atau tampilkan kembali satu ucapan. */
 export default defineEventHandler(async (event) => {
-  requireStaffAccess(event)
+  const actor = requireStaffAccess(event)
 
   const id = getRouterParam(event, 'id')
 
@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const body = await readStrictJson(event, updateRsvpBodySchema)
-  await setRsvpVisibility(id, body.isVisible)
+  await setRsvpVisibility(id, body.isVisible, actor)
 
   return okResponse({ id, isVisible: body.isVisible })
 })

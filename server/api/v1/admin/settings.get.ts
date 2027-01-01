@@ -15,6 +15,6 @@ export default defineEventHandler(async (event) => {
       role: actor.role,
       emailVerified: actor.emailVerified,
     },
-    media: await getMediaSettingsSummary(event),
+    media: await getMediaSettingsSummary(actor, event),
   })
 })
