@@ -1,7 +1,22 @@
 <template>
   <section id="template" aria-labelledby="template-heading" class="scroll-mt-20 bg-white">
-    <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8" :class="preview ? 'py-14 sm:py-20 lg:py-28' : 'py-20 sm:py-28'">
+      <div v-if="preview" class="lg:flex lg:items-end lg:justify-between lg:gap-10">
+        <UiSectionHeading
+          id="template-heading"
+          align="left"
+          title="Pilih Desain Favoritmu"
+          subtitle="Setiap template bisa dibuka langsung sebagai undangan utuh, jadi kamu tahu persis hasilnya."
+        />
+        <NuxtLink
+          to="/katalog"
+          class="hidden min-h-12 shrink-0 items-center rounded-full border border-brand/40 px-7 text-sm font-bold text-brand-ink transition hover:border-brand hover:bg-brand hover:text-white lg:inline-flex"
+        >
+          Lihat semua {{ catalogTemplates.length }} template
+        </NuxtLink>
+      </div>
       <UiSectionHeading
+        v-else
         id="template-heading"
         :tag="headingTag"
         eyebrow="Katalog"
@@ -41,7 +56,7 @@
       <!-- Grid -->
       <div
         v-if="visibleTemplates.length"
-        class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
+        class="mt-8 grid grid-cols-2 sm:mt-12 gap-3 sm:gap-5 lg:grid-cols-4"
         :class="preview ? '' : 'md:grid-cols-3'"
       >
         <TemplateCard
@@ -71,12 +86,12 @@
         </a>
       </div>
 
-      <div v-if="preview" class="mt-10 flex justify-center">
+      <div v-if="preview" class="mt-8 flex justify-center lg:hidden">
         <NuxtLink
           to="/katalog"
           class="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-brand/25 transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         >
-          Lihat Semua
+          Lihat semua {{ catalogTemplates.length }} template
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -115,6 +130,12 @@ onMounted(async () => {
   }
 })
 
+// Beranda: empat gaya yang paling berbeda warna & suasananya.
+const PREVIEW_SLUGS = ['rosalia', 'vintage-jawa', 'azure-garden', 'sinema']
+const previewTemplates = PREVIEW_SLUGS
+  .map(slug => catalogTemplates.find(item => item.slug === slug))
+  .filter(item => item !== undefined)
+
 const allTemplates = computed(() => [...catalogTemplates, ...adminTemplates.value])
 
 const filtered = computed(() => {
@@ -122,7 +143,7 @@ const filtered = computed(() => {
   return allTemplates.value.filter((t) => t.category === activeFilter.value)
 })
 
-const visibleTemplates = computed(() => props.preview ? catalogTemplates.slice(0, 4) : filtered.value)
+const visibleTemplates = computed(() => props.preview ? previewTemplates : filtered.value)
 
 const { general } = useWhatsApp()
 const waGeneral = general('Halo Katha, saya ingin konsultasi memilih template undangan digital.')

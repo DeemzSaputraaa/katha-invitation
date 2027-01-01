@@ -1,6 +1,6 @@
 <template>
   <footer class="bg-[#09332C] text-white/75">
-    <div class="mx-auto max-w-7xl px-5 pt-14 sm:px-8 sm:pt-16">
+    <div class="mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-16">
       <div class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.7fr_0.8fr_1.5fr] lg:gap-x-16">
         <!-- Merek -->
         <div class="col-span-2 lg:col-span-1">
@@ -14,7 +14,7 @@
               <span class="mt-1 block text-xs text-white/65">{{ siteConfig.tagline }}</span>
             </span>
           </NuxtLink>
-          <p class="mt-5 max-w-sm text-[15px] leading-relaxed text-white/70">
+          <p class="mt-5 hidden max-w-sm text-[15px] leading-relaxed text-white/70 sm:block">
             Undangan digital yang elegan, personal, dan mudah dibagikan
             untuk pernikahan dan momen spesial lainnya.
           </p>
@@ -28,10 +28,15 @@
           </a>
         </div>
 
+        <!-- Ringkas untuk HP: menu sudah ada di navbar. -->
+        <p class="col-span-2 -mt-5 text-sm leading-relaxed text-white/70 sm:hidden">
+          {{ siteConfig.hours }}<br>{{ siteConfig.address }}
+        </p>
+
         <!-- Navigasi -->
-        <nav class="col-span-2 sm:col-span-1" aria-labelledby="footer-nav">
+        <nav class="hidden sm:block" aria-labelledby="footer-nav">
           <h2 id="footer-nav" class="font-serif text-lg font-semibold text-white">Jelajahi</h2>
-          <ul class="mt-3 grid grid-cols-2 gap-x-6 text-[15px] sm:grid-cols-1">
+          <ul class="mt-3 text-[15px]">
             <li v-for="link in links" :key="link.href">
               <NuxtLink :to="link.href" class="inline-block py-1.5 transition-colors hover:text-white">
                 {{ link.label }}
@@ -41,7 +46,7 @@
         </nav>
 
         <!-- Kontak -->
-        <div class="col-span-2 sm:col-span-1">
+        <div class="hidden sm:block">
           <h2 class="font-serif text-lg font-semibold text-white">Hubungi Kami</h2>
           <dl class="mt-4 space-y-4 text-[15px]">
             <div>
@@ -64,9 +69,9 @@
         </div>
       </div>
 
-      <div class="mt-12 flex flex-col gap-1 border-t border-white/15 py-6 text-sm text-white/60 sm:flex-row sm:justify-between">
+      <div class="mt-8 flex flex-col gap-1 border-t border-white/15 py-5 sm:mt-12 sm:py-6 text-sm text-white/60 sm:flex-row sm:justify-between">
         <p>© {{ year }} {{ siteConfig.brand }}. Seluruh hak cipta dilindungi.</p>
-        <p>Dibuat dengan teliti di Indonesia.</p>
+        <p class="hidden sm:block">Dibuat dengan teliti di Indonesia.</p>
       </div>
     </div>
   </footer>

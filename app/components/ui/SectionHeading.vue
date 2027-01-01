@@ -13,14 +13,15 @@
     <component
       :is="tag ?? 'h2'"
       :id="id"
-      class="mt-4 text-balance font-serif text-[34px] font-semibold leading-[1.1] tracking-tight text-ink sm:text-[44px]"
+      class="text-balance font-serif text-[30px] font-semibold leading-[1.1] tracking-tight text-ink sm:text-[44px]"
+      :class="eyebrow ? 'mt-4' : ''"
     >
       {{ title }}
     </component>
     <p
       v-if="subtitle"
       :class="[
-        'mt-4 text-[15px] leading-relaxed text-ink-mute sm:text-[16px]',
+        'mt-4 text-pretty text-[15px] leading-relaxed text-ink-soft sm:text-[16px]',
         align === 'left' ? 'max-w-xl' : 'mx-auto max-w-xl',
       ]"
     >

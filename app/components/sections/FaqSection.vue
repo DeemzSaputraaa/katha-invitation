@@ -2,17 +2,22 @@
   <section
     id="faq"
     aria-labelledby="faq-heading"
-    class="scroll-mt-20 border-t border-stone-100 bg-white"
+    class="scroll-mt-20 bg-white"
   >
-    <div class="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
-      <UiSectionHeading
-        id="faq-heading"
-        eyebrow="FAQ"
-        title="Pertanyaan yang Sering Ditanyakan"
-        subtitle="Masih ragu? Hubungi kami via WhatsApp — fast respons."
-      />
+    <div class="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:py-28">
+      <div>
+        <UiSectionHeading
+          id="faq-heading"
+          align="left"
+          title="Pertanyaan yang Sering Ditanyakan"
+        />
+        <p class="mt-4 text-[15px] leading-relaxed text-ink-soft sm:text-base">
+          Masih ragu?
+          <a :href="waGeneral" target="_blank" rel="noopener" class="font-bold text-brand-ink underline decoration-brand/40 decoration-2 underline-offset-4 hover:decoration-brand">Tanya kami via WhatsApp</a>
+        </p>
+      </div>
 
-      <div v-reveal class="mt-12 divide-y divide-stone-200 border-y border-stone-200">
+      <div v-reveal class="self-start divide-y divide-stone-200 border-y border-stone-200">
         <div v-for="(item, i) in faqs" :key="item.question">
           <h3>
             <button
@@ -56,6 +61,9 @@
 
 <script setup lang="ts">
 import { faqs } from '~/data/faq'
+import { useWhatsApp } from '~/composables/useWhatsApp'
+
+const waGeneral = useWhatsApp().general()
 
 const openIndex = ref<number | null>(0)
 
