@@ -31,6 +31,7 @@ export interface AdminInvitationListItem {
     slug: string
     name: string
     component: string
+    theme: Record<string, unknown>
   }
   eventDate: string | null
   expiresAt: string | null
@@ -74,6 +75,7 @@ function toListItem(row: InvitationJoinRow): AdminInvitationListItem {
       slug: row.template.slug,
       name: row.template.name,
       component: row.template.component,
+      theme: row.template.defaultThemeConfig,
     },
     eventDate: row.invitation.eventDate?.toISOString() ?? null,
     expiresAt: row.invitation.expiresAt?.toISOString() ?? null,
@@ -434,6 +436,7 @@ export interface PublicInvitationResult {
     slug: string
     name: string
     component: string
+    theme: Record<string, unknown>
   }
   content: InvitationContent
   expiresAt: string | null
@@ -464,6 +467,7 @@ export async function getPublishedInvitationBySlug(slug: string): Promise<Public
       slug: row.template.slug,
       name: row.template.name,
       component: row.template.component,
+      theme: row.template.defaultThemeConfig,
     },
     content: row.invitation.content,
     expiresAt: row.invitation.expiresAt?.toISOString() ?? null,
@@ -474,7 +478,7 @@ export async function getPublishedInvitationBySlug(slug: string): Promise<Public
 export async function getInvitationPreviewData(id: string): Promise<{
   id: string
   title: string
-  template: { slug: string; name: string; component: string }
+  template: { slug: string; name: string; component: string; theme: Record<string, unknown> }
   content: InvitationContent
 }> {
   const detail = await getInvitationDetail(id)
@@ -486,6 +490,7 @@ export async function getInvitationPreviewData(id: string): Promise<{
       slug: detail.template.slug,
       name: detail.template.name,
       component: detail.template.component,
+      theme: detail.template.theme,
     },
     content: detail.draftContent,
   }

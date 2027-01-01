@@ -12,6 +12,7 @@ export const ADMIN_TEMPLATE_COMPONENTS = [
   { value: 'harum-ganny', label: 'Ivory Memoir - coklat ivory, hero slideshow' },
   { value: 'rio-lukma', label: 'Midnight Butterfly - bunga, video hero, biru tua' },
   { value: 'amalia-fajar', label: 'Blossom Gate - pintu floral, pink biru' },
+  { value: 'sinema', label: 'Velvet Cinema - latar video penuh layar' },
 ] as const
 
 export const ADMIN_TEMPLATE_CATEGORIES = [

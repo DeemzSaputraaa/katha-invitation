@@ -103,6 +103,13 @@ export const templates: CatalogTemplate[] = [
     'Nuansa Jawa klasik: marun, krem, dan emas dengan bingkai lengkung dan oval, bunga sudut yang naik dan bergoyang, serta siluet candi. Untuk pernikahan adat yang hangat.',
   ),
   entry(
+    'tpl-sinema',
+    'sinema',
+    'Velvet Cinema',
+    'Modern',
+    'Latar video penuh layar dengan teks putih, nama pasangan besar, foto mempelai berlabel vertikal, dan alur sinematik.',
+  ),
+  entry(
     'tpl-yusuf-anggi',
     'yusuf-anggi',
     'Emerald Vow',

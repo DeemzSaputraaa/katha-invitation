@@ -5,7 +5,7 @@
       1. Data statis di `app/data/invitations.ts` (demo katalog + undangan contoh).
       2. API publik (`/api/v1/public/invitations/:slug`) untuk undangan yang
          dikelola lewat dashboard admin. -->
-    <component :is="TemplateComponent" :data="invitationData" :template-name="templateName" />
+    <component :is="TemplateComponent" :data="invitationData" :template-name="templateName" v-bind="themeProps" />
   </div>
 </template>
 
@@ -18,6 +18,7 @@ import { contentToInvitationData } from '~/utils/invitation-mapping'
 import { applyTemplateDemoPhotos } from '~/utils/template-demo'
 import { setPreviewMode } from '~/utils/static-invitation'
 import { fontLinkTags, templateFontUrls } from '~/utils/invitation-fonts'
+import { isThemeable, themeFontUrls } from '~/utils/invitation-theme'
 import { siteConfig } from '~/data/site'
 import type { AdminInvitationContent } from '~/types/admin'
 import type { InvitationData, TemplateDemoPhotos } from '~/types/invitation'
@@ -37,6 +38,7 @@ interface PublicInvitationPayload {
     slug: string
     name: string
     component: string
+    theme?: Record<string, unknown>
   }
   content: AdminInvitationContent
   expiresAt: string | null
@@ -44,6 +46,10 @@ interface PublicInvitationPayload {
 
 interface PublicTemplateDemoPayload {
   slug: string
+  name: string
+  component: string
+  isActive: boolean
+  theme: Record<string, unknown>
   photos: TemplateDemoPhotos
 }
 
@@ -56,6 +62,9 @@ let initialData: InvitationData
 let templateComponentName: string
 let templateName: string
 let isDemo = false
+/** Demo template yang dibuat dari admin (slug-nya tidak ada di data statis). */
+let isAdminDemo = false
+const theme = ref<Record<string, unknown>>({})
 
 if (staticInvitation) {
   const source = staticInvitation.data
@@ -86,13 +95,46 @@ else {
     payload = null
   }
 
-  if (!payload) {
-    throw createError({ statusCode: 404, statusMessage: 'Undangan tidak ditemukan' })
+  if (payload) {
+    initialData = contentToInvitationData(payload.content)
+    templateComponentName = payload.template.component
+    templateName = payload.template.name
+    theme.value = payload.template.theme ?? {}
   }
+  else {
+    // Bukan undangan: mungkin demo template bertema yang dibuat dari admin.
+    let demo: PublicTemplateDemoPayload | null = null
 
-  initialData = contentToInvitationData(payload.content)
-  templateComponentName = payload.template.component
-  templateName = payload.template.name
+    try {
+      const response = await $fetch<{ ok: true, data: PublicTemplateDemoPayload }>(
+        `/api/v1/public/templates/${encodeURIComponent(slug)}/demo`,
+      )
+      demo = response.data
+    }
+    catch {
+      demo = null
+    }
+
+    const base = demo?.isActive && isThemeable(demo.component) ? getInvitation(demo.component) : undefined
+
+    if (!demo || !base) {
+      throw createError({ statusCode: 404, statusMessage: 'Undangan tidak ditemukan' })
+    }
+
+    const source = base.data
+    initialData = {
+      ...source,
+      couple: {
+        person1: { ...source.couple.person1 },
+        person2: { ...source.couple.person2 },
+      },
+    }
+    applyTemplateDemoPhotos(initialData, demo.photos)
+    templateComponentName = demo.component
+    templateName = demo.name
+    theme.value = demo.theme
+    isAdminDemo = true
+  }
 }
 
 const invitationData = ref<InvitationData>(initialData)
@@ -107,14 +149,14 @@ const invitationData = ref<InvitationData>(initialData)
 // Setelah halaman aktif, data tetap disegarkan di client agar perubahan dari
 // admin langsung berlaku tanpa build ulang.
 if (isDemo) {
-  const { data: demoPhotos, refresh: refreshDemoPhotos } = await useAsyncData(
+  const { data: demoOverride, refresh: refreshDemo } = await useAsyncData(
     `template-demo:${slug}`,
-    async (): Promise<Partial<TemplateDemoPhotos> | null> => {
+    async (): Promise<PublicTemplateDemoPayload | null> => {
       try {
         const response = await $fetch<{ ok: true, data: PublicTemplateDemoPayload }>(
           `/api/v1/public/templates/${encodeURIComponent(slug)}/demo`,
         )
-        return response.data.photos
+        return response.data
       }
       catch {
         // Override tidak tersedia: tetap memakai foto demo statis bawaan.
@@ -124,24 +166,28 @@ if (isDemo) {
     { default: () => null },
   )
 
-  if (demoPhotos.value) {
-    applyTemplateDemoPhotos(invitationData.value, demoPhotos.value)
+  const applyDemo = () => {
+    if (!demoOverride.value) return
+    applyTemplateDemoPhotos(invitationData.value, demoOverride.value.photos)
+    theme.value = demoOverride.value.theme ?? {}
   }
 
-  onMounted(async () => {
-    await refreshDemoPhotos()
+  applyDemo()
 
-    if (demoPhotos.value) {
-      applyTemplateDemoPhotos(invitationData.value, demoPhotos.value)
-    }
+  onMounted(async () => {
+    await refreshDemo()
+    applyDemo()
   })
 }
 
 // Formulir RSVP/Ucapan wajib mode lokal saat pratinjau draft: jangan pernah
 // mengirim data tamu ke database dari halaman pratinjau admin.
-setPreviewMode(false)
+// Demo dari admin juga tidak boleh menyimpan RSVP.
+setPreviewMode(isAdminDemo)
 
 const TemplateComponent = resolveTemplateComponent(templateComponentName)
+
+const themeProps = computed(() => isThemeable(templateComponentName) ? { theme: theme.value } : {})
 
 if (!TemplateComponent) {
   throw createError({ statusCode: 404, statusMessage: 'Template tidak ditemukan' })
@@ -164,7 +210,10 @@ const ogImage = ogImagePath.startsWith('http') ? ogImagePath : `${siteConfig.url
 useHead({
   title,
   link: [
-    ...fontLinkTags(templateFontUrls(templateComponentName)),
+    ...fontLinkTags([
+      ...templateFontUrls(templateComponentName),
+      ...(isThemeable(templateComponentName) ? themeFontUrls(theme.value) : []),
+    ]),
     { rel: 'canonical', href: `${siteConfig.url}/${slug}` },
   ],
   htmlAttrs: { class: 'template-route' },

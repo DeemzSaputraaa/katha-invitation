@@ -86,6 +86,7 @@ export interface AdminInvitationListItem {
     slug: string
     name: string
     component: string
+    theme?: Record<string, unknown>
   }
   eventDate: string | null
   expiresAt: string | null
@@ -158,6 +159,7 @@ export interface AdminInvitationContent {
   heroSlides: Array<{ src: string; alt: string }>
   closingImage: string
   musicUrl: string
+  backgroundVideo?: string
   musicTracks: Array<{ title: string; artist?: string; src: string }>
   dateLabel: string
   shortDateLabel: string

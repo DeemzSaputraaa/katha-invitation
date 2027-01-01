@@ -97,6 +97,7 @@ export function createDefaultInvitationContent(): InvitationContent {
     heroSlides: [],
     closingImage: '',
     musicUrl: '',
+    backgroundVideo: '',
     dateLabel: '',
     shortDateLabel: '',
     countdownTo: '',

@@ -43,6 +43,7 @@ export const RESERVED_INVITATION_SLUGS = new Set([
   'noir-gold',
   'ciela',
   'vintage-jawa',
+  'sinema',
   'harum-ganny',
   'rio-lukma',
   'amalia-fajar',

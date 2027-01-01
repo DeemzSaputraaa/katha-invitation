@@ -143,6 +143,42 @@ const templateSeeds = [
     previewImage: '/images/templates/preview/vintage-jawa.webp',
     sortOrder: 90,
   },
+  {
+    slug: 'sinema',
+    component: 'sinema',
+    name: 'Velvet Cinema',
+    category: 'Modern',
+    description: 'Latar video penuh layar dengan teks putih, nama pasangan besar, foto mempelai berlabel vertikal, dan alur sinematik.',
+    previewImage: '/images/templates/preview/sinema.webp',
+    sortOrder: 100,
+  },
+  {
+    slug: 'harum-ganny',
+    component: 'harum-ganny',
+    name: 'Ivory Memoir',
+    category: 'Floral',
+    description: 'Sampul foto penuh, hero slideshow, kartu coklat-ivory, galeri, dan amplop digital.',
+    previewImage: '/images/templates/preview/harum-ganny.webp',
+    sortOrder: 110,
+  },
+  {
+    slug: 'rio-lukma',
+    component: 'rio-lukma',
+    name: 'Midnight Butterfly',
+    category: 'Elegant',
+    description: 'Sampul penuh bunga, hero video dengan kupu-kupu, countdown, dan ucapan berlatar biru tua.',
+    previewImage: '/images/templates/preview/rio-lukma.webp',
+    sortOrder: 120,
+  },
+  {
+    slug: 'amalia-fajar',
+    component: 'amalia-fajar',
+    name: 'Blossom Gate',
+    category: 'Floral',
+    description: 'Pintu floral pembuka, kaligrafi pink-biru, partikel emas, dan bingkai kertas bunga.',
+    previewImage: '/images/templates/preview/amalia-fajar.webp',
+    sortOrder: 130,
+  },
 ]
 
 async function main() {

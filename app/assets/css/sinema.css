@@ -1,0 +1,531 @@
+/* SINEMA — latar video penuh, teks putih. Layout split dari Azure Garden Aria. */
+
+.sinema,
+.sinema-lightbox {
+  --sn-dark: #15110d;
+  --sn-shade: #0c0906;
+  --sn-cream: #f5f1ea;
+  --sn-sand: #d8cbb4;
+  --az-deep: #15110d;
+  --az-deep-ink: #15110d;
+  --az-dusty: #9d8f7a;
+  --az-pale: #ece5d8;
+  --az-ivory: #f5f1ea;
+  --az-green: #8f9a7c;
+  --az-gold: #d8cbb4;
+  --az-ink: #2a241d;
+  --az-ink-soft: #6b6155;
+  --az-font-display: 'Marcellus', ui-serif, Georgia, serif;
+  --az-font-body: 'Cormorant Garamond', ui-serif, Georgia, serif;
+}
+
+.sinema {
+  background: var(--sn-dark);
+  color: var(--sn-cream);
+  font-family: var(--az-font-body);
+}
+
+/* Latar: menempel di layar selama kolom undangan di-scroll. */
+.sinema .sn-backdrop {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  background: var(--sn-dark);
+}
+
+.sinema .sn-backdrop > video,
+.sinema .sn-backdrop > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sinema .sn-backdrop__still {
+  animation: sn-zoom 18s ease-in-out infinite alternate;
+}
+
+.sinema .sn-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(color-mix(in srgb, var(--sn-shade) 62%, transparent), color-mix(in srgb, var(--sn-shade) 52%, transparent) 45%, color-mix(in srgb, var(--sn-shade) 90%, transparent));
+}
+
+@keyframes sn-zoom {
+  to { transform: scale(1.14); }
+}
+
+.sinema .az-aria-main {
+  position: relative;
+  background: transparent;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  transition: opacity 900ms ease;
+}
+
+/* Kunci scroll selama cover tampil. Lewat CSS agar berlaku sejak HTML pertama
+   (sebelum hidrasi) dan di browser yang mengabaikan overflow pada body. */
+.sinema.is-locked {
+  height: 100svh;
+  overflow: hidden;
+}
+
+html:has(.sinema.is-locked) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Selama cover tampil, hanya video yang terlihat di belakangnya. */
+.sinema.is-locked .az-aria-main {
+  opacity: 0;
+}
+
+/* Panel kiri (landscape) */
+.sinema .az-aria-panel {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  text-align: center;
+  color: var(--sn-cream);
+  background:
+    linear-gradient(color-mix(in srgb, var(--sn-shade) 45%, transparent), color-mix(in srgb, var(--sn-shade) 70%, transparent)),
+    var(--ya-panel-image, none) center / cover,
+    var(--sn-dark);
+}
+
+/* Cover: transparan di portrait agar video yang sama terlihat di belakangnya. */
+.sinema .sn-cover-backdrop,
+.sinema .sn-cover-shade {
+  background: transparent;
+}
+
+.sinema .az-aria-opening-panel {
+  background: var(--sn-dark);
+}
+
+.sinema .sn-cover-content {
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 7svh 9svh;
+  text-align: center;
+  color: var(--sn-cream);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+.sinema .sn-label {
+  font-size: 14px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.sinema .sn-cover-names {
+  margin-bottom: auto;
+  font-family: var(--az-font-display);
+  font-size: 2.6rem;
+  line-height: 1.05;
+}
+
+.sinema .sn-cover-date {
+  font-size: 15px;
+  letter-spacing: 0.16em;
+}
+
+.sinema .sn-cover-content > div {
+  margin-top: 18px;
+}
+
+.sinema .sn-cover-guest {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.sinema .sn-cover-guest strong {
+  display: block;
+  font-size: 20px;
+}
+
+/* Tombol */
+.sinema .sn-button {
+  display: inline-block;
+  padding: 11px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.sinema .sn-button--small {
+  margin-top: 10px;
+  padding: 7px 18px;
+  font-size: 13px;
+}
+
+/* Hero */
+.sinema .sn-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: 13svh 28px 8svh;
+  outline: none;
+}
+
+.sinema .sn-names {
+  color: var(--sn-heading, inherit);
+  position: relative;
+  width: fit-content;
+  font-family: var(--az-font-display);
+  font-size: 3rem;
+  line-height: 1.02;
+}
+
+.sinema .sn-names span {
+  display: block;
+}
+
+.sinema .sn-names i {
+  position: absolute;
+  top: 50%;
+  right: -0.9em;
+  font-size: 2.3em;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.28);
+  translate: 0 -50%;
+}
+
+.sinema .sn-date {
+  margin-top: 14px;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+}
+
+.sinema .sn-scroll {
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  animation: sn-nudge 1.8s ease-in-out infinite alternate;
+}
+
+.sinema .sn-scroll::before {
+  content: '↓';
+  display: block;
+  font-size: 22px;
+}
+
+@keyframes sn-nudge {
+  to { translate: 0 8px; }
+}
+
+/* Section & tipografi */
+.sinema .sn-section {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 64px 26px;
+  text-align: center;
+}
+
+.sinema .sn-section > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sinema .sn-title {
+  color: var(--sn-heading, inherit);
+  font-family: var(--az-font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.sinema .sn-subtitle {
+  font-family: var(--az-font-display);
+  font-size: 1.35rem;
+}
+
+.sinema .sn-script {
+  font-family: 'Allison', cursive;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.sinema .sn-text {
+  max-width: 40ch;
+  margin-inline: auto;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sinema .sn-cite {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-style: normal;
+}
+
+.sinema .sn-vertical {
+  writing-mode: vertical-rl;
+  font-family: var(--az-font-display);
+  letter-spacing: 0.08em;
+}
+
+/* Mempelai: foto besar dengan label vertikal, teks menimpa bagian bawahnya. */
+.sinema .sn-person__photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+
+/* Foto memudar ke latar video, tanpa tepi potong di belakang teks. */
+.sinema .sn-person__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 45%, rgba(0, 0, 0, 0.35) 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 45%, rgba(0, 0, 0, 0.35) 78%, transparent);
+}
+
+.sinema .sn-person__photo .sn-vertical {
+  position: absolute;
+  top: 28px;
+  right: 14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.15rem;
+}
+
+.sinema .sn-person__photo .sn-vertical::after {
+  content: '';
+  width: 1px;
+  height: 110px;
+  background: currentcolor;
+}
+
+.sinema .sn-person--right .sn-person__photo .sn-vertical {
+  right: auto;
+  left: 14px;
+}
+
+.sinema .sn-person__text {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: -90px;
+  padding: 0 26px 48px;
+}
+
+.sinema .sn-person--right .sn-person__text {
+  justify-items: end;
+  text-align: right;
+}
+
+.sinema .sn-person__text .sn-text {
+  margin-inline: 0;
+}
+
+.sinema .sn-person__short {
+  color: var(--sn-heading, inherit);
+  font-family: var(--az-font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.sinema .sn-person__name {
+  font-size: 1.4rem;
+}
+
+/* Love story: kiri-kanan bergantian */
+.sinema .sn-story {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+}
+
+.sinema .sn-story--right {
+  justify-items: end;
+  text-align: right;
+}
+
+.sinema .sn-story img {
+  width: 46%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.sinema .sn-story .sn-text {
+  margin-inline: 0;
+}
+
+/* Hitung mundur */
+.sinema .sn-countdown {
+  min-height: 340px;
+  align-content: end;
+  justify-items: start;
+  text-align: left;
+}
+
+.sinema .sn-countdown .sn-title {
+  max-width: 10ch;
+}
+
+.sinema .sn-countdown > .sn-vertical {
+  position: absolute;
+  top: 24px;
+  right: 22px;
+  font-size: 1.4rem;
+}
+
+.sinema .sn-countdown__grid {
+  display: flex;
+  justify-content: center;
+  justify-self: center;
+  gap: 26px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.sinema .sn-countdown__grid strong {
+  display: block;
+  font-family: var(--az-font-display);
+  font-size: 2.4rem;
+  font-weight: 400;
+}
+
+/* Acara */
+.sinema .sn-event {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  padding-block: 20px;
+}
+
+.sinema .sn-event__date {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.sinema .sn-event__date span {
+  padding-block: 6px;
+  border-block: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sinema .sn-event__date strong {
+  font-family: var(--az-font-display);
+  font-size: 3rem;
+  font-weight: 400;
+}
+
+/* Hadiah & penutup */
+.sinema .sn-gifts {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.sinema .sn-gift {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--sn-shade) 45%, transparent);
+}
+
+.sinema .sn-gift__number {
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+}
+
+.sinema .sn-closing {
+  min-height: 70svh;
+  align-content: end;
+}
+
+/* Sekat antar bagian: garis tipis, tanpa kotak. */
+.sinema #az-couple {
+  position: relative;
+}
+
+.sinema .sn-section::before,
+.sinema #az-couple::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 26px;
+  left: 26px;
+  z-index: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--sn-sand) 65%, transparent);
+}
+
+/* Sekat antar cerita dan antar acara di dalam satu kotak. */
+.sinema .sn-story + .sn-story,
+.sinema .sn-event + .sn-event {
+  margin-top: 10px;
+  padding-top: 30px;
+  border-top: 1px solid color-mix(in srgb, var(--sn-sand) 40%, transparent);
+}
+
+/* Animasi scroll: fade in + zoom in. */
+.sinema [data-az-reveal='scale'] {
+  transform: scale(0.88);
+  transition-duration: 1100ms;
+}
+
+.sinema [data-az-reveal='scale'].is-revealed {
+  transform: none;
+}
+
+/* Komponen Azure yang dipakai ulang */
+.sinema #az-rsvp {
+  background: color-mix(in srgb, var(--sn-cream) 94%, transparent);
+  color: var(--az-ink);
+  text-shadow: none;
+}
+
+.sinema #az-rsvp .az-layout {
+  display: block;
+}
+
+.sinema #az-rsvp .az-layout__rail {
+  display: none;
+}
+
+.sinema .az-rsvp__submit,
+.sinema .az-wish__avatar {
+  background: var(--sn-dark);
+  color: var(--sn-cream);
+}
+
+.sinema .az-footer {
+  background: var(--sn-dark);
+}
+
+.sinema-lightbox {
+  background: color-mix(in srgb, var(--sn-shade) 95%, transparent);
+  color: var(--sn-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sinema .sn-backdrop__still,
+  .sinema .sn-scroll {
+    animation: none;
+  }
+}

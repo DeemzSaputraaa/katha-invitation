@@ -44,6 +44,7 @@ export interface InvitationContent {
   heroSlides?: Array<{ src: string; alt: string }>
   closingImage?: string
   musicUrl?: string
+  backgroundVideo?: string
   musicTracks?: Array<{ title: string; artist?: string; src: string }>
   dateLabel: string
   shortDateLabel: string

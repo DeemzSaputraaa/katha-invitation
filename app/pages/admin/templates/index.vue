@@ -65,7 +65,7 @@
           <div class="mt-3 flex items-center justify-between border-t border-stone-100 pt-3">
             <span class="text-[11px] text-stone-400">{{ template.invitationCount }} undangan</span>
             <div class="flex items-center gap-1">
-              <a :href="`/${template.component}`" target="_blank" rel="noopener noreferrer" class="rounded-full p-2 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700" title="Preview template" aria-label="Preview template">
+              <a :href="`/${isThemeable(template.component) ? template.slug : template.component}`" target="_blank" rel="noopener noreferrer" class="rounded-full p-2 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700" title="Preview template" aria-label="Preview template">
                 <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /></svg>
               </a>
               <button type="button" class="rounded-full p-2 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700" :title="template.isActive ? 'Nonaktifkan' : 'Aktifkan'" :aria-label="template.isActive ? 'Nonaktifkan template' : 'Aktifkan template'" @click="toggleActive(template)">
@@ -101,6 +101,7 @@
 
 <script setup lang="ts">
 import type { AdminTemplate } from '~/types/admin'
+import { isThemeable } from '~/utils/invitation-theme'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
 

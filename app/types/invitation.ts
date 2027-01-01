@@ -102,6 +102,8 @@ export interface InvitationData {
   closingImage?: string
   /** URL musik latar undangan (opsional, diputar loop setelah dibuka). */
   musicUrl?: string
+  /** Video latar layar penuh (template Velvet Cinema). */
+  backgroundVideo?: string
   /** Pilihan lagu opsional untuk template yang menyediakan pemilih musik. */
   musicTracks?: { title: string; artist?: string; src: string }[]
   /** Label tanggal tampil, mis. "Sabtu, 24 Oktober 2026" */
@@ -181,6 +183,7 @@ export type TemplateComponentName =
   | 'noir-gold'
   | 'ciela'
   | 'vintage-jawa'
+  | 'sinema'
   | 'harum-ganny'
   | 'rio-lukma'
   | 'amalia-fajar'

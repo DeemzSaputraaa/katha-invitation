@@ -86,7 +86,8 @@
 </template>
 
 <script setup lang="ts">
-import { templateCategories, catalogTemplates, type TemplateFilter } from '~/data/templates'
+import { templateCategories, catalogTemplates, getTemplateBySlug, type CatalogTemplate, type TemplateFilter } from '~/data/templates'
+import { isThemeable } from '~/utils/invitation-theme'
 import { useWhatsApp } from '~/composables/useWhatsApp'
 
 const props = defineProps<{
@@ -96,9 +97,28 @@ const props = defineProps<{
 
 const activeFilter = ref<TemplateFilter>('Semua')
 
+// Template bertema yang dibuat dari admin, ditambahkan setelah katalog bawaan.
+const adminTemplates = ref<CatalogTemplate[]>([])
+
+onMounted(async () => {
+  if (props.preview) return
+
+  try {
+    const response = await $fetch<{ ok: true, data: { items: CatalogTemplate[] } }>('/api/v1/public/templates')
+    adminTemplates.value = response.data.items.filter(
+      item => isThemeable(item.component) && !getTemplateBySlug(item.slug),
+    )
+  }
+  catch {
+    // API tidak tersedia: katalog bawaan tetap tampil.
+  }
+})
+
+const allTemplates = computed(() => [...catalogTemplates, ...adminTemplates.value])
+
 const filtered = computed(() => {
-  if (activeFilter.value === 'Semua') return catalogTemplates
-  return catalogTemplates.filter((t) => t.category === activeFilter.value)
+  if (activeFilter.value === 'Semua') return allTemplates.value
+  return allTemplates.value.filter((t) => t.category === activeFilter.value)
 })
 
 const visibleTemplates = computed(() => props.preview ? catalogTemplates.slice(0, 3) : filtered.value)

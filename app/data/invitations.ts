@@ -587,6 +587,34 @@ invitations['vintage-jawa'] = {
   },
 }
 
+// ── DEMO katalog Velvet Cinema (URL demo: /sinema). Data fiktif, video sementara.
+invitations['sinema'] = {
+  template: 'sinema',
+  get data() {
+    const base = invitations['yusuf-anggi']!.data
+    return {
+      ...base,
+      couple: {
+        person1: { ...base.couple.person2, name: 'Nadia Putri Maharani', shortName: 'Nadia' },
+        person2: { ...base.couple.person1, name: 'Arga Wicaksono', shortName: 'Arga' },
+      },
+      backgroundVideo: '/videos/sinema-demo.mp4',
+      heroImage: '/images/gallery/berdua1.jpg',
+      liveStream: { url: 'https://instagram.com', label: 'Tonton di Instagram' },
+      gallery: base.gallery.map((item, index) => ({ src: item.src, alt: `Foto Nadia & Arga ${index + 1}` })),
+      gifts: [
+        { bank: 'Bank BCA', number: '123 456 7890', name: 'Nadia' },
+        { bank: 'Bank Mandiri', number: '098 765 4321', name: 'Arga' },
+      ],
+      giftAddress: { name: 'Nadia & Arga', phone: '0812-0000-0000', address: 'Jl. Diponegoro No. 21, Bandung, Jawa Barat' },
+      wishes: [
+        { name: 'Keluarga Hadi', message: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' },
+        { name: 'Rani & Bimo', message: 'Selamat menempuh hidup baru, Nadia dan Arga!' },
+      ],
+    }
+  },
+}
+
 // ── DEMO katalog Yusuf & Anggi (URL demo: /yusuf-anggi).
 // Layout split kiri-kanan seperti Azure Garden Aria; tema visual menyusul.
 // Data fiktif dengan aset dummy /images/gallery.

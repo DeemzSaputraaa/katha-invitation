@@ -36,6 +36,8 @@ export const fontLinks = {
     'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap',
   vintage:
     'https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap',
+  sinema:
+    'https://fonts.googleapis.com/css2?family=Marcellus&family=Allison&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap',
 } as const
 
 export type FontKey = keyof typeof fontLinks
@@ -51,6 +53,7 @@ export const templateFontKeys: Record<string, FontKey | null> = {
   'noir-gold': 'noir',
   ciela: 'ciela',
   'vintage-jawa': 'vintage',
+  sinema: 'sinema',
   amalia: null,
   'harum-ganny': 'harum',
   'rio-lukma': 'rio',

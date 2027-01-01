@@ -40,6 +40,7 @@
           ref="dialogRef"
           class="az-lightbox"
           :class="themeClass"
+          :style="themeStyle"
           role="dialog"
           aria-modal="true"
           aria-label="Galeri foto undangan"
@@ -107,7 +108,7 @@
 import type { GalleryItem } from '~/types/invitation'
 import { createBodyScrollLock } from '~/utils/scroll-lock'
 
-const props = defineProps<{ items: GalleryItem[], themeClass?: string }>()
+const props = defineProps<{ items: GalleryItem[], themeClass?: string, themeStyle?: Record<string, string> }>()
 
 const openIndex = ref<number | null>(null)
 const dialogRef = ref<HTMLElement | null>(null)

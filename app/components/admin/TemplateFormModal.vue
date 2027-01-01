@@ -52,6 +52,30 @@
               <textarea v-model="form.description" required maxlength="2000" rows="3" class="admin-input resize-y" placeholder="Karakter visual dan suasana template…" />
             </div>
 
+            <div v-if="isThemeable(form.component)" class="rounded-2xl border border-stone-200 bg-stone-50/60 p-4 sm:p-5">
+              <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">Warna & Font</p>
+              <p class="mt-1 text-xs leading-relaxed text-stone-500">
+                Berlaku untuk demo dan semua undangan yang memakai template ini. Pilih latar gelap dan teks terang agar terbaca di atas video.
+              </p>
+              <div class="mt-4 grid gap-4 sm:grid-cols-3">
+                <label v-for="field in colorFields" :key="field.key" class="block text-xs font-semibold text-stone-600">
+                  {{ field.label }}
+                  <input v-model="form.theme[field.key]" type="color" class="mt-1.5 h-10 w-full cursor-pointer rounded-lg border border-stone-200 bg-white p-1">
+                </label>
+              </div>
+              <label class="mt-4 block text-xs font-semibold text-stone-600">
+                Font judul
+                <select v-model="form.theme.font" class="admin-input mt-1.5">
+                  <option v-for="(font, key) in themeFonts" :key="key" :value="key">{{ font.label }}</option>
+                </select>
+              </label>
+              <div class="mt-4 rounded-xl px-4 py-6 text-center" :style="{ background: form.theme.background, color: form.theme.text }">
+                <p class="text-3xl" :style="{ color: form.theme.accent, fontFamily: themeFonts[form.theme.font].family }">Nadia & Arga</p>
+                <p class="mt-1 text-xs">Contoh teks undangan</p>
+              </div>
+              <button type="button" class="mt-3 text-xs font-bold text-stone-500 underline" @click="form.theme = defaultFormTheme()">Kembalikan warna bawaan</button>
+            </div>
+
             <AdminMediaField v-model="form.previewImage" label="Thumbnail template" kind="image" hint="Gunakan gambar potret/landscape yang mewakili desain." />
 
             <div class="rounded-2xl border border-stone-200 bg-stone-50/60 p-4 sm:p-5">
@@ -222,6 +246,8 @@
 import type { AdminTemplate } from '~/types/admin'
 import type { TemplateDemoStoryItem } from '~/types/invitation'
 import { ADMIN_TEMPLATE_CATEGORIES, ADMIN_TEMPLATE_COMPONENTS } from '~/data/admin'
+import { fontLinkTags, templateFontUrls } from '~/utils/invitation-fonts'
+import { defaultThemeColors, isThemeable, normalizeTheme, themeFontUrls, themeFonts, type ThemeFontKey } from '~/utils/invitation-theme'
 import { getTemplateMediaCapabilities } from '~/utils/template-media'
 
 const props = defineProps<{
@@ -247,6 +273,29 @@ function emptyDemoPhotos() {
   }
 }
 
+const colorFields = [
+  { key: 'background', label: 'Latar' },
+  { key: 'text', label: 'Teks' },
+  { key: 'accent', label: 'Aksen / judul' },
+] as const
+
+function defaultFormTheme(raw?: unknown) {
+  return { ...defaultThemeColors, font: 'classic' as ThemeFontKey, ...normalizeTheme(raw) }
+}
+
+/** Hanya nilai yang berbeda dari bawaan yang disimpan, agar tampilan asli tidak berubah. */
+function themeToSave() {
+  const theme: Record<string, string> = {}
+  for (const { key } of colorFields) {
+    if (form.theme[key] !== defaultThemeColors[key]) theme[key] = form.theme[key]
+  }
+  if (form.theme.font !== 'classic') theme.font = form.theme.font
+  return theme
+}
+
+// Font pratinjau dimuat hanya saat dipilih.
+useHead({ link: () => props.open ? fontLinkTags([...themeFontUrls(form.theme), ...templateFontUrls(form.component)]) : [] })
+
 const form = reactive({
   name: '',
   slug: '',
@@ -255,6 +304,7 @@ const form = reactive({
   description: '',
   previewImage: '',
   demoPhotos: emptyDemoPhotos(),
+  theme: { ...defaultThemeColors, font: 'classic' as ThemeFontKey },
   isActive: true,
   sortOrder: 0,
 })
@@ -281,6 +331,7 @@ watch(() => props.open, (open) => {
       category: props.template.category,
       description: props.template.description,
       previewImage: props.template.previewImage,
+      theme: defaultFormTheme(props.template.defaultThemeConfig),
       demoPhotos: {
         person1: props.template.demoPhotos?.person1 ?? '',
         person2: props.template.demoPhotos?.person2 ?? '',
@@ -304,6 +355,7 @@ watch(() => props.open, (open) => {
       description: '',
       previewImage: '',
       demoPhotos: emptyDemoPhotos(),
+      theme: defaultFormTheme(),
       isActive: true,
       sortOrder: 0,
     })
@@ -343,6 +395,7 @@ async function save(): Promise<void> {
         ? form.demoPhotos.gallery.map(src => src.trim()).filter(Boolean)
         : [],
     },
+    ...(isThemeable(form.component) ? { defaultThemeConfig: themeToSave() } : {}),
     isActive: form.isActive,
     sortOrder: Number(form.sortOrder) || 0,
   }

@@ -417,6 +417,15 @@
                 :invitation-id="id"
               />
               <AdminMediaField
+                v-if="mediaCapabilities.backgroundVideo"
+                :model-value="form.backgroundVideo ?? ''"
+                label="Video latar"
+                kind="video"
+                hint="Diputar berulang tanpa suara. Ideal: mp4 tegak, di bawah 10 MB. Kosongkan untuk memakai foto cover."
+                :invitation-id="id"
+                @update:model-value="form.backgroundVideo = $event"
+              />
+              <AdminMediaField
                 v-if="mediaCapabilities.closingImage"
                 v-model="form.closingImage"
                 label="Foto penutup (closing)"
@@ -1127,6 +1136,7 @@ function buildContent(): AdminInvitationContent {
   // pengaturan tersimpan yang tidak pernah dirender.
   content.leftCoverImage = mediaCapabilities.value.leftCoverImage ? (content.leftCoverImage || '') : ''
   content.heroImage = mediaCapabilities.value.heroBackground ? (content.heroImage || '') : ''
+  content.backgroundVideo = mediaCapabilities.value.backgroundVideo ? (content.backgroundVideo || '') : ''
   content.closingImage = mediaCapabilities.value.closingImage
     ? (content.closingImage || content.coverImage)
     : ''
@@ -1258,6 +1268,7 @@ function openPreview(): void {
       slug: template?.slug ?? '',
       name: template?.name ?? '',
       component: template?.component ?? 'aurelia',
+      theme: selectedTemplate.value?.defaultThemeConfig ?? invitation.value?.template.theme ?? {},
     },
     content: buildContent(),
   }

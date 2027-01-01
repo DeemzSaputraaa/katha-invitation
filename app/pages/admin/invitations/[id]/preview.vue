@@ -22,6 +22,7 @@
       v-else-if="TemplateComponent"
       :data="invitationData"
       :template-name="templateName"
+      v-bind="themeProps"
     />
 
     <div v-else class="flex min-h-screen items-center justify-center bg-[#fbf8f2] px-6">
@@ -56,6 +57,7 @@
 import { resolveTemplateComponent } from '~/components/invitation/templates/registry'
 import { contentToInvitationData } from '~/utils/invitation-mapping'
 import { fontLinkTags, templateFontUrls } from '~/utils/invitation-fonts'
+import { isThemeable, themeFontUrls } from '~/utils/invitation-theme'
 import type { AdminInvitationContent } from '~/types/admin'
 
 definePageMeta({ layout: false, middleware: 'admin' })
@@ -67,6 +69,7 @@ interface PreviewPayload {
     slug: string
     name: string
     component: string
+    theme?: Record<string, unknown>
   }
   content: AdminInvitationContent
 }
@@ -85,6 +88,11 @@ const TemplateComponent = computed(() => {
 })
 
 const templateName = computed(() => payload.value?.template.name ?? 'Katha')
+
+const themeProps = computed(() => {
+  const template = payload.value?.template
+  return template && isThemeable(template.component) ? { theme: template.theme ?? {} } : {}
+})
 
 const invitationData = computed(() => {
   if (!payload.value) {
@@ -156,7 +164,10 @@ onMounted(() => {
 
 useHead({
   title: () => payload.value?.title ? `Preview — ${payload.value.title}` : 'Preview Undangan',
-  link: () => fontLinkTags(templateFontUrls(payload.value?.template.slug ?? 'aurelia')),
+  link: () => fontLinkTags([
+    ...templateFontUrls(payload.value?.template.component ?? 'aurelia'),
+    ...themeFontUrls(payload.value?.template.theme),
+  ]),
   meta: [{ name: 'robots', content: 'noindex,nofollow' }],
   htmlAttrs: { class: 'template-route' },
 })

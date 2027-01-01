@@ -14,6 +14,7 @@ export const SUPPORTED_TEMPLATE_COMPONENTS = [
   'noir-gold',
   'ciela',
   'vintage-jawa',
+  'sinema',
   'harum-ganny',
   'rio-lukma',
   'amalia-fajar',

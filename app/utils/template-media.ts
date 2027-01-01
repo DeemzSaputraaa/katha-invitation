@@ -19,6 +19,8 @@ export interface TemplateMediaCapabilities {
   storyPhotos: boolean
   /** Template menampilkan galeri foto. */
   gallery: boolean
+  /** Template memakai video sebagai latar layar penuh. */
+  backgroundVideo?: boolean
 }
 
 const DEFAULT_CAPABILITIES: TemplateMediaCapabilities = {
@@ -54,6 +56,8 @@ const CAPABILITIES: Record<TemplateComponentName, TemplateMediaCapabilities> = {
   ciela: { leftCoverImage: false, heroBackground: true, closingImage: true, storyPhotos: true, gallery: true },
   // Vintage Jawa: foto ayat (heroImage), story, galeri, panel kiri, closing.
   'vintage-jawa': { leftCoverImage: true, heroBackground: true, closingImage: true, storyPhotos: true, gallery: true },
+  // Sinema: video latar (poster heroImage), story, galeri, panel kiri; tanpa foto penutup.
+  sinema: { leftCoverImage: true, heroBackground: true, closingImage: false, storyPhotos: true, gallery: true, backgroundVideo: true },
   // Harum & Ganny: sampul, slide hero dari galeri, latar ayat (heroImage), closing.
   'harum-ganny': { leftCoverImage: false, heroBackground: true, closingImage: true, storyPhotos: false, gallery: true },
   // Riyo & Lukma: hero memakai video bawaan, tanpa galeri; cerita berupa teks.

@@ -134,6 +134,7 @@ export const invitationContentSchema = z
     heroSlides: z.array(z.object({ src: mediaRef('Foto hero'), alt: text(255) }).strict()).max(20).optional(),
     closingImage: mediaRef('Foto penutup').optional(),
     musicUrl: mediaRef('Musik latar').optional(),
+    backgroundVideo: mediaRef('Video latar').optional(),
     musicTracks: z
       .array(z.object({ title: text(180), artist: text(160).optional(), src: mediaRef('Lagu') }).strict())
       .max(20)
