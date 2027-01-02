@@ -1,6 +1,12 @@
 # Product Requirements Document (PRD)
 
-## Landing Page Platform Undangan Digital
+## Platform Undangan Digital Katha
+
+> **Status per 2 Januari 2027.** Dokumen ini awalnya ditulis untuk landing page
+> statis. Sistem sekarang sudah memiliki database, login staff, dan dashboard
+> admin. Bagian 1, 4, 12 (cara menambah customer), 15, 27, 28, dan 29 sudah
+> disesuaikan; bagian desain lainnya adalah arahan awal, dan bila berbeda
+> dengan kode, kode yang berlaku.
 
 ### 1. Overview
 
@@ -14,9 +20,14 @@ Membangun landing page modern untuk bisnis undangan digital yang berfungsi sebag
 - FAQ
 - CTA untuk melakukan pemesanan melalui WhatsApp
 
-Versi pertama **belum menggunakan database, authentication, Laravel, payment gateway, maupun dashboard**.
+Selain landing page, sistem mencakup:
 
-Landing page harus dibuat dengan arsitektur frontend yang rapi sehingga nantinya dapat diintegrasikan dengan Laravel API tanpa perlu melakukan rewrite besar.
+- Undangan pelanggan di `/<slug>` dengan RSVP dan ucapan yang tersimpan di database
+- Nama tamu di cover lewat tautan personal (`/<slug>?to=Nama+Tamu`)
+- Dashboard admin: undangan (draft dan publikasi), pesanan, ucapan tamu,
+  template, media, akun admin, dan audit log
+
+Pembayaran masih manual lewat WhatsApp; belum ada payment gateway.
 
 ---
 
@@ -67,18 +78,11 @@ Gunakan:
 - TypeScript
 - Tailwind CSS
 - Lenis untuk smooth scrolling
-- Vercel untuk deployment
+- Nitro untuk API, Drizzle ORM, dan Neon PostgreSQL
+- Cloudflare Pages untuk deployment, R2 untuk media, Resend untuk email
 
-Jangan menambahkan:
-
-- Laravel
-- Database
-- Authentication
-- Payment gateway
-- CMS
-- Admin dashboard
-
-Semua data katalog sementara disimpan sebagai static data/TypeScript data.
+Data demo katalog tetap statis di `app/data/`; undangan pelanggan disimpan di
+database. Panduan deploy: `docs/deployment-cloudflare-neon-r2.md`.
 
 ---
 
@@ -377,14 +381,11 @@ gallery, RSVP, rekening/gift, info acara, musik — desain tetap Aurelia.
 Demo katalog (`/aurelia`, entry data key `"aurelia"`) tidak
 boleh diedit per customer agar tidak kehilangan demo.
 
-Cara menambah customer (manual, tahap awal):
-1. Minta data via WhatsApp / Google Form (nama, tanggal, venue, maps,
-   foto cover + gallery, love story, rekening, RSVP).
-2. Taruh foto di `public/invitations/<slug>/` (mis. `cover.jpg`, `1.jpg`).
-3. Tambah satu entry di `data/invitations.ts` (copy block contoh
-   `"budi-sinta"`, ganti key + isi).
-4. Tambah slug ke prerender `nuxt.config.ts`.
-5. Buka `katha.web.id/<slug>` untuk verifikasi.
+Cara menambah customer (lewat dashboard admin):
+1. Catat pesanannya di Admin → Pesanan.
+2. Buat undangan di Admin → Manajemen Undangan, lalu isi data dan foto.
+3. Tekan Publikasikan dan periksa `katha.web.id/<slug>`.
+4. Buka tab Bagikan untuk membuat tautan dan pesan WhatsApp per tamu.
 
 ## Route
 
@@ -495,7 +496,7 @@ tampil setelah opening: label, nama pasangan, tanggal, visual berbingkai.
 - Tanpa iframe Google Maps — tombol link saja (performance).
 - Galeri memakai placeholder SVG sepalet (`public/images/gallery/`).
 - Copy nomor rekening harus benar-benar bekerja (clipboard + fallback).
-- RSVP & wishes hanya local state (demo, tanpa backend).
+- RSVP & wishes tersimpan di database; pada demo katalog hanya local state.
 - Countdown live (days/hours/minutes/seconds), render statis `--` sampai
   mounted agar tidak hydration mismatch; ada state jika tanggal lewat.
 - Mobile-first; desktop memakai max-width + komposisi editorial.
@@ -594,7 +595,9 @@ Mulai Rp199.000
 - Customisasi
 - Konsultasi
 
-Harga harus mudah diubah dari satu static data file.
+Harga belum ditampilkan di landing page; angka di atas hanya contoh awal. Isi
+paket diatur di `app/data/pricing.ts`, dan harga tiap pesanan diisi manual di
+Admin → Pesanan.
 
 Jangan hardcode harga di banyak component.
 
@@ -855,47 +858,20 @@ Component harus reusable.
 
 ---
 
-# 27. Future Backend Compatibility
+# 27. Backend
 
-Walaupun backend belum dibuat, architecture harus siap untuk migrasi.
+Backend berjalan di Nitro (folder `server/`), bukan Laravel. Lihat
+`server/README.md` untuk strukturnya.
 
-Sekarang:
-
-```text
-Nuxt
- ↓
-Static TypeScript Data
-```
-
-Nanti:
-
-```text
-Nuxt
- ↓
-Laravel API
- ↓
-Database
-```
-
-Jangan membuat frontend bergantung pada struktur data yang sulit dimigrasikan.
-
-Template data harus memiliki identifier:
-
-```text
-id
-slug
-name
-category
-price
-previewImage
-description
-```
+- `admin` hanya melihat undangan dan pesanan miliknya; `super_admin` melihat semua.
+- Pesanan tidak bisa dihapus, hanya dibatalkan, supaya riwayat tetap utuh.
+- Upload media yang gagal dibersihkan setiap hari oleh job terjadwal.
 
 ---
 
 # 28. WhatsApp CTA
 
-Karena belum ada payment/backend, CTA pemesanan diarahkan ke WhatsApp.
+Karena belum ada payment gateway, CTA pemesanan diarahkan ke WhatsApp.
 
 Gunakan format pesan otomatis:
 
@@ -905,31 +881,11 @@ Pastikan nama template dapat dimasukkan secara dinamis.
 
 ---
 
-# 29. Definition of Done
+# 29. Rencana Berikutnya
 
-Landing page dianggap selesai jika:
-
-- [ ] Hero selesai
-- [ ] Navbar responsive
-- [ ] Template catalog selesai
-- [ ] Filtering template bekerja
-- [x] Template Aurelia bekerja (opening split, hero, countdown, event, location, galeri, gift, RSVP, wishes, closing)
-- [x] Arsitektur 3 lapis (template aurelia utuh + data demo + contoh customer /budi-sinta di URL root)
-- [ ] Feature section selesai
-- [ ] How it works selesai
-- [ ] Pricing selesai
-- [ ] FAQ selesai
-- [ ] CTA WhatsApp bekerja
-- [ ] Footer selesai
-- [ ] Lenis terintegrasi
-- [ ] Responsive mobile/tablet/desktop
-- [ ] No horizontal overflow
-- [ ] SEO dasar selesai
-- [ ] Accessibility dasar selesai
-- [ ] Image optimization selesai
-- [ ] Tidak ada console error
-- [ ] Build production berhasil
-- [ ] Siap deploy ke Vercel
+- [ ] Testimonial, setelah ada pelanggan nyata
+- [ ] Payment gateway, bila pembayaran manual sudah merepotkan
+- [ ] Database khusus integration test (nama berakhiran `_test`)
 
 ---
 

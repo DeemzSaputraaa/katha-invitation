@@ -87,6 +87,8 @@ export default defineNuxtConfig({
     // process.env.DATABASE_URL di server/utils/db.ts.
     databaseUrl: '',
     databaseSsl: 'auto',
+    // Secret job terjadwal (NUXT_CRON_SECRET, minimal 32 karakter). Kosong = nonaktif.
+    cronSecret: '',
     auth: {
       // Session opaque berbasis database.
       sessionAbsoluteTtlDays: 30,
@@ -162,6 +164,7 @@ export default defineNuxtConfig({
       routes: [
         '/',
         '/katalog',
+        '/sitemap.xml',
         '/aurelia',
         '/florena',
         '/amalia',

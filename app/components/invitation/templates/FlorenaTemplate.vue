@@ -5,6 +5,7 @@
     <InvitationOpening
       v-if="!opened"
       ref="openingRef"
+      :guest-name="guestName"
       :data="data"
       visual="/images/templates/florena-botanical.svg"
       visual-alt=""
@@ -130,6 +131,7 @@ const route = useRoute()
  */
 const rsvpSlug = computed(() => String(route.params.slug ?? ''))
 const isDemo = computed(() => isDemoInvitationSlug(rsvpSlug.value))
+const guestName = useGuestName()
 const opened = ref(false)
 const leaving = ref(false)
 const reduceMotion = ref(false)

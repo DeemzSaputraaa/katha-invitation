@@ -108,6 +108,11 @@ const navItems: NavItem[] = [
     icon: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm3 4h8M8 12h8M8 16h5',
   },
   {
+    label: 'Pesanan',
+    to: '/admin/orders',
+    icon: 'M6 8h12l1 12H5L6 8Zm3 0V7a3 3 0 0 1 6 0v1',
+  },
+  {
     label: 'Ucapan Tamu',
     to: '/admin/rsvps',
     icon: 'M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 20l1.8-5.1A7.5 7.5 0 1 1 20 11.5ZM8.5 10.5h7M8.5 13.5h4',

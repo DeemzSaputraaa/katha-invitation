@@ -114,6 +114,7 @@ tetap berjalan, tetapi verifikasi email dan reset password tidak mengirim email.
    | `NUXT_EMAIL_FROM_NAME` | `Katha` |
    | `NUXT_EMAIL_APP_BASE_URL` | `https://katha.web.id` |
    | `NUXT_EMAIL_ADMIN_NOTIFY_EMAIL` | opsional, tujuan notifikasi staff |
+   | `NUXT_CRON_SECRET` | opsional, acak minimal 32 karakter, untuk pembersihan media |
    | `NUXT_AUTH_TRUSTED_ORIGINS` | opsional, origin tambahan dipisah koma |
 
 6. Untuk Preview/Staging, gunakan **database Neon, bucket R2, dan project
@@ -155,7 +156,10 @@ berhasil.
 - Putar API key Resend dan R2 segera bila pernah terekspos.
 - Buat akun pertama melalui `npm run db:seed`; role yang tersedia hanya
   `admin` dan `super_admin`.
-- Jalankan cleanup orphan media terjadwal bila diperlukan; objek upload yang
-  gagal/expired ditandai di database sebelum dibersihkan dari storage.
+- Pembersihan upload media yang gagal dijalankan setiap hari pukul 03.00 WIB oleh
+  GitHub Actions (`.github/workflows/cleanup-media.yml`). Untuk mengaktifkannya,
+  buat nilai acak (`openssl rand -hex 32`), lalu isi nilai yang sama sebagai
+  `NUXT_CRON_SECRET` di Cloudflare Pages dan secret `CRON_SECRET` di repository
+  GitHub. Tanpa keduanya, pembersihan dilewati.
 - Monitor Cloudflare Workers/Pages logs dan Neon dashboard untuk error rate,
   latensi query, serta pemakaian storage R2.

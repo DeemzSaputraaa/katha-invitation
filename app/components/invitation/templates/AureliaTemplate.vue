@@ -24,6 +24,7 @@
       dengan aside kiri isi undangan). -->
     <InvitationOpening
       v-if="!opened"
+      :guest-name="guestName"
       :data="data"
       :visual="data.coverImage"
       visual-alt="Foto pasangan mempelai"
@@ -203,6 +204,7 @@ const route = useRoute()
  */
 const rsvpSlug = computed(() => String(route.params.slug ?? ''))
 
+const guestName = useGuestName()
 const opened = ref(false)
 const closing = ref(false)
 const musicRef = ref<InstanceType<typeof InvitationMusic> | null>(null)

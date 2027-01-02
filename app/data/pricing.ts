@@ -1,7 +1,7 @@
 /**
- * Paket undangan — satu file, mudah diubah.
+ * Paket undangan — satu file, mudah diubah. Harga sengaja belum ditampilkan.
  * Jangan hardcode daftar paket di component; selalu import dari sini.
- * Struktur ini siap dipetakan ke tabel `plans` di Laravel nantinya.
+ * `id` disimpan sebagai `plan_code` pada pesanan, jadi jangan diganti.
  */
 export interface PricingPlan {
   id: string
@@ -10,6 +10,10 @@ export interface PricingPlan {
   features: string[]
   cta: string
   highlighted?: boolean
+}
+
+export function formatRupiah(value: number): string {
+  return `Rp${new Intl.NumberFormat('id-ID').format(value)}`
 }
 
 export const pricingPlans: PricingPlan[] = [

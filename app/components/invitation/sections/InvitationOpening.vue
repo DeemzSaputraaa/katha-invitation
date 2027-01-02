@@ -58,7 +58,11 @@
             <span class="h-px flex-1" :style="{ background: accent }" />
           </div>
           <p :class="dateClass" class="mt-6">{{ data.dateLabel }}</p>
-          <div class="mt-10">
+          <p v-if="guestName" class="mt-8 max-w-full text-sm leading-relaxed break-words">
+            Kepada Yth. Bapak/Ibu/Saudara/i
+            <strong class="mt-1 block font-serif text-2xl font-medium">{{ guestName }}</strong>
+          </p>
+          <div :class="guestName ? 'mt-7' : 'mt-10'">
             <button
               type="button"
               :class="buttonClass"
@@ -90,6 +94,8 @@ const props = withDefaults(
      */
     fallbackVisual?: string
     visualAlt?: string
+    /** Nama tamu dari tautan personal; kosong = tidak ditampilkan. */
+    guestName?: string
     accent?: string
     backdropClass?: string
     leftClass?: string
@@ -106,6 +112,7 @@ const props = withDefaults(
   {
     fallbackVisual: '',
     visualAlt: 'Foto pasangan mempelai',
+    guestName: '',
     accent: '#A4834F',
     backdropClass: 'bg-white',
     leftClass: 'bg-stone-100 text-stone-900',

@@ -565,7 +565,17 @@
           <AdminRsvpPanel :invitation-id="id" :active="activeTab === 'rsvp'" />
         </section>
 
-        <!-- I. PENGATURAN -->
+        <!-- I. BAGIKAN -->
+        <section v-if="activeTab === 'share'">
+          <AdminGuestLinksPanel
+            :invitation-id="id"
+            :slug="invitation.slug"
+            :couple="coupleLabel"
+            :published="status === 'published'"
+          />
+        </section>
+
+        <!-- J. PENGATURAN -->
         <section v-show="activeTab === 'settings'" class="space-y-5">
           <div class="admin-card p-5 sm:p-6">
             <h3 class="font-serif text-xl font-semibold text-ink">Pengaturan Undangan</h3>
@@ -753,7 +763,8 @@ const tabs = [
   { id: 'gallery', number: 'F', label: 'Galeri Foto' },
   { id: 'video', number: 'G', label: 'Video' },
   { id: 'rsvp', number: 'H', label: 'Ucapan Tamu' },
-  { id: 'settings', number: 'I', label: 'Pengaturan' },
+  { id: 'share', number: 'I', label: 'Bagikan' },
+  { id: 'settings', number: 'J', label: 'Pengaturan' },
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
@@ -788,6 +799,10 @@ const meta = reactive({
 
 const akad = computed(() => form.value.events[0] as AdminInvitationContent['events'][number])
 const resepsi = computed(() => form.value.events[1] as AdminInvitationContent['events'][number])
+const coupleLabel = computed(() => [form.value.couple.person1, form.value.couple.person2]
+  .map(person => person.shortName || person.name)
+  .filter(Boolean)
+  .join(' & '))
 const selectedTemplate = computed(() => templates.value.find(template => template.id === meta.templateId) ?? null)
 const mediaCapabilities = computed(() =>
   getTemplateMediaCapabilities(selectedTemplate.value?.component ?? invitation.value?.template.component),

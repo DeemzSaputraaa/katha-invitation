@@ -7,28 +7,33 @@ server/
 ├── api/
 │   ├── health.get.ts          # Health check server & koneksi DB
 │   └── v1/
-│       ├── auth/              # register, login, logout, logout-all, session
-│       ├── public/            # Endpoint publik (katalog template, undangan by slug)
-│       ├── customer/          # Endpoint pelanggan (role: customer, scoped by userId)
-│       └── admin/             # Endpoint admin (role: admin, full management)
+│       ├── auth/              # login, logout, session, verifikasi email, reset password
+│       ├── public/            # Endpoint publik (katalog, undangan by slug, RSVP)
+│       ├── media/             # Penyajian file media
+│       ├── internal/          # Job terjadwal (Bearer NUXT_CRON_SECRET)
+│       └── admin/             # Endpoint staff (role: admin, super_admin)
+├── routes/
+│   └── sitemap.xml.ts         # Sitemap, diprerender saat build
 ├── database/
 │   ├── migrations/            # Output migrasi SQL dari drizzle-kit
 │   └── schema/
 │       ├── enums.ts           # user_role, invitation_status, order_status
-│       ├── users.ts           # Tabel users (admin & customer, email_verified_at)
+│       ├── users.ts           # Tabel users (admin & super_admin)
 │       ├── sessions.ts        # Session opaque + hash token & CSRF
 │       ├── auth-rate-limits.ts# Counter rate limit atomik
 │       ├── templates.ts       # Tabel templates (katalog desain undangan)
 │       ├── invitations.ts     # Tabel invitations (konten JSONB + slug unik)
-│       ├── orders.ts          # Tabel orders (transaksi & snapshot harga)
+│       ├── orders.ts          # Tabel orders (harga snapshot; kontak pemesan di metadata)
 │       ├── relations.ts       # Relasi Drizzle antar tabel
 │       └── index.ts           # Barrel export skema
 ├── middleware/
 │   ├── 01.security-headers.ts # Header keamanan dasar untuk /api/*
 │   └── 10.auth.ts             # Session opsional + CSRF untuk mutasi
 ├── services/
+│   ├── admin/                 # Undangan, pesanan, template, media, staff, audit
+│   ├── rsvp/                  # RSVP & ucapan tamu
 │   └── auth/
-│       ├── auth-service.ts    # Register/login, dummy verification, DTO
+│       ├── auth-service.ts    # Login, dummy verification, DTO
 │       ├── session-service.ts # Buat/validasi/revoke session, idle & absolute TTL
 │       └── rate-limit-service.ts # PostgreSQL atomic fixed-window limiter
 └── utils/
@@ -47,4 +52,13 @@ server/
     └── db.ts                  # Singleton koneksi PostgreSQL + Drizzle ORM
 ```
 
-Dokumentasi lengkap autentikasi: [`docs/authentication.md`](../docs/authentication.md).
+## Autentikasi
+
+- Session opaque di database; cookie hanya membawa token, yang disimpan sebagai
+  hash SHA-256. Masa berlaku default 30 hari, atau 7 hari tanpa aktivitas.
+- Password di-hash dengan Argon2id. Akun staff dibuat oleh super admin atau
+  `npm run staff:create`; tidak ada pendaftaran publik.
+- Setiap mutasi wajib membawa Origin/Referer yang sah. Bila ada session, header
+  `X-CSRF-Token` juga wajib cocok.
+- Setiap endpoint admin wajib memanggil `requireStaffAccess` atau
+  `requireSuperAdmin`, dan query data milik admin wajib difilter kepemilikannya.

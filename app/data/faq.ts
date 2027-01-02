@@ -27,6 +27,6 @@ export const faqs: FaqItem[] = [
   {
     question: 'Bagaimana cara membagikan undangan?',
     answer:
-      'Anda akan menerima satu tautan personal (misalnya katha-undangan.id/nama-kamu). Tautan ini bisa dibagikan melalui WhatsApp, Instagram, atau dicetak sebagai QR code pada undangan fisik.',
+      'Anda akan menerima satu tautan personal (misalnya katha.web.id/nama-kamu). Tautan ini bisa dibagikan melalui WhatsApp, Instagram, atau dicetak sebagai QR code pada undangan fisik.',
   },
 ]

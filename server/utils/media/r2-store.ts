@@ -119,7 +119,7 @@ export function createR2MediaStore(options: R2StoreOptions): MediaStore & {
     const request = await signer.sign(endpointFor(storageKey), {
       method: init.method,
       headers: init.headers,
-      body: init.body,
+      body: init.body as BodyInit | undefined,
     })
 
     return fetchImpl(request)

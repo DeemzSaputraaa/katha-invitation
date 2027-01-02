@@ -1,0 +1,29 @@
+name: Bersihkan upload media yang gagal
+
+# Butuh secret repository CRON_SECRET dengan nilai yang sama dengan
+# NUXT_CRON_SECRET di Cloudflare Pages. Tanpa secret, job dilewati.
+on:
+  schedule:
+    - cron: '0 20 * * *' # 03.00 WIB
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      SITE_URL: https://katha.web.id
+    steps:
+      - name: Panggil endpoint pembersihan
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::warning::CRON_SECRET belum diatur, pembersihan dilewati."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 120 \
+            -X POST "$SITE_URL/api/v1/internal/cleanup-media" \
+            -H "Origin: $SITE_URL" \
+            -H "Authorization: Bearer $CRON_SECRET"

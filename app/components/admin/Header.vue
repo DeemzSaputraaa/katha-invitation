@@ -58,6 +58,7 @@ const pageTitle = computed(() => {
   if (path === '/admin/invitations/new') return 'Buat Undangan Baru'
   if (/^\/admin\/invitations\/[^/]+\/preview$/.test(path)) return 'Preview Undangan'
   if (/^\/admin\/invitations\/[^/]+$/.test(path)) return 'Editor Undangan'
+  if (path === '/admin/orders') return 'Pesanan'
   if (path === '/admin/rsvps') return 'Ucapan Tamu'
   if (path === '/admin/templates') return 'Manajemen Template'
   if (path === '/admin/media') return 'Media Library'
